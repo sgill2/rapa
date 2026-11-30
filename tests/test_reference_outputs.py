@@ -33,6 +33,17 @@ CATEGORICAL = ['output_file', 'chain', 'resnum', 'icode', 'input_name', 'output_
 NUMERIC = ['energy', 'gap_to_next_best']
 
 
+def make_output_dir(name):
+    """Temporary output folder, or a kept one under $RAPA_TEST_OUTPUT_DIR (CI uploads it when tests fail)."""
+    keep = os.environ.get('RAPA_TEST_OUTPUT_DIR')
+    if keep:
+        path = os.path.join(keep, name)
+        os.makedirs(path, exist_ok=True)
+        return path, None
+    tmp = tempfile.TemporaryDirectory()
+    return tmp.name, tmp
+
+
 def read_atoms(path):
     atoms = []
     with open(path) as f:
@@ -56,14 +67,15 @@ class TestReferenceOutputs(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out_dir, cls.tmp = make_output_dir('reference_outputs')
         cls.results = {name: rapa.run(os.path.join(REPO, 'examples', pdb), out_prefix=name,
-                                      output_dir=os.path.join(cls.tmp.name, f'{name}_outputs'))
+                                      output_dir=os.path.join(cls.out_dir, f'{name}_outputs'))
                        for name, pdb in EXAMPLES.items()}
 
     @classmethod
     def tearDownClass(cls):
-        cls.tmp.cleanup()
+        if cls.tmp:
+            cls.tmp.cleanup()
 
     def reference(self, name, file_name):
         return os.path.join(REFERENCE_DIR, f'{name}_outputs', file_name)

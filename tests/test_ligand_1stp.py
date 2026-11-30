@@ -28,6 +28,17 @@ from Bio.PDB import PDBParser  # noqa: E402
 PDB = os.path.join(REPO, 'examples', '1stp_btnH.pdb')
 
 
+def make_output_dir(name):
+    """Temporary output folder, or a kept one under $RAPA_TEST_OUTPUT_DIR (CI uploads it when tests fail)."""
+    keep = os.environ.get('RAPA_TEST_OUTPUT_DIR')
+    if keep:
+        path = os.path.join(keep, name)
+        os.makedirs(path, exist_ok=True)
+        return path, None
+    tmp = tempfile.TemporaryDirectory()
+    return tmp.name, tmp
+
+
 def asn23(result):
     rows = [r for r in result.residues if r['chain'] == 'A' and r['resnum'] == 23]
     assert len(rows) == 1, rows
@@ -38,8 +49,8 @@ class TestLigand1STP(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
-        out = cls.tmp.name
+        cls.out_dir, cls.tmp = make_output_dir('ligand_1stp')
+        out = cls.out_dir
         cls.no_ligand = rapa.run(PDB, output_dir=os.path.join(out, 'nolig'))
         cls.with_ligand = rapa.run(PDB, ligands=['BTN'], output_dir=os.path.join(out, 'lig'))
         cls.around = rapa.run(PDB, ligands=['BTN'], around=8, output_dir=os.path.join(out, 'around'))
@@ -48,7 +59,8 @@ class TestLigand1STP(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        cls.tmp.cleanup()
+        if cls.tmp:
+            cls.tmp.cleanup()
 
     def test_biotin_atom_typing(self):
         structure = PDBParser(QUIET=True).get_structure('x', PDB)
