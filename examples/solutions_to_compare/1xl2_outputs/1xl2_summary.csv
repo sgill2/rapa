@@ -34,4 +34,4 @@ output_file,chain,resnum,icode,input_name,output_name,flipped,changed,source,ene
 1xl2_0.pdb,B,83,,ASN,ASN,False,False,assigned,-6.039,23.849,ASN:-6.039;ASNR:17.811
 1xl2_0.pdb,B,88,,ASN,ASN,False,False,assigned,-4.255,18.147,ASN:-4.255;ASNR:13.892
 1xl2_0.pdb,B,92,,GLN,GLN,False,False,assigned,-3.185,20.678,GLN:-3.185;GLNR:17.493
-1xl2_0.pdb,B,98,,ASN,ASN,False,False,assigned,-0.367,3.926,ASN:-0.367;ASNR:3.56
+1xl2_0.pdb,B,98,,ASN,ASN,False,False,assigned,-0.367,6.164,ASN:-0.367;ASNR:5.797

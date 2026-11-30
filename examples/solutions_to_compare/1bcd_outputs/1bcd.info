@@ -65,7 +65,7 @@ Only in 1bcd_1.pdb:
 13 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1bcd_outputs/1bcd_summary.csv, 1bcd_outputs/1bcd_summary.json
 ####################################################################################################
-Done. Execution time is: 7.839370 seconds
+Done. Execution time is: 10.640128 seconds
 Number of files generated: 2 and files generated:
 ./1bcd_outputs/1bcd_0.pdb
 ./1bcd_outputs/1bcd_1.pdb

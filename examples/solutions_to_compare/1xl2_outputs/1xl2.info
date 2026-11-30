@@ -41,6 +41,6 @@ Changes relative to the input PDB (flipped = side chain rotated 180 degrees):
 3 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1xl2_outputs/1xl2_summary.csv, 1xl2_outputs/1xl2_summary.json
 ####################################################################################################
-Done. Execution time is: 3.141267 seconds
+Done. Execution time is: 4.258415 seconds
 Number of files generated: 1 and files generated:
 ./1xl2_outputs/1xl2_0.pdb

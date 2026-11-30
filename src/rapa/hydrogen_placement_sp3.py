@@ -334,7 +334,10 @@ def compute_atoms_connected_to_sp3_in_prime_reference_frame(sp3, aboveSp3, allCl
       return aatCoordPrime, S, aatPrimePositionMat
 
     
-    index =  S[:,-1].argsort(axis=0)[::-1] ##Descending order according to energy value
+    # Descending order according to energy value. The sort must be stable (and blind to float noise) so that tied
+    # energies always resolve the same way: the default sort orders ties differently on different CPUs, which made
+    # results platform-dependent (ties end up last, i.e. picked, in order of lowest angle).
+    index = np.argsort(np.round(S[:,-1].astype(float), 6), axis=0, kind='stable')[::-1]
 
     ##arranging S from max to min of energy values
     S = S[index]

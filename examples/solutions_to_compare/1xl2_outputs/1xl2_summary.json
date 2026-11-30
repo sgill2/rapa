@@ -574,10 +574,10 @@
           "changed": false,
           "source": "assigned",
           "energy": -0.367,
-          "gap_to_next_best": 3.926,
+          "gap_to_next_best": 6.164,
           "state_energies": {
             "ASN": -0.367,
-            "ASNR": 3.56
+            "ASNR": 5.797
           }
         }
       ]
