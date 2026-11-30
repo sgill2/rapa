@@ -30,3 +30,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff.lint]
+# pyflakes checks only (unused imports/variables, undefined names, ...); widen once the code is cleaned up
+select = ["F"]

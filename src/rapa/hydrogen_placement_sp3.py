@@ -24,9 +24,8 @@ SOFTWARE.
 
 """
 import numpy as np
-import Bio
-from Bio import PDB
-from Bio.PDB import calc_angle, Vector, Atom
+import Bio.PDB
+from Bio.PDB import calc_angle, Vector
 
 
 from . import rapa_residue_atom as rra
@@ -344,7 +343,6 @@ def compute_atoms_connected_to_sp3_in_prime_reference_frame(sp3, aboveSp3, allCl
     aatPrimePositionMat = np.array(aatPrimePositionMat)[index]
     #Pick up the coordinate at the end as it is arranged in descending order
     aatCoordPrime = aatPrimePositionMat[-1]
-    minV = np.amin(S[:,-1]) #minimum energy value
 
     return aatCoordPrime, S, aatPrimePositionMat
 
@@ -584,7 +582,7 @@ def place_hydrogens_lonepairs_SER_THR(res, lastSerial):
                 -aatCoords : attached atom (Hydrogen and lone pairs) coordinates
     """
     if gc.log_file:
-        print(f"\n***********************************************************************************************\n")
+        print("\n***********************************************************************************************\n")
         print(f"Place hydrogen for for {res}, {res.id[1]} of chain: {res.parent} ")
     
     structure = res.parent.parent.parent
@@ -637,7 +635,7 @@ def place_hydrogens_lonepairs_SER_THR(res, lastSerial):
         res.add(Bio.PDB.Atom.Atom(name=names[i], coord=aatCoords[i], bfactor=0., occupancy=1., altloc=' ', fullname=names[i], serial_number=lastSerial+i,element=elements[i]))
         if gc.log_file:
             print(f"Side chain hydrogen placed, for {res} with chain: {res.parent}, added {names}, with s.no now at: {lastSerial+i} !")
-            print(f"\n***********************************************************************************************\n")
+            print("\n***********************************************************************************************\n")
 
     updatedLastSerial = lastSerial + i
 
@@ -660,7 +658,7 @@ def place_hydrogens_lonepairs_LYS(res, lastSerial):
     
     
     if gc.log_file:
-        print(f"\n***********************************************************************************************\n")
+        print("\n***********************************************************************************************\n")
         print(f"Place hydrogen for for {res} of chain: {res.parent}")
 
     aboveSp3 = res['CE']
@@ -708,7 +706,7 @@ def place_hydrogens_lonepairs_LYS(res, lastSerial):
     
     if gc.log_file:
         print(f"Side chain hydrogen placed, for {res} with chain:{res.parent}, added {len(names)} Hs, with s.no now at: {lastSerial+i} !")
-        print(f"\n***********************************************************************************************\n")
+        print("\n***********************************************************************************************\n")
 
     updatedLastSerial = lastSerial+i
    

@@ -26,8 +26,7 @@ SOFTWARE.
 
 
 import os, sys
-import Bio
-from Bio import PDB
+import Bio.PDB
 from Bio.PDB import calc_angle, Vector
 import numpy as np
 import copy
@@ -687,7 +686,7 @@ def compute_energy_as_acceptor(acceptorAt, lp_vec, donorAt, attractive = 1, atyp
             #for various hydrogen atoms bonded to donor (theta will change)
             try: atom3
             except NameError:
-                if gc.log_file: print(f"Insufficient atoms/pseudo LPs or info not found in any funcs \n")
+                if gc.log_file: print("Insufficient atoms/pseudo LPs or info not found in any funcs \n")
 
             for at in range(np.shape(atom3)[0]):
 
@@ -855,7 +854,7 @@ def compute_energy_as_donor(acceptorAt, hh_coord, donorAt, attractive = 1, atype
 
             try: ps_atom3
             except NameError:
-                if gc.log_file: print(f"Insufficient atoms/Pseudo LPs or info not found in any funcs")
+                if gc.log_file: print("Insufficient atoms/Pseudo LPs or info not found in any funcs")
             
             #iterate over multiple hydrogen (acting as LPs for computation)
             for at in range(np.shape(ps_atom3)[0]):

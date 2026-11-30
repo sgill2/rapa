@@ -27,13 +27,11 @@ SOFTWARE.
 
 
 import os
-import sys
 import numpy as np
 
 import copy
 from collections import Counter
-import Bio
-from Bio import PDB
+import Bio.PDB
 
 from . import setup_protein as stp
 from . import rapa_residue_atom as rra
@@ -1782,11 +1780,9 @@ def iterate_list_of_unknown_residues_and_set_states(structure):
             else:
                 ##If not degenerate, pick the state with the smallest energy value and set it as known
                 res2keep = sortedEnArray[0,0] ##Picking the smallest
-                ind = 0
                 moreInfoName = sortedEnArray[0,-1]
                 nameOfS2keep = get_structure_name(res2keep, moreInfo = moreInfoName)
 
-                enValPick =sortedEnArray[ind][1] # originally used for printing
                 if  gc.log_file:
                     print(f"One state for current residue: {res2keep.resname} has minimum energy that is "
                                    f"more than 1kcal smaller than all the other states.\n Sorted energy for all states "
@@ -1850,14 +1846,14 @@ def resolve_residue_ambiguities_in_one_structure(structure, set_original_centroi
 
         if num_unknown_res == 0: 
             if gc.log_file:
-                print(f"No more unknown present\nBreak out of the while loop")
+                print("No more unknown present\nBreak out of the while loop")
             structure = structNew
             break
 
         if (chVal == 0):
             # If change value =0, we need to branch the first unknown residue and go from there
             if gc.log_file:
-                print(f"No states set after this iteration\nStart branching")
+                print("No states set after this iteration\nStart branching")
 
             if skpVal == 0:
                 if gc.log_file:

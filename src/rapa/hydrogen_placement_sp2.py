@@ -26,8 +26,7 @@ SOFTWARE.
 """
 import numpy as np
 
-import Bio
-from Bio import PDB
+import Bio.PDB
 from Bio.PDB import calc_angle, Vector, Atom
 from . import rapa_residue_atom as rra
 from . import setup_protein as stp
@@ -504,7 +503,7 @@ def set_HH_and_lonepair_coords_TYR(sp2, hhCoords):
                 enValDon, enSumDon = cats.compute_energy_as_donor(closeAt, hhCoords[j], sp2, attractive = 1, atype='SP2', pre_cal_donor_info=pre_cal_acceptor_donor_info['sp2'])
                 if(enValDon == []):
                     if gc.debug :
-                        print(f"\n A donor, will continue as no energy value is found\n")
+                        print("\n A donor, will continue as no energy value is found\n")
                     continue 
                 enSum = enSum + enSumDon
                 #Considering acceptor atom associated with reference atom
@@ -516,7 +515,7 @@ def set_HH_and_lonepair_coords_TYR(sp2, hhCoords):
                 enValAcc, enSumAcc = cats.compute_energy_as_acceptor(sp2, lp_vec, closeAt, attractive = 1, atype='SP2', pre_cal_acceptor_info=pre_cal_acceptor_donor_info['sp2'])
                 if not enValAcc:
                     if gc.debug:
-                        print(f"\n An acceptor, will continue computation as no energy value is found \n")
+                        print("\n An acceptor, will continue computation as no energy value is found \n")
                     continue
                 enSum = enSum + enSumAcc
                 ##Considering donor atom associated with reference atom

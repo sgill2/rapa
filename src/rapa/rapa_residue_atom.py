@@ -19,8 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
 
-import Bio
-from Bio import PDB
+import Bio.PDB
 from . import global_constants as gc
 def if_two_atoms_are_same(atom1, atom2):
     """

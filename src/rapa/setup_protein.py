@@ -31,8 +31,7 @@ import copy
 import numpy as np
 from . import rapa_residue_atom as rra
 from . import global_constants as gc
-import Bio
-from Bio import PDB
+import Bio.PDB
 
 import warnings
 from Bio.PDB.PDBExceptions import PDBConstructionWarning
@@ -181,7 +180,7 @@ def get_all_unknown_ASP_GLU(structure, resName = 'ASP'):
         #incase the search list is empty. A special case when only one ASP/GLU is present in the entire PDB.
         if(searchASP_GLUatoms==[]):
             if gc.debug:
-                print(f"Looking for unknown ASPs/GLUs. However search list is empty.")
+                print("Looking for unknown ASPs/GLUs. However search list is empty.")
 
             return unknownASP_GLUatom,unknownASP_GLUatomInfo
 
@@ -264,8 +263,8 @@ def accomodate_for_ASPs_GLUs(structure, unknownASP_GLU, unknownASP_GLU_atomInfo)
             structure[modelID][chainID][resID].isKnown = 0
 
     if gc.log_file:
-        print(f"###################################### ")
-        print(f"###################################### ")
+        print("###################################### ")
+        print("###################################### ")
         print(
             f"Got unknown ASPs/GLUs: {ASP_GLU_res} with atoms {unknownASP_GLU}.\n And relevant info: {unknownASP_GLU_atomInfo}")
 
@@ -273,8 +272,8 @@ def accomodate_for_ASPs_GLUs(structure, unknownASP_GLU, unknownASP_GLU_atomInfo)
 
     
     with open(gc.out_info_file, "a") as fInfo:
-        fInfo.write(f"###################################### \n")
-        fInfo.write(f"###################################### \n")
+        fInfo.write("###################################### \n")
+        fInfo.write("###################################### \n")
         fInfo.write(f"Got unknown ASPs/GLUs: {ASP_GLU_res} with atoms {unknownASP_GLU}.\n And relevant info: {unknownASP_GLU_atomInfo}")
         fInfo.write(f"Got unknown atoms {unknownASP_GLU}.\n And relevant info:\n {unknownASP_GLU_atomInfo}")
         fInfo.flush()
