@@ -42,6 +42,7 @@ from . import hydrogen_placement_sp3 as hsp3
 from . import close_atoms as cats
 from . import global_constants as gc
 from . import summary
+from .errors import RapaInternalError
 def setup_HIS(HISres, structure, HIStype = None):
 
     """
@@ -1362,9 +1363,7 @@ def evaluate_degenerate_cases(unknownRes, structure, S, energyArray, sortedEnArr
                 print("###########################################################################")
                 
     else:
-           if gc.log_file:
-               print("ERROR: SHOULD NOT GO THROUGH DEGENERATE CASES!")
-           sys.exit()
+           raise RapaInternalError(f"unexpected degenerate case while assigning {unknownRes.resname} {unknownRes.id[1]} of chain {unknownRes.get_parent().id}")
            
     
     return structure, changeVal, skipVal, skipResInfo
@@ -1494,9 +1493,8 @@ def evaluate_HIP_cases(unknownRes, structure, S, changeVal, skipVal, skipResInfo
                 del S['struct'+str(unknownRes.id[1])+'HIPR' ]
         
         else: 
-            if gc.log_file:
-                print(f"ERROR: Investigating HIP-where energies for both nitrogen's<-{1*gc.ECutOff} but close atoms = 0. PLS CHECK CODE ")
-            sys.exit()
+            raise RapaInternalError(f"HIP energies for both nitrogens are below -{gc.ECutOff} kcal/mol but no close "
+                                    f"atoms were found, for {unknownRes.resname} {unknownRes.id[1]} of chain {unknownRes.get_parent().id}")
 
     elif(enSumTotND1Ro< -1*gc.ECutOff and enSumTotNE2Ro<-1*gc.ECutOff):
         ##check if the rotamer state is a possibility
@@ -1557,9 +1555,8 @@ def evaluate_HIP_cases(unknownRes, structure, S, changeVal, skipVal, skipResInfo
                 del S['struct'+str(unknownRes.id[1])+'HIP' ]
 
         else: 
-            if gc.log_file:
-                print(f"Investigating HIP Rotamer-where energies for both nitrogen's<-{1*gc.ECutOff} but close atoms = 0. Check more details.")
-            sys.exit()
+            raise RapaInternalError(f"HIP rotamer energies for both nitrogens are below -{gc.ECutOff} kcal/mol but no "
+                                    f"close atoms were found, for {unknownRes.resname} {unknownRes.id[1]} of chain {unknownRes.get_parent().id}")
 
     else:
         del S['struct'+str(unknownRes.id[1])+'HIP' ]
@@ -1826,7 +1823,7 @@ def resolve_residue_ambiguities_in_one_structure(structure, set_original_centroi
     call_count[0] += 1
     # hard break safety for recursive function
     if call_count[0] > gc.MAX_ITER:
-        sys.exit(f"ERROR: Exceeding maximum recursive function calls {gc.MAX_ITER}. This should never happen. Contact Lin if you see this msg")
+        raise RapaInternalError(f"exceeded the maximum of {gc.MAX_ITER} recursive calls while exploring degenerate states")
 
     if gc.log_file:
         print('#'*100)

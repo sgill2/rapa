@@ -6,5 +6,13 @@ Released under the MIT License (see LICENSE).
 """
 
 
-class RapaInputError(ValueError):
+class RapaError(Exception):
+    """Base class for errors raised by RAPA."""
+
+
+class RapaInputError(RapaError, ValueError):
     """Invalid input or options (missing file, unknown residue, bad --fix entry, ...)."""
+
+
+class RapaInternalError(RapaError, RuntimeError):
+    """RAPA reached a state it should never reach: a bug, not a problem with the input. Please report it."""

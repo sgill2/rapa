@@ -37,7 +37,7 @@ from . import global_constants as gc
 from . import ligand as lig
 from . import residue_selection as rsel
 from . import summary
-from .errors import RapaInputError
+from .errors import RapaInputError, RapaInternalError
 from . import __version__
 from .misc import prettify_time, Logger, generate_pymol_script, clean_pdb_atom_id, put_pdb_record_back
 
@@ -538,7 +538,8 @@ def run(pdb, out_prefix=None, output_dir=None, ligands=(), fix=(), around=None, 
         keep_hlp      -k_hlp; hlp_known: -hlp
         verbose       print progress to stdout (default off)
 
-    Raises RapaInputError for invalid input or options. Returns a RapaResult.
+    Raises RapaInputError for invalid input or options, and RapaInternalError if RAPA hits a state it should
+    never reach (a bug). Returns a RapaResult.
     """
     if isinstance(fix, str):
         fix = [fix]
@@ -560,6 +561,10 @@ def main(argv):
     except RapaInputError as e:
         print(f"ERROR: {e}. Exiting...")
         sys.exit(1)
+    except RapaInternalError as e:
+        print(f"INTERNAL ERROR: {e}.\nThis is a bug in RAPA, not a problem with your input. Please report it, with the "
+              f"input structure and command, at https://github.com/Ventus-Therapeutics/rapa/issues", file=sys.stderr)
+        sys.exit(2)
 
 
 def console_main():

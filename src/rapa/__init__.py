@@ -11,7 +11,7 @@ Released under the MIT License (see LICENSE).
 
 __version__ = "1.2.0"
 
-from .errors import RapaInputError  # noqa: E402
+from .errors import RapaError, RapaInputError, RapaInternalError  # noqa: E402
 from .cli import run, RapaResult, main  # noqa: E402
 
-__all__ = ['run', 'RapaResult', 'RapaInputError', 'main', '__version__']
+__all__ = ['run', 'RapaResult', 'RapaError', 'RapaInputError', 'RapaInternalError', 'main', '__version__']
