@@ -8,6 +8,12 @@ Got unknown ASPs/GLUs: [<Residue ASP het=  resseq=25 icode= >, <Residue ASP het=
  And relevant info: [[<Atom OD2>, 25, <Atom OD2>, 25, np.float32(2.8664)], [<Atom OD2>, 25, <Atom OD2>, 25, np.float32(2.8664)]]Got unknown atoms [<Atom OD2>, <Atom OD2>].
  And relevant info:
  [[<Atom OD2>, 25, <Atom OD2>, 25, np.float32(2.8664)], [<Atom OD2>, 25, <Atom OD2>, 25, np.float32(2.8664)]]
+Chain termini scored as charged groups:
+ PRO-1 of chain A: free N-terminus (NH3+)
+ PHE-99 of chain A: C-terminus (COO-, OXT accepts)
+ PRO-1 of chain B: free N-terminus (NH3+)
+ PHE-99 of chain B: C-terminus (COO-, OXT accepts)
+
 ####################################################################################################
 Total number of unknown residues: 22
 Unknown residues:
@@ -35,12 +41,12 @@ Unknown residues:
  ASN-98 of chain B
 ####################################################################################################
 Changes relative to the input PDB (flipped = side chain rotated 180 degrees):
- A:25 ASP -> ASH (assigned, E=0.00, next best +2.22)
- A:69 HIS -> HIE (assigned, E=0.00, next best +0.00)
- B:69 HIS -> HIE, flipped (assigned, E=0.00, next best +0.00)
+ A:25 ASP -> ASH (assigned, E=0.00, next best +2.22, confidence 0.93)
+ A:69 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.33)
+ B:69 HIS -> HIE, flipped (assigned, E=0.00, next best +0.00, confidence 0.47)
 3 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1xl2_outputs/1xl2_summary.csv, 1xl2_outputs/1xl2_summary.json
 ####################################################################################################
-Done. Execution time is: 4.258415 seconds
+Done. Execution time is: 4.421127 seconds
 Number of files generated: 1 and files generated:
 ./1xl2_outputs/1xl2_0.pdb

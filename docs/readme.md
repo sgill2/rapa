@@ -202,6 +202,7 @@ One row per HIS/ASN/GLN/ASP/GLU-type residue (plus any other residue RAPA change
 | `source` | how the state was decided: `assigned` (lowest energy), `degenerate_branch` (one of several states within the cutoff), `no_polar_neighbors`, `no_known_neighbors`, `metal`, `fixed` (`--fix`), `outside_region` (`--around`), `pair_partner_fixed`, `default` (not investigated) |
 | `energy` | H-bond energy (kcal/mol) of the chosen state |
 | `gap_to_next_best` | energy of the best alternative minus the chosen one; larger = more confident, 0 = tie settled by RAPA's default rules, negative = not the lowest-energy state (degenerate branch or HIP). HIP/HIPR are not counted as alternatives because RAPA chooses HIP with its own rule (both nitrogens favorable) |
+| `confidence` | Boltzmann weight of the chosen state among the candidate states, exp(−E/kT)/Σexp(−E<sub>i</sub>/kT) at kT = 0.593 kcal/mol (298 K): 1.0 = alternatives far higher in energy, 0.5 = even tie between two states. HIP/HIPR only take part when HIP is chosen. A relative measure from RAPA's hydrogen-bond energies, not a calibrated probability; empty where no energies were compared |
 | `state_energies` | energies of all candidate states (e.g. `HID:-2.05;HIE:3.68;...`) |
 
 ### 4.2 [input_pdb_prefix or specified_output_prefix]_#.pdb   

@@ -31,6 +31,7 @@ debug = False
 out_folder = ''
 out_info_file = ''
 MAX_ITER = 512 # maximum loop for recursive, just as insurance
+confidence_kT = 0.593 # kcal/mol (298 K): temperature of the Boltzmann weights reported as per-residue confidence
 ECutOff = 1.0 ##Degenerate cases # this will be set when user specified "--single_pdb_out"
 max_outputs = 0 # cap on number of output PDBs (0 = no cap), set by --max_outputs
 outputs_truncated = False # set to True when the --max_outputs cap stops further branching

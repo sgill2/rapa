@@ -5,7 +5,7 @@ For every output PDB, one row per residue whose state RAPA can change (HIS/ASN/G
 any residue RAPA touched, e.g. CYS->CYM next to a metal):
 
     output_file, chain, resnum, icode, input_name, output_name, flipped, changed, source,
-    energy, gap_to_next_best, state_energies
+    energy, gap_to_next_best, confidence, state_energies
 
 source is one of:
     assigned            lowest-energy state, clearly better than the alternatives
@@ -23,20 +23,28 @@ state minus the chosen one (larger = more confident). 0 means a tie that RAPA se
 negative means this state was not the lowest-energy one (a degenerate branch, or HIP, which is chosen when both
 nitrogens are individually favorable). HIP/HIPR energies are listed in state_energies but not used for the gap.
 
+confidence is the Boltzmann weight of the chosen state among the candidate states, exp(-E/kT) / sum(exp(-E_i/kT))
+at kT = 0.593 kcal/mol (298 K): 1.0 = the alternatives are far higher in energy, 0.5 = an even tie between two
+states. HIP/HIPR only take part when HIP is the chosen state. It is a relative measure from RAPA's hydrogen-bond
+energies, not a calibrated probability, and it is empty where no energies were compared (defaults, fixed, metal).
+
 Copyright (c) 2025 Ventus Therapeutics U.S., Inc.
 Released under the MIT License (see LICENSE).
 """
 
 import csv
 import json
+import math
 import os
+
+from . import global_constants as gc
 
 FAMILY = {'HIS': 'HIS', 'HID': 'HIS', 'HIE': 'HIS', 'HIP': 'HIS', 'HIM': 'HIS',
           'ASN': 'ASN', 'GLN': 'GLN',
           'ASP': 'ASP', 'ASH': 'ASP', 'GLU': 'GLU', 'GLH': 'GLU'}
 
 COLUMNS = ['output_file', 'chain', 'resnum', 'icode', 'input_name', 'output_name', 'flipped', 'changed',
-           'source', 'energy', 'gap_to_next_best', 'state_energies']
+           'source', 'energy', 'gap_to_next_best', 'confidence', 'state_energies']
 
 _input_names = {}   # (chain, resnum, icode) -> residue name in the input PDB
 _outputs = []       # [(output file name, [row dicts])]
@@ -69,6 +77,21 @@ def _state_label(res):
     return res.resname
 
 
+def boltzmann_confidence(state_energies, chosen, kT=None):
+    """
+    Boltzmann weight of the chosen state among the candidates (see the module docstring), or None if the chosen
+    state is not among them. HIP/HIPR are left out unless HIP is the chosen state.
+    """
+    kT = gc.confidence_kT if kT is None else kT
+    if not state_energies or chosen not in state_energies:
+        return None
+    candidates = {name: e for name, e in state_energies.items()
+                  if name == chosen or name not in ('HIP', 'HIPR') or chosen in ('HIP', 'HIPR')}
+    lowest = min(candidates.values())
+    weights = {name: math.exp(-(e - lowest) / kT) for name, e in candidates.items()}
+    return weights[chosen] / sum(weights.values())
+
+
 def _row(file_name, res):
     key = _key(res)
     input_name = _input_names.get(key, res.resname)
@@ -77,9 +100,10 @@ def _row(file_name, res):
     state_energies = getattr(res, 'rapa_state_energies', None) if source in ('assigned', 'degenerate_branch') else None
     energy = getattr(res, 'rapa_energy', None) if state_energies is not None else None
 
-    gap = None
+    gap = confidence = None
     if state_energies and energy is not None:
         label = getattr(res, 'rapa_state', None) or _state_label(res)
+        confidence = boltzmann_confidence(state_energies, label)
         # HIP is chosen by its own rule (both nitrogens favorable), not by total energy, so it is not a competitor
         others = [e for name, e in state_energies.items() if name != label and name not in ('HIP', 'HIPR')]
         if others:
@@ -97,6 +121,7 @@ def _row(file_name, res):
         'source': source,
         'energy': _round(energy),
         'gap_to_next_best': _round(gap),
+        'confidence': _round(confidence),
         'state_energies': {k: _round(v) for k, v in sorted(state_energies.items())} if state_energies else None,
     }
 
@@ -153,6 +178,8 @@ def _describe(row):
     if row['gap_to_next_best'] is not None:
         detail += f", next best +{row['gap_to_next_best']:.2f}" if row['gap_to_next_best'] >= 0 \
             else f", next best {row['gap_to_next_best']:.2f}"
+    if row.get('confidence') is not None:
+        detail += f", confidence {row['confidence']:.2f}"
     return f"{row['chain']}:{row['resnum']}{row['icode']} {change} ({detail})"
 
 

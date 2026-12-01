@@ -3,6 +3,9 @@ Models: 1: [<Model id=0>]
 Chains: 1: [<Chain id=A>]
 
 
+Chain termini scored as charged groups:
+ LYS-261 of chain A: C-terminus (COO-, OXT accepts)
+
 ####################################################################################################
 Total number of unknown residues: 33
 Unknown residues:
@@ -39,6 +42,11 @@ Unknown residues:
  GLN-249 of chain A
  ASN-253 of chain A
  GLN-255 of chain A
+
+Metal sites:
+ HIS-94 of chain A coordinates ZN-262: set to HIM
+ HIS-96 of chain A coordinates ZN-262: set to HIM
+ HIS-119 of chain A coordinates ZN-262: set to HIM
 ####################################################################################################
 Residues w/ degenerate states: (energy of different states within 1 kcal/mol)
  HIS-122 of chain A
@@ -46,26 +54,26 @@ Residues w/ degenerate states: (energy of different states within 1 kcal/mol)
 Changes relative to the input PDB (flipped = side chain rotated 180 degrees):
 In all 2 outputs:
  A:3 HIS -> HIE (no_polar_neighbors)
- A:4 HIS -> HID, flipped (assigned, E=-0.41, next best +0.41)
+ A:4 HIS -> HID, flipped (assigned, E=-0.41, next best +0.41, confidence 0.50)
  A:10 HIS -> HIE (no_polar_neighbors)
- A:15 HIS -> HIE (assigned, E=-6.26, next best +6.26)
- A:17 HIS -> HIE (assigned, E=0.00, next best +0.00)
- A:36 HIS -> HIE (assigned, E=0.00, next best +0.00)
- A:64 HIS -> HID (assigned, E=0.00, next best +0.00)
+ A:15 HIS -> HIE (assigned, E=-6.26, next best +6.26, confidence 1.00)
+ A:17 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.49)
+ A:36 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.33)
+ A:64 HIS -> HID (assigned, E=0.00, next best +0.00, confidence 0.33)
  A:94 HIS -> HIM (metal)
  A:96 HIS -> HIM (metal)
- A:107 HIS -> HID (assigned, E=-2.05, next best +2.05)
+ A:107 HIS -> HID (assigned, E=-2.05, next best +2.05, confidence 0.94)
  A:119 HIS -> HIM (metal)
- A:178 ASN flipped (assigned, E=-2.45, next best +1.16)
- A:253 ASN flipped (assigned, E=-0.83, next best +3.84)
+ A:178 ASN flipped (assigned, E=-2.45, next best +1.16, confidence 0.88)
+ A:253 ASN flipped (assigned, E=-0.83, next best +3.84, confidence 1.00)
 Only in 1bcd_0.pdb:
- A:122 HIS -> HID (degenerate_branch, E=-0.98, next best +0.48)
+ A:122 HIS -> HID (degenerate_branch, E=-0.98, next best +0.48, confidence 0.62)
 Only in 1bcd_1.pdb:
- A:122 HIS -> HID, flipped (degenerate_branch, E=-0.50, next best -0.48)
+ A:122 HIS -> HID, flipped (degenerate_branch, E=-0.50, next best -0.48, confidence 0.28)
 13 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1bcd_outputs/1bcd_summary.csv, 1bcd_outputs/1bcd_summary.json
 ####################################################################################################
-Done. Execution time is: 10.640128 seconds
+Done. Execution time is: 10.674006 seconds
 Number of files generated: 2 and files generated:
 ./1bcd_outputs/1bcd_0.pdb
 ./1bcd_outputs/1bcd_1.pdb
