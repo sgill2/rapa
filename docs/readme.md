@@ -29,31 +29,36 @@ Minimum of Python 3.10 is required.
 
 
 ## Usage
-### Preparing Files for RAPA (not supported by this repository)
-#### RAPA requires that the input PDB file meet the following criteria
-1. **No gaps** – Protein structure must be contiguous. There must be no missing residues or missing atoms.  
-2. **No steric clashes** – The structure must not contain steric clashes.  
-3. **No hydrogen atoms** – The PDB file must not contain hydrogen atoms.  
-4. **AMBER format** – All residue names must follow the AMBER format.  
+### Preparing Files for RAPA
+#### Input requirements
+1. **No gaps** – Protein structure must be contiguous. There must be no missing residues or missing atoms (gap filling is not supported by this repository).
+2. **No steric clashes** – The structure must not contain steric clashes.
+
+#### Handled automatically
+- **File format:** PDB or mmCIF (`.cif`/`.mmcif`). mmCIF is converted to PDB format internally, so chain IDs must be a single character and the structure must have at most 99,999 atoms.
+- **Hydrogens:** hydrogen and deuterium atoms in the input are removed (RAPA places its own); `--ligand` residues keep theirs, as they are used to type the ligand.
+- **Residue names:** standard PDB names (HIS, ASP, CYS, ...) and AMBER names (HID/HIE/HIP, ASH/GLH, CYX/CYM, LYN, ...) are read as they are, and CHARMM names HSD/HSE/HSP/LSN are mapped to HID/HIE/HIP/LYN. Protein residues RAPA does not recognize (e.g. MSE) are listed with a warning in the `.info` file: they are kept in the output but not used as hydrogen-bond partners.
+
+All of this happens on a copy in the output folder; the input file is never modified. What was done is listed under "Input preparation" in the `.info` file.
 
 ---
 ### Running RAPA  
 
 #### Basic Usage  
-RAPA is executed with a PDB file as input. For instance, to run RAPA on the PDB file `1xl2_noH.pdb` ( **having no gaps, no steric clashes, no hydrogen atoms and has all residue names in AMBER format**) in the examples folder, the following steps can be executed:
+RAPA is executed with a PDB or mmCIF file as input. For instance, to run RAPA on the PDB file `1xl2_noH.pdb` (**no gaps, no steric clashes**) in the examples folder:
 ``` bash
 $cd <path to rapa folder>/examples/
 $rapa -pID [input_pdb_name.pdb] -o [out_name]   
 $rapa -pID 1xl2_noH.pdb -o 1xl2_out  
 ```
 ##### Notes
-1. The provided PDBs in the example folder have **no gaps, no steric clashes, no hydrogen atoms and has all residue names in AMBER format**, hence meeting the conditions to run RAPA on it.
+1. The provided PDBs in the example folder have **no gaps and no steric clashes**, hence meeting the conditions to run RAPA on them.
 
 #### Command-Line Arguments  
 
 ##### `-pID` or `--protein_id` (Required)  
 - **Type:** String  
-- **Description:** Specifies the input PDB file. It can include a directory (e.g. `examples/1bcd_noH.pdb`) and the `.pdb` extension can be omitted. The input folder is never modified.
+- **Description:** Specifies the input PDB or mmCIF file. It can include a directory (e.g. `examples/1bcd_noH.pdb`) and the `.pdb`/`.cif` extension can be omitted. The input folder is never modified.
 - **Example:**  
   ```bash 
   $cd <path to rapa folder>/examples/

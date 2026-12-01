@@ -38,6 +38,7 @@ from . import ligand as lig
 from . import close_atoms as cats
 from . import residue_selection as rsel
 from . import summary
+from . import prepare
 from .errors import RapaInputError, RapaInternalError
 from . import __version__
 from .misc import prettify_time, Logger, generate_pymol_script, clean_pdb_atom_id, put_pdb_record_back
@@ -51,74 +52,14 @@ def get_unknown_list_for_pml(structure):
     return all_unknown_residues
 
 
-def is_hydrogen_atom_line(line):
-    """
-    Determine whether an ATOM/HETATM PDB line represents a hydrogen atom.
-
-    Primary check uses the element symbol column (columns 77-78, 0-indexed
-    76:78) per the PDB format spec. If that column is blank/absent (common in
-    older or loosely-formatted PDBs), falls back to a heuristic on the atom
-    name field (columns 13-16, 0-indexed 12:16).
-    """
-    element = line[76:78].strip() if len(line) >= 78 else ''
-    if element:
-        return element.upper() == 'H'
-
-    # Fallback: infer from atom name when element column is missing.
-    atom_name = line[12:16].strip() if len(line) >= 16 else ''
-    if not atom_name:
-        return False
-    # Standard PDB atom-name convention: hydrogens either start with 'H'
-    # (e.g. "H", "HA", "HB2") or, when the name is 4 characters and starts
-    # with a digit due to right-justification rules, have 'H' as the next
-    # character (e.g. "1HB2", "2HD1").
-    if atom_name[0] == 'H':
-        return True
-    if atom_name[0].isdigit() and len(atom_name) > 1 and atom_name[1] == 'H':
-        return True
-    return False
-
-
-def strip_hydrogens_from_pdb(in_path, out_folder, keep_resnames=()):
-    """
-    Read the PDB at in_path, remove all hydrogen ATOM/HETATM records, and
-    write the result to {out_folder}/{basename}_stripH.pdb.
-    Hydrogens of residues named in keep_resnames (the --ligand residues) are kept.
-
-    This is an intermediate file: the caller is responsible for deleting it.
-    Returns the full path of the written file.
-    """
-    if not os.path.exists(in_path):
-        raise FileNotFoundError(f"Input PDB file not found: {in_path}")
-
-    base = os.path.splitext(os.path.basename(in_path))[0]
-    out_path = os.path.join(out_folder, f"{base}_stripH.pdb")
-
-    num_removed = 0
-    num_kept = 0
-    with open(in_path, 'r') as fin, open(out_path, 'w') as fout:
-        for line in fin:
-            if (line.startswith(('ATOM', 'HETATM')) and is_hydrogen_atom_line(line)
-                    and line[17:20].strip() not in keep_resnames):
-                num_removed += 1
-                continue
-            if line.startswith(('ATOM', 'HETATM')):
-                num_kept += 1
-            fout.write(line)
-
-    print(f"Removed {num_removed} hydrogen atom record(s) from {in_path}; "
-          f"{num_kept} non-hydrogen atom record(s) written to {out_path}")
-
-    return out_path
-
-
 def parse_arguments(argv):
     """
     process arguments and parse them to global when needed
     """
     parser = argparse.ArgumentParser(prog='rapa', description='RAPA: Rotamer And Protonation Assignment')
     parser.add_argument('-pID', '--protein_id',dest='protID', type=str, required=True, metavar='',
-                        help='Input protein ID name. It is a required argument of data type string.')
+                        help='Input structure: a PDB or mmCIF (.cif) file, with or without the extension. '
+                             'Hydrogens are removed and CHARMM residue names (HSD/HSE/HSP) are mapped automatically.')
 
     parser.add_argument('-o', '--out_name',dest='out_prefix', type=str, default='', metavar='',
                         help='Prefix of output file name. It is an optional argument of data type string. If not provided, it will use the default value as "[pID]_out". ')
@@ -199,10 +140,13 @@ def check_options(args):
     Validate and normalize the options shared by the command line and run(). Raises RapaInputError.
     Adds: input_pdb (path), protID (file name without extension), ligand_names, fixes.
     """
-    # the input can be given with or without .pdb, and may include a directory
+    # the input can be given with or without .pdb (or .cif), and may include a directory
     path = args.protID
-    if not os.path.isfile(path) and os.path.isfile(path + '.pdb'):
-        path = path + '.pdb'
+    if not os.path.isfile(path):
+        for ext in ('.pdb', '.cif'):
+            if os.path.isfile(path + ext):
+                path = path + ext
+                break
     if not os.path.isfile(path):
         raise RapaInputError(f"the input pdb file {path} does not exist")
     args.input_pdb = path
@@ -285,12 +229,11 @@ def _run(args, program_call):
     if not os.path.isfile(pdb_file):
         raise RapaInputError(f"the input pdb file {pdb_file} does not exist")
 
-    # Remove hydrogens from the input PDB before doing anything else.
-    # RAPA requires hydrogen-free input; this makes that requirement automatic
-    # instead of relying on the user to have pre-stripped hydrogens themselves.
-    # The stripped copy is an intermediate file written to the output folder
-    # (the user's input folder is left untouched) and deleted at the end.
-    stripped_pdb_path = strip_hydrogens_from_pdb(pdb_file, args.output_folder, keep_resnames=args.ligand_names)
+    # Prepare the input before doing anything else: convert mmCIF, remove hydrogens (RAPA places its own),
+    # map CHARMM residue names. The prepared copy is an intermediate file written to the output folder
+    # (the user's input folder is left untouched) and deleted below.
+    stripped_pdb_path, prepare_lines = prepare.prepare_input(pdb_file, args.output_folder,
+                                                             keep_resnames=args.ligand_names)
 
     # then clean up the (hydrogen-free) input pdb file atom ID
     cleaned_id_pdb_name, cleaned_id_pdb_full_path = clean_pdb_atom_id(stripped_pdb_path)
@@ -313,6 +256,8 @@ def _run(args, program_call):
         fInfo.flush()
         fInfo.write(f"Models: {num_models}: {structure.child_list}\n")
         fInfo.write(f"Chains: {num_chains}: {chains}\n\n")
+        if prepare_lines:
+            fInfo.write("Input preparation:\n" + ''.join(f" {line}" for line in prepare_lines) + "\n")
         fInfo.flush()
 
     if gc.debug:
