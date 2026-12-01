@@ -24,6 +24,8 @@ Copyright (c) 2025 Ventus Therapeutics U.S., Inc.
 Released under the MIT License (see LICENSE).
 """
 
+import contextlib
+
 import numpy as np
 
 from . import global_constants as gc
@@ -38,6 +40,56 @@ def is_ligand_residue(residue):
 def is_ligand_atom(atom):
     """True if this atom belongs to a residue selected as a ligand."""
     return is_ligand_residue(atom.get_parent())
+
+
+_waters_ignored = False
+
+
+def is_water_residue(residue):
+    """True if this residue is a crystallographic water included with --waters (and not inside waters_ignored())."""
+    return not _waters_ignored and getattr(residue, 'is_water', False)
+
+
+@contextlib.contextmanager
+def waters_ignored():
+    """
+    Leave waters out of scoring inside this block. Used for the HIP test: without an electrostatics or pKa term,
+    best-case waters next to both ring nitrogens would make every solvated His look protonated.
+    """
+    global _waters_ignored
+    previous, _waters_ignored = _waters_ignored, True
+    try:
+        yield
+    finally:
+        _waters_ignored = previous
+
+
+def is_water_atom(atom):
+    """True if this atom belongs to a water included with --waters."""
+    return is_water_residue(atom.get_parent())
+
+
+def is_fixed_partner_residue(residue):
+    """True for non-protein residues that take part in scoring as fixed partners: --ligand residues and --waters."""
+    return is_ligand_residue(residue) or is_water_residue(residue)
+
+
+def is_fixed_partner_atom(atom):
+    return is_fixed_partner_residue(atom.get_parent())
+
+
+def pseudo_hydrogen_toward(donor_atom, partner_atom, bond_length=None):
+    """
+    Hydrogen coordinate for a water donor: one O-H bond length from the oxygen, pointing straight at the partner
+    (the best-case orientation, theta = 0). Waters are free to rotate, so each contact is scored as if the water
+    were oriented for it.
+    """
+    bond_length = gc.water_OH_dist if bond_length is None else bond_length
+    direction = partner_atom.coord - donor_atom.coord
+    norm = np.linalg.norm(direction)
+    if norm < 1e-8:
+        return donor_atom.coord.copy()
+    return donor_atom.coord + bond_length * direction / norm
 
 
 def _is_hydrogen(atom):
@@ -116,6 +168,8 @@ def setup_ligands(structure, ligand_names):
 
     lines = []
     for res in ligands:
+        if res.resname.strip() in gc.water_resnames:
+            raise RapaInputError(f"{res.resname.strip()} is a water; use --waters instead of --ligand")
         summary = type_ligand_residue(res)
         label = f"{res.resname.strip()}-{res.id[1]} of chain {res.get_parent().id}"
         lines.append(f" {label}: donors {summary['donor'] or '-'}, acceptors {summary['acceptor'] or '-'}, "
@@ -125,3 +179,32 @@ def setup_ligands(structure, ligand_names):
                          f"O atoms are treated as acceptors and N atoms are ignored. "
                          f"Provide the ligand with explicit hydrogens for a better result.\n")
     return lines
+
+
+def find_water_residues(structure):
+    """All water residues in the structure (residue names in gc.water_resnames)."""
+    return [res for res in structure.get_residues() if res.resname.strip() in gc.water_resnames]
+
+
+def setup_waters(structure):
+    """
+    Mark crystallographic waters as fixed hydrogen-bond partners for --waters.
+
+    Each water oxygen can donate and accept (behavior "both"). Water hydrogens are not used: a water is free to
+    rotate, so every contact is scored at its best-case geometry (hydrogen or lone pair pointing straight at the
+    partner) and like-like repulsion is not applied. This is optimistic for a water with many partners, but it
+    lets bridging waters take part in the scoring without having to orient them.
+
+    Returns report lines for the .info file.
+    """
+    waters = find_water_residues(structure)
+    for res in waters:
+        res.is_water = True
+        for atom in res:
+            element = (atom.element or '').strip().upper() or atom.get_id().lstrip('0123456789')[:1].upper()
+            atom.ligand_behavior = gc.both if element == 'O' else gc.doesNothing
+    if not waters:
+        return ["Waters (--waters): none found in the input\n"]
+    names = sorted({res.resname.strip() for res in waters})
+    return [f"Waters used as hydrogen-bond partners (--waters): {len(waters)} ({', '.join(names)}), "
+            f"scored at best-case orientation\n"]

@@ -21,6 +21,7 @@ SOFTWARE.
 
 import Bio.PDB
 from . import global_constants as gc
+from . import ligand as lig
 def if_two_atoms_are_same(atom1, atom2):
     """
     Checking if two atom object are the same by checking the coordinates, residue number, and name
@@ -114,7 +115,7 @@ class rapa_atom(Bio.PDB.Atom.Atom):
         self.coord = atom.coord
         self.bfactor = atom.get_bfactor()
         self.coord_vector = atom.get_vector()
-        if getattr(self.parent, 'is_ligand', False):
+        if lig.is_fixed_partner_residue(self.parent):
             # ligand atoms are typed once from their element and hydrogens (see ligand.py)
             self.atomBehavior = getattr(atom, 'ligand_behavior', gc.doesNothing)
         else:
@@ -127,7 +128,7 @@ class rapa_atom(Bio.PDB.Atom.Atom):
        """  gives info regarding if provided atom is part of backbone.
             Note:Treating Proline's N as part of backbone """
 
-       if getattr(self.parent, 'is_ligand', False):
+       if lig.is_fixed_partner_residue(self.parent):
            return 0
        return 1 if self.name in gc.atoms_backbone else 0
        

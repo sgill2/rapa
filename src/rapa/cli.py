@@ -35,6 +35,7 @@ from . import hydrogen_placement_sp2 as hsp2
 from . import state_assignment as sa
 from . import global_constants as gc
 from . import ligand as lig
+from . import close_atoms as cats
 from . import residue_selection as rsel
 from . import summary
 from .errors import RapaInputError, RapaInternalError
@@ -151,6 +152,14 @@ def parse_arguments(argv):
                              'partners, e.g. --ligand LIG or --ligand LIG,NAG. Ligand hydrogens in the input are '
                              'kept and used to identify donors; without them only O atoms are used (as acceptors).')
 
+    parser.add_argument('--waters', dest='waters', action='store_true',
+                        help='Include crystallographic waters (HOH/WAT/...) as hydrogen-bond partners. Each water '
+                             'can donate and accept and is scored at its best-case orientation. Default: off')
+
+    parser.add_argument('--clash', dest='clash', action='store_true',
+                        help='Penalize candidate states whose polar hydrogens overlap carbon/sulfur atoms by more '
+                             'than 0.4 Angstrom (catches flips that look good for H-bonds but clash). Default: off')
+
     parser.add_argument('--fix', dest='fix', action='append', default=[], metavar='',
                         help='Pin residues to a state instead of letting RAPA assign them: CHAIN:RESNUM:STATE, '
                              'comma-separated or repeated, e.g. --fix A:94:HIP,A:120:ASNR. States: HID, HIE, HIP, '
@@ -234,6 +243,8 @@ def configure_run(args):
     gc.out_folder = args.output_folder
     gc.out_info_file = os.path.join(args.output_folder, f"{args.out_prefix}.info")
     gc.max_outputs = args.max_outputs
+    gc.clash_check = bool(getattr(args, 'clash', False))
+    cats.reset_clash_cache()
     gc.outputs_truncated = False
     gc.ECutOff = 0 if args.single_pdb_out else 1
     summary.reset()
@@ -381,6 +392,11 @@ def _run(args, program_call):
     if args.ligand_names:
         selection_lines.append("Ligands used as hydrogen-bond partners:\n")
         selection_lines += lig.setup_ligands(structure, args.ligand_names)
+    if getattr(args, 'waters', False):
+        selection_lines += lig.setup_waters(structure)
+    if gc.clash_check:
+        selection_lines.append(f"Clash term (--clash): polar H vs C/S overlap beyond {gc.clash_allowance} A costs "
+                               f"{gc.clash_k} kcal/mol/A^2 x excess^2\n")
 
     # pin --fix residues and residues outside the --around region
     if args.fixes or out_of_region_keys:
@@ -431,6 +447,7 @@ def _run(args, program_call):
     settings = {'input_pdb': args.input_pdb, 'energy_cutoff_kcal_mol': gc.ECutOff,
                 'ligands': sorted(args.ligand_names), 'around_angstrom': args.around,
                 'fixed': {rsel.format_key(k): v for k, v in args.fixes.items()},
+                'waters': bool(getattr(args, 'waters', False)), 'clash': gc.clash_check,
                 'keep_asp_glu': args.keep_asp_glu, 'max_outputs': args.max_outputs or None,
                 'outputs_truncated': gc.outputs_truncated}
     summary_csv, summary_json = summary.write_files(args.output_folder, args.out_prefix, settings)
@@ -519,7 +536,7 @@ def _run_with_logging(args, program_call, verbose=True):
 
 def run(pdb, out_prefix=None, output_dir=None, ligands=(), fix=(), around=None, max_outputs=0,
         single_output=False, keep_asp_glu=False, pymol=False, log=False, debug=False, keep_hlp=False,
-        hlp_known=False, verbose=False):
+        hlp_known=False, verbose=False, waters=False, clash=False):
     """
     Run RAPA from Python.
 
@@ -534,6 +551,7 @@ def run(pdb, out_prefix=None, output_dir=None, ligands=(), fix=(), around=None, 
         ligands       --ligand, a list of residue names
         fix           --fix, a list of "CHAIN:RESNUM:STATE" strings
         around        --around (Angstrom); max_outputs: --max_outputs
+        waters        --waters; clash: --clash
         single_output -s; keep_asp_glu: -k; pymol: --pymol; log: -l; debug: -d
         keep_hlp      -k_hlp; hlp_known: -hlp
         verbose       print progress to stdout (default off)
@@ -546,11 +564,13 @@ def run(pdb, out_prefix=None, output_dir=None, ligands=(), fix=(), around=None, 
     args = argparse.Namespace(protID=str(pdb), out_prefix=out_prefix or '', output_dir=output_dir,
                               single_pdb_out=single_output, log_file=log, debug=debug, keep_hlp=keep_hlp,
                               keep_asp_glu=keep_asp_glu, HLPsp2_known=hlp_known, ligand=list(ligands),
-                              fix=list(fix), around=around, max_outputs=max_outputs, pymol=pymol)
+                              fix=list(fix), around=around, max_outputs=max_outputs, pymol=pymol,
+                              waters=waters, clash=clash)
     check_options(args)
     options = {k: v for k, v in dict(out_prefix=out_prefix, output_dir=output_dir, ligands=list(ligands),
                                        fix=list(fix), around=around, max_outputs=max_outputs,
-                                       single_output=single_output, keep_asp_glu=keep_asp_glu).items() if v}
+                                       single_output=single_output, keep_asp_glu=keep_asp_glu,
+                                       waters=waters, clash=clash).items() if v}
     return _run_with_logging(args, f"rapa.run({str(pdb)!r}, {options})", verbose=verbose)
 
 

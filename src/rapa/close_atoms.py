@@ -26,6 +26,7 @@ SOFTWARE.
 
 
 import os, sys
+import weakref
 import Bio.PDB
 from Bio.PDB import calc_angle, Vector
 import numpy as np
@@ -577,6 +578,8 @@ def get_hydrogen_connected_to_donor(atomDonor, log_file=0):
     Input:-atomDonor: The donor atom
     Output: -atom3:the connected hydrogen
     """
+    if lig.is_water_atom(atomDonor):
+        return []  # water hydrogens are not modelled; see ligand.pseudo_hydrogen_toward
     if lig.is_ligand_atom(atomDonor):
         return lig.get_ligand_hydrogens_bonded_to(atomDonor)
     ##check for the backbone nitrogen as a donor-else look into side chain atoms
@@ -667,7 +670,17 @@ def compute_energy_as_acceptor(acceptorAt, lp_vec, donorAt, attractive = 1, atyp
     gamma = get_gamma(donorAt_vec, acceptorAt.get_vector(), lp_vec)
 
 ##############################COMPUTE ENERGY################################################################
-    if(attractive==1):
+    if(attractive==1 and lig.is_water_atom(atom2)):
+        # water donating to this acceptor: assume one of its hydrogens points straight at the acceptor
+        atom3Coord = lig.pseudo_hydrogen_toward(atom2, atom1)
+        r, theta = get_r_theta(atom1, atom2, atom3Coord, hydNotAtom = 1)
+        # never repulsive: a water too close to sit on the potential's attractive side is most likely misplaced or
+        # partially occupied, and should not count against a state
+        energy = min(hbond_energy(r, theta, gamma, attractive), 0.0)
+        check_energy_range(energy)
+        enValAcc.append([energy])
+        enSumAcc = enSumAcc+energy
+    elif(attractive==1):
         hPresent =0
         ##check if the backbone nitrogen has hydrogen present-as often it doesn't (due to being the first atom of the chain, etc)
         if(atom2.id == 'N' and not lig.is_ligand_atom(atom2)):
@@ -698,6 +711,9 @@ def compute_energy_as_acceptor(acceptorAt, lp_vec, donorAt, attractive = 1, atyp
 
                 enValAcc.append([energy])
                 enSumAcc = enSumAcc+energy                    
+    elif lig.is_water_atom(donorAt):
+        # a water can always turn a hydrogen, not a lone pair, toward this acceptor: no repulsion
+        pass
     elif lig.is_ligand_atom(donorAt):
         # ligand acceptors have no lone-pair atoms: assume one points straight at this acceptor
         atom3Coord = lig.pseudo_lonepair_toward(donorAt, acceptorAt)
@@ -783,9 +799,11 @@ def compute_energy_as_donor(acceptorAt, hh_coord, donorAt, attractive = 1, atype
     enSumDon = 0
 
     ## Compute Gamma and then energy###
-    if(attractive ==1 and lig.is_ligand_atom(acceptorAt)):
-        # ligand acceptors have no lone-pair atoms: assume one points straight at the donor
+    if(attractive ==1 and lig.is_fixed_partner_atom(acceptorAt)):
+        # ligand and water acceptors have no lone-pair atoms: assume one points straight at the donor
         energy = hbond_energy(r, theta, 0.0, attractive=True)
+        if lig.is_water_atom(acceptorAt):
+            energy = min(energy, 0.0)  # never repulsive, see compute_energy_as_acceptor
         check_energy_range(energy)
         enValDon.append([energy])
         enSumDon = enSumDon + energy
@@ -836,6 +854,9 @@ def compute_energy_as_donor(acceptorAt, hh_coord, donorAt, attractive = 1, atype
                 param.append([donorAt, donorAt.parent, atom1.parent, atom2.parent, atom1, atom1.coord, atom2,
                               atom2.coord, hName, atom3, k, LP_coord, r,theta, gamma, energy, attractive, atype,
                               allCloseAtoms, closeAtmsTBD, donorAt.parent.isRotamer])
+    elif lig.is_water_atom(atom1):
+        # a water can always turn a lone pair, not a hydrogen, toward this donor: no repulsion
+        pass
     else:
         hPresent =0
 
@@ -957,3 +978,58 @@ def calc_lone_pair_toward_donor(A, X, B, r=1.0, tol=1e-8):
     LP_coord = A + r * d
     return {"d": d, "LP": LP_coord, "exact": exact}
 
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Steric clash term (--clash)
+
+_clash_search_cache = {}
+
+
+def reset_clash_cache():
+    _clash_search_cache.clear()
+
+
+def _clash_neighbor_search(structure):
+    """NeighborSearch over the structure's carbon/sulfur atoms, cached per structure object."""
+    entry = _clash_search_cache.get(id(structure))
+    if entry is not None and entry[0]() is structure:
+        return entry[1]
+    atoms = [a for a in structure.get_atoms() if (a.element or '').strip().upper() in gc.clash_elements]
+    ns = Bio.PDB.NeighborSearch(atoms) if atoms else None
+    _clash_search_cache[id(structure)] = (weakref.ref(structure), ns)
+    return ns
+
+
+def clash_energy_for_hydrogen(h_coord, own_residue, structure):
+    """
+    Penalty (kcal/mol, >= 0) for van der Waals overlap between a polar hydrogen and carbon/sulfur atoms of other
+    residues, beyond gc.clash_allowance. Returns (energy, [(atom, overlap), ...]) for the clashing contacts.
+    """
+    ns = _clash_neighbor_search(structure)
+    if ns is None:
+        return 0.0, []
+    r_h = gc.vdw_radii['H']
+    reach = r_h + max(gc.vdw_radii[e] for e in gc.clash_elements) - gc.clash_allowance
+    energy, contacts = 0.0, []
+    for atom in ns.search(np.asarray(h_coord, dtype='f'), reach):
+        if atom.get_parent() is own_residue:
+            continue
+        overlap = r_h + gc.vdw_radii[atom.element.strip().upper()] - float(np.linalg.norm(atom.coord - h_coord))
+        excess = overlap - gc.clash_allowance
+        if excess > 0:
+            energy += gc.clash_k * excess**2
+            contacts.append((atom, overlap))
+    return energy, contacts
+
+
+def clash_energy_for_donor(hvyAt):
+    """Clash penalty summed over the hydrogens attached to a donor atom of a candidate state."""
+    residue = hvyAt.get_parent()
+    structure = residue.get_parent().get_parent().get_parent()
+    total, contacts = 0.0, []
+    for h in get_hydrogen_connected_to_donor(hvyAt):
+        energy, found = clash_energy_for_hydrogen(h.coord, residue, structure)
+        total += energy
+        contacts += [(h, atom, overlap) for atom, overlap in found]
+    return total, contacts

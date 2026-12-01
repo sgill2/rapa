@@ -40,6 +40,7 @@ from . import hydrogen_placement_sp3 as hsp3
 from . import close_atoms as cats
 from . import global_constants as gc
 from . import summary
+from . import ligand as lig
 from .errors import RapaInternalError
 def setup_HIS(HISres, structure, HIStype = None):
 
@@ -942,6 +943,14 @@ def compute_energy_for_given_atoms(resState, givenAtoms):
             #If the heavy atom is a donor the compute energy for all close atoms
             enValList, enSumTotalDonor = energy_of_donor_for_all_close_atoms(hvyAt, allCloseAtoms)
             enSumTotal = enSumTotal + enSumTotalDonor
+            if gc.clash_check:
+                # penalize this state's hydrogens for running into carbon/sulfur atoms (e.g. a flipped amide NH2)
+                clash, contacts = cats.clash_energy_for_donor(hvyAt)
+                enSumTotal = enSumTotal + clash
+                if gc.log_file and contacts:
+                    print(f"Clash penalty {clash:.3f} for {hvyAt} of {resState}: " + ', '.join(
+                        f"{h.id}-{a.get_parent().resname}{a.get_parent().id[1]}:{a.id} overlap {o:.2f}"
+                        for h, a, o in contacts))
             if gc.log_file:
                     print(f"energy sum donor from func:{enSumTotalDonor} and current enSumTotal:{enSumTotal}")
                     print(str(enValList))
@@ -1160,11 +1169,13 @@ def get_HIP_energies(resHIP, resHIPR):
             -enSumTotNE2Ro: energy for NE2 atom of HIP rotomer state
 
     """
-    enSumTotND1, enSumForND1 = compute_energy_for_given_atoms(resHIP, [resHIP['ND1']])
-    enSumTotNE2, enSumForNE2 = compute_energy_for_given_atoms(resHIP, [resHIP['NE2']])
+    # waters (--waters) do not count toward HIP: see ligand.waters_ignored
+    with lig.waters_ignored():
+        enSumTotND1, enSumForND1 = compute_energy_for_given_atoms(resHIP, [resHIP['ND1']])
+        enSumTotNE2, enSumForNE2 = compute_energy_for_given_atoms(resHIP, [resHIP['NE2']])
 
-    enSumTotND1Ro, enSumForND1Ro = compute_energy_for_given_atoms(resHIPR, [resHIPR['ND1']])
-    enSumTotNE2Ro, enSumForNE2Ro = compute_energy_for_given_atoms(resHIPR, [resHIPR['NE2']])
+        enSumTotND1Ro, enSumForND1Ro = compute_energy_for_given_atoms(resHIPR, [resHIPR['ND1']])
+        enSumTotNE2Ro, enSumForNE2Ro = compute_energy_for_given_atoms(resHIPR, [resHIPR['NE2']])
 
     # remember the HIP energies for the output summary
     resHIP.rapa_energy = float(enSumTotND1 + enSumTotNE2)

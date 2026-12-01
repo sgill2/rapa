@@ -35,6 +35,15 @@ ECutOff = 1.0 ##Degenerate cases # this will be set when user specified "--singl
 max_outputs = 0 # cap on number of output PDBs (0 = no cap), set by --max_outputs
 outputs_truncated = False # set to True when the --max_outputs cap stops further branching
 ligand_hbond_H_dist = 1.15 # max ligand heavy atom-H distance (Angstrom) to count the H as bonded
+water_OH_dist = 0.96 # O-H bond length (Angstrom) of the pseudo hydrogen used when a water donates
+water_resnames = ('HOH', 'WAT', 'H2O', 'DOD', 'TIP', 'SOL') # residue names treated as water by --waters
+
+# steric clash term (--clash): polar hydrogens placed for a candidate state vs carbon/sulfur atoms of other residues
+clash_check = False # set by --clash
+vdw_radii = {'H': 1.1, 'C': 1.7, 'S': 1.8} # Angstrom (Bondi; H as used by MolProbity)
+clash_elements = ('C', 'S') # N/O contacts are already scored by the hydrogen-bond terms
+clash_allowance = 0.4 # Angstrom of van der Waals overlap tolerated (MolProbity's "bad overlap" threshold)
+clash_k = 10.0 # kcal/mol/Angstrom^2: penalty = clash_k * (overlap - clash_allowance)^2
 
 ##### global constants
 

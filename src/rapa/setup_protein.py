@@ -31,6 +31,7 @@ import copy
 import numpy as np
 from . import rapa_residue_atom as rra
 from . import global_constants as gc
+from . import ligand as lig
 import Bio.PDB
 
 import warnings
@@ -329,7 +330,7 @@ def get_donor_acceptor_list(structure, aaType = 'ALL'):
 
     for residue in structure.get_residues():
         r = rra.rapa_residue(residue)
-        if r.is_valid_amino_acid() or getattr(residue, 'is_ligand', False):
+        if r.is_valid_amino_acid() or lig.is_fixed_partner_residue(residue):
             for atom in residue:
                 a = rra.rapa_atom(atom)
                 abehav = a.get_behavior()[0] 
@@ -373,7 +374,7 @@ def get_known_donor_acceptor_list_for_one_atom(structure, at, aaType = 'ALL'):
        
     for residue in structure.get_residues():
         r = rra.rapa_residue(residue)
-        if r.is_valid_amino_acid() or getattr(residue, 'is_ligand', False):
+        if r.is_valid_amino_acid() or lig.is_fixed_partner_residue(residue):
             for atom in residue:
                 myACurr = rra.rapa_atom(atom)
                 #checking if the residue is know, or part of backbone or atom is part of parent residue
