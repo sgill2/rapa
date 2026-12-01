@@ -3,6 +3,7 @@ Input preparation: turn the user's structure file into the hydrogen-free PDB tha
 
     - mmCIF input (.cif/.mmcif) is converted to PDB format
     - hydrogen and deuterium atoms are removed (except in --ligand residues, whose hydrogens are used for typing)
+    - alternate conformations are resolved: per residue, the conformer with the highest occupancy is kept
     - CHARMM residue names are mapped to their AMBER equivalents (HSD/HSE/HSP -> HID/HIE/HIP, LSN -> LYN)
     - protein (ATOM) residues RAPA does not recognize are reported: they are not used as hydrogen-bond partners
 
@@ -81,6 +82,38 @@ def mmcif_to_pdb(in_path, out_folder):
     return out_path
 
 
+def _residue_position(line):
+    """Chain, residue number and insertion code: an alternate conformer can even have another residue name."""
+    return line[21], line[22:27]
+
+
+def _occupancy(line):
+    try:
+        return float(line[54:60])
+    except ValueError:
+        return 1.0
+
+
+def choose_altlocs(lines):
+    """
+    For each residue with alternate conformations, the altloc to keep: highest mean occupancy over its atoms
+    (hydrogens ignored), ties to the first listed. Returns {residue position: (kept altloc, {altloc: occupancy})}.
+    """
+    totals = {}
+    for line in lines:
+        if line.startswith(('ATOM', 'HETATM')) and line[16] != ' ' and not is_hydrogen_atom_line(line):
+            per_altloc = totals.setdefault(_residue_position(line), {})
+            total, count = per_altloc.get(line[16], (0.0, 0))
+            per_altloc[line[16]] = (total + _occupancy(line), count + 1)
+    chosen = {}
+    for position, per_altloc in totals.items():
+        mean = {alt: total / count for alt, (total, count) in per_altloc.items()}
+        order = list(mean)
+        keep = max(order, key=lambda alt: (round(mean[alt], 3), -order.index(alt)))
+        chosen[position] = (keep, mean)
+    return chosen
+
+
 def prepare_input(in_path, out_folder, keep_resnames=()):
     """
     Write the hydrogen-free, renamed PDB that RAPA works on to {out_folder}/{basename}_stripH.pdb.
@@ -101,8 +134,18 @@ def prepare_input(in_path, out_folder, keep_resnames=()):
     num_removed = num_kept = 0
     renamed = {}
     unrecognized = {}
-    with open(source) as fin, open(out_path, 'w') as fout:
-        for line in fin:
+    with open(source) as fin:
+        input_lines = fin.readlines()
+    altlocs = choose_altlocs(input_lines)
+    with open(out_path, 'w') as fout:
+        for line in input_lines:
+            if line.startswith(('ATOM', 'HETATM', 'ANISOU')) and line[16] != ' ':
+                # alternate conformation: keep only the chosen conformer, written as a plain atom
+                if line[16] != altlocs[_residue_position(line)][0]:
+                    continue
+                line = line[:16] + ' ' + line[17:]
+            if line.startswith('ANISOU') and is_hydrogen_atom_line(line):
+                continue
             if line.startswith(('ATOM', 'HETATM')):
                 resname = line[17:20].strip()
                 if is_hydrogen_atom_line(line) and resname not in keep_resnames:
@@ -124,6 +167,13 @@ def prepare_input(in_path, out_folder, keep_resnames=()):
           f"{num_kept} non-hydrogen atom record(s) written to {out_path}")
     if num_removed:
         lines.append(f"Removed {num_removed} hydrogen/deuterium atom(s) from the input; RAPA places its own\n")
+    if altlocs:
+        detail = ', '.join(
+            f"{chain}:{num.strip()} " + ' '.join(f"{alt}{'*' if alt == keep else ''}={occ:.2f}" for alt, occ in occ_by_alt.items())
+            for (chain, num), (keep, occ_by_alt) in sorted(altlocs.items())[:10])
+        more = ', ...' if len(altlocs) > 10 else ''
+        lines.append(f"Alternate conformations: kept the highest-occupancy conformer (*) of {len(altlocs)} residue(s): "
+                     f"{detail}{more}\n")
     for (old, new), residues in sorted(renamed.items()):
         lines.append(f"Renamed {len(residues)} {old} residue(s) to {new} (CHARMM -> AMBER name)\n")
     for name, residues in sorted(unrecognized.items()):

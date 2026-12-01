@@ -37,6 +37,7 @@ Minimum of Python 3.10 is required.
 #### Handled automatically
 - **File format:** PDB or mmCIF (`.cif`/`.mmcif`). mmCIF is converted to PDB format internally, so chain IDs must be a single character and the structure must have at most 99,999 atoms.
 - **Hydrogens:** hydrogen and deuterium atoms in the input are removed (RAPA places its own); `--ligand` residues keep theirs, as they are used to type the ligand.
+- **Alternate conformations:** for each residue with alternate locations, the conformer with the highest mean occupancy is kept (ties: the first listed, usually A) and written as a plain atom; the others are dropped. This includes residues whose conformers are different amino acids.
 - **Residue names:** standard PDB names (HIS, ASP, CYS, ...) and AMBER names (HID/HIE/HIP, ASH/GLH, CYX/CYM, LYN, ...) are read as they are, and CHARMM names HSD/HSE/HSP/LSN are mapped to HID/HIE/HIP/LYN. Protein residues RAPA does not recognize (e.g. MSE) are listed with a warning in the `.info` file: they are kept in the output but not used as hydrogen-bond partners.
 
 All of this happens on a copy in the output folder; the input file is never modified. What was done is listed under "Input preparation" in the `.info` file.
