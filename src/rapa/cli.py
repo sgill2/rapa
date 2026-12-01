@@ -425,8 +425,14 @@ def _run(args, program_call):
         fInfo.flush()
     print(msg)
 
-    # first set the states of HIS/CYS around Zn
-    structure = sa.set_states_around_metal(structure)
+    # first set the residues that coordinate a metal (HIS->HIM, CYS->CYM, ASP/GLU kept deprotonated)
+    structure, metal_lines = sa.set_states_around_metal(structure)
+    if metal_lines:
+        metal_lines = ["Metal sites:\n"] + metal_lines
+        msg = '\n' + ''.join(metal_lines)
+        with open(gc.out_info_file, "a") as fInfo:
+            fInfo.write(msg)
+        print(msg)
     generated_files, _, branched_residues = sa.resolve_residue_ambiguities_in_one_structure(structure, set_original_centroid=True,
                                                                          generated_files=None, pdb_file_num=None,
                                                                          outprefix=args.out_prefix, branched_residues=None)

@@ -4,7 +4,7 @@ import sys, os
 PYMOL_CATEGORIES = [
     ('rapa_degenerate', 'red', 'several states within the energy cutoff, differs between outputs'),
     ('rapa_fixed', 'slate', 'pinned with --fix'),
-    ('rapa_metal', 'grey70', 'metal-coordinating HIS/CYS (HIM/CYM)'),
+    ('rapa_metal', 'grey70', 'metal-coordinating residues (HIM/CYM, ASP/GLU kept deprotonated)'),
     ('rapa_low_confidence', 'yellow', 'assigned, but the next best state is within 1 kcal/mol (or a tie)'),
     ('rapa_flipped', 'magenta', 'side chain flipped relative to the input'),
     ('rapa_changed', 'orange', 'protonation state changed relative to the input'),

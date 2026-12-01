@@ -1573,65 +1573,86 @@ def evaluate_HIP_cases(unknownRes, structure, S, changeVal, skipVal, skipResInfo
 
     return structure, changeVal, skipVal, skipResInfo, S, HIPset, HIPdegen
 
+def metal_params(resname):
+    """Coordination cutoffs for a metal residue name (see gc.metal_sites), or None if it is not a known metal."""
+    name = resname.strip().upper()
+    return gc.metal_sites.get(gc.metal_aliases.get(name, name))
+
+
 def get_metal_atoms(structure):
-    """
-    Given a Bio.PDB structure check whether there are Zn or Mg in the system
-    if so, put its Bio.pDB "atom" in the list
-    """
+    """All metal atoms in the structure, as (atom, coordination cutoffs) pairs."""
     metal_atoms = []
     for residue in structure.get_residues():
-        if residue.resname in ['ZN', 'MG']:
+        params = metal_params(residue.resname)
+        if params is not None:
             for atom in residue:
-                metal_atoms.append(atom)
+                metal_atoms.append((atom, params))
     return metal_atoms
 
-def is_close_to_metal(side_chain_atoms, metal_atoms, distance_range):
-    close_to_metal = False
-    for at_i in side_chain_atoms:
-        for at_j in metal_atoms:
-            distance = at_i - at_j
-            if distance_range[0] < distance < distance_range[1]:
-                close_to_metal = True
-                break
-    return close_to_metal
+
+def find_coordinating_metal(atoms, metal_atoms, atom_type):
+    """The first metal atom that one of `atoms` coordinates (within that metal's cutoff for atom_type), or None."""
+    for at_i in atoms:
+        for metal, params in metal_atoms:
+            cutoff = params[atom_type]
+            if cutoff is not None and gc.metal_min_dist < at_i - metal < cutoff:
+                return metal
+    return None
+
+
+METAL_SIDE_CHAINS = {  # residue -> (coordinating atoms, atom type, state it is set to)
+    'HIS': (('ND1', 'NE2'), 'N', 'HIM'),
+    'CYS': (('SG',), 'S', 'CYM'),
+    'CYM': (('SG',), 'S', 'CYM'),
+    'ASP': (('OD1', 'OD2'), 'O', 'ASP'),
+    'GLU': (('OE1', 'OE2'), 'O', 'GLU'),
+}
+
 
 def set_states_around_metal(structure):
     """
-    first set the residue states around Zn
-    HIS if within 1.5~2.4 then set to HIM
-    CYS if within 1.5~.34 then set to CYM
+    Set the residues that coordinate a metal (see gc.metal_sites) and mark them known:
+    HIS -> HIM, CYS -> CYM, and ASP/GLU kept deprotonated.
+    Returns (structure, report lines).
     """
     metal_atoms = get_metal_atoms(structure)
-    if len(metal_atoms) > 0:
-        for residue in structure.get_residues():
-            if residue.resname in ['HIS', 'CYS', 'CYM']:
-                modelID = residue.parent.parent.id
-                chainID = residue.parent.id
-                res_from_structure = structure[modelID][chainID][residue.id]
-                if residue.resname == 'HIS':
-                    side_chain_atoms = [res_from_structure['ND1'], res_from_structure['NE2'],
-                                        res_from_structure['CD2'], res_from_structure['CE1']]
-                    set_state = 'HIM'
-                    close_to_metal = is_close_to_metal(side_chain_atoms, metal_atoms, [1.5, 2.4])
-                else:
-                    side_chain_atoms = [res_from_structure['CB'], res_from_structure['SG']]
-                    set_state = 'CYM'
-                    close_to_metal = is_close_to_metal(side_chain_atoms, metal_atoms, [1.5, 3.4])
+    lines = []
+    if not metal_atoms:
+        return structure, lines
+    for residue in list(structure.get_residues()):
+        if residue.id[0] != ' ' or residue.resname not in METAL_SIDE_CHAINS:
+            continue
+        atom_names, atom_type, set_state = METAL_SIDE_CHAINS[residue.resname]
+        if residue.resname in ('ASP', 'GLU') and getattr(residue, 'isKnown', 1) == 1:
+            continue  # already decided (pinned, outside --around, or not part of an ASP/GLU pair)
+        atoms = [residue[name] for name in atom_names if name in residue]
+        metal = find_coordinating_metal(atoms, metal_atoms, atom_type)
+        if metal is None:
+            continue
+        modelID = residue.parent.parent.id
+        chainID = residue.parent.id
+        res = structure[modelID][chainID][residue.id]
+        if gc.log_file:
+            print(f"This is a {res.resname} w/ metal nearby, setting state to known {set_state}!")
+        lines.append(f" {res.resname}-{res.id[1]} of chain {chainID} coordinates {metal.get_parent().resname.strip()}"
+                     f"-{metal.get_parent().id[1]}: set to {set_state}\n")
+        if res.resname == 'HIS':
+            setup_HIS(res, structure, 'HIM')
+            res = structure[modelID][chainID][residue.id]
+        else:
+            res.resname = set_state
+        res.isKnown = 1
+        res.rapa_source = 'metal'
+        if res.resname in ('ASP', 'GLU'):
+            # ASP/GLU are resolved in pairs: with this one fixed, its partner is kept deprotonated as well
+            partner = get_ASP_GLU_pair(res, structure, gc.deltaD)
+            if partner is not None and getattr(partner, 'isKnown', 1) == 0:
+                partner.isKnown = 1
+                partner.rapa_source = 'pair_partner_fixed'
+                lines.append(f" {partner.resname}-{partner.id[1]} of chain {partner.get_parent().id} kept as "
+                             f"{partner.resname}: its ASP/GLU pair partner coordinates a metal\n")
+    return structure, lines
 
-                if close_to_metal:
-                    if gc.log_file:
-                        print(f"This is a {residue.resname} w/ metal"
-                              f" nearby, setting state to known {set_state}!")
-                    if residue.resname == 'HIS':
-                        setup_HIS(res_from_structure, structure, 'HIM')
-                    else:
-                        structure[modelID][chainID][res_from_structure.id].resname = set_state
-                    structure[modelID][chainID][res_from_structure.id].isKnown = 1
-                    structure[modelID][chainID][res_from_structure.id].rapa_source = 'metal'
-        return structure
-
-    else:
-        return structure
 
 def iterate_list_of_unknown_residues_and_set_states(structure):
     """
