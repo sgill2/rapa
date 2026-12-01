@@ -548,7 +548,8 @@ def get_gamma(donorAt_vec, acceptorAt_vec, lp_vec):
     acceptorDonor_vec = donorAt_vec - acceptorAt_vec
     acceptorLP_vec = lp_vec - acceptorAt_vec
     cosGamma = np.dot(acceptorLP_vec, acceptorDonor_vec)/(np.linalg.norm(acceptorLP_vec)*np.linalg.norm( acceptorDonor_vec)) 
-    gamma = np.rad2deg(np.arccos(cosGamma))
+    # clamp: a lone pair pointing exactly at the donor can give |cos| slightly above 1 from rounding, i.e. NaN
+    gamma = np.rad2deg(np.arccos(np.clip(cosGamma, -1.0, 1.0)))
     return gamma
 
 
@@ -677,6 +678,16 @@ def compute_energy_as_acceptor(acceptorAt, lp_vec, donorAt, attractive = 1, atyp
         # never repulsive: a water too close to sit on the potential's attractive side is most likely misplaced or
         # partially occupied, and should not count against a state
         energy = min(hbond_energy(r, theta, gamma, attractive), 0.0)
+        check_energy_range(energy)
+        enValAcc.append([energy])
+        enSumAcc = enSumAcc+energy
+    elif(attractive==1 and atom2.id == 'N' and getattr(atom2.get_parent(), 'is_n_terminus', False)):
+        # free N-terminal NH3+ donating to this acceptor: the group rotates freely, so one N-H is placed on the
+        # tetrahedral cone around the CA-N axis, as close to the acceptor as the cone allows
+        atom3Coord = calc_lone_pair_toward_donor(atom2.coord, atom2.get_parent()['CA'].coord, atom1.coord,
+                                                 r=gc.nterm_NH_dist)['LP']
+        r, theta = get_r_theta(atom1, atom2, atom3Coord, hydNotAtom = 1)
+        energy = hbond_energy(r, theta, gamma, attractive)
         check_energy_range(energy)
         enValAcc.append([energy])
         enSumAcc = enSumAcc+energy

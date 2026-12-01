@@ -161,6 +161,10 @@ unResDict = {'HIS':[HIStypesNoHIP, HISactiveAtoms, HIShAttached, abvAA_HIS],
 
 #Lone pair for back-bone:
 LPBB = [['LP1', 'LP2']]
+# lone pairs of the C-terminal OXT (placed like the backbone carbonyl O's)
+LPOXT = ['LPX1', 'LPX2']
+# bond length (Angstrom) of the pseudo hydrogen of a free N-terminal NH3+
+nterm_NH_dist = 1.01
 
 #heavys associated with computing side chain lone pairs location of ASP, GLU,ASN, GLN, HIE, HID, SER, THR, TYR, ASH, GLH
 hvysForLPsASP = [['OD2', 'OD1','CG'], ['OD1' ,'OD2', 'CG']]

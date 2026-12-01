@@ -152,11 +152,13 @@ class rapa_atom(Bio.PDB.Atom.Atom):
 
             atomParentName = self.get_atom_parent_name()
             
-            if(self.name[0] == 'N' and (atomParentName != 'PRO')):
+            if(self.name[0] == 'N' and (atomParentName != 'PRO' or getattr(self.parent, 'is_n_terminus', False))):
+                # (an N-terminal Pro is NH2+, a donor)
                 ##ANY Nitrogen is a donor-except Proline backbone and HIS. In HIS: it can be an acceptor!!
                 self.atomBehavior = gc.donor
 
-            elif (self.name[0] == 'O' and self.name!= 'OXT'):
+            elif (self.name[0] == 'O'):
+                # includes the C-terminal OXT, which has lone pairs gc.LPOXT
                 self.atomBehavior = gc.acceptor
             else:
                 self.atomBehavior = gc.doesNothing
@@ -186,6 +188,8 @@ class rapa_atom(Bio.PDB.Atom.Atom):
         if(self.is_backbone()==1):
             LPNames = gc.LPBB[0]
             return LPNames
+        if self.name == 'OXT':
+            return list(gc.LPOXT)
 
         dict_LPSCName = {'OD1_ASP': gc.LPSCnamesASP[0],  'OD2_ASP': gc.LPSCnamesASP[1],
                           'OE1_GLU':gc.LPSCnamesGLU[0], 'OE2_GLU':gc.LPSCnamesGLU[1],

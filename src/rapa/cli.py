@@ -317,6 +317,7 @@ def _run(args, program_call):
     # setting up the new structure with hydrogen and lone pairs
     structure = stp.setup_structure(protIDName, outFolder=args.output_folder, fName=None)
     stp.set_initial_known_residues_and_rotamers(structure)
+    terminus_lines = stp.mark_termini(structure)
 
     # flagging the unknown ASP/GLUs (skipped with -k/--keep so ASP/GLU are never converted to ASH/GLH)
     over2ASPs = 0
@@ -337,6 +338,8 @@ def _run(args, program_call):
     if args.ligand_names:
         selection_lines.append("Ligands used as hydrogen-bond partners:\n")
         selection_lines += lig.setup_ligands(structure, args.ligand_names)
+    if terminus_lines:
+        selection_lines += ["Chain termini scored as charged groups:\n"] + terminus_lines
     if getattr(args, 'waters', False):
         selection_lines += lig.setup_waters(structure)
     if gc.clash_check:

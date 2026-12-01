@@ -816,6 +816,31 @@ def remove_all_hydrogens_from_all_amino_acids(structure):
             
     return structure
 
+def mark_termini(structure):
+    """
+    Flag the first amino-acid residue of each chain as a free N-terminus (residue.is_n_terminus) when its N is not
+    bonded to a preceding residue's C (e.g. an ACE cap). Its N is then scored as an NH3+ (NH2+ for Pro) donor.
+    C-terminal OXT atoms need no flag (they are typed as acceptors by name) but are listed too.
+    Returns report lines.
+    """
+    lines = []
+    for model in structure:
+        for chain in model:
+            previous = None
+            for res in chain:
+                if rra.rapa_residue(res).is_valid_amino_acid() and 'N' in res:
+                    capped = previous is not None and 'C' in previous and (previous['C'] - res['N']) < 2.0
+                    if not capped:
+                        res.is_n_terminus = True
+                        lines.append(f" {res.resname}-{res.id[1]} of chain {chain.id}: free N-terminus (NH3+)\n")
+                    break
+                previous = res
+            for res in chain:
+                if 'OXT' in res:
+                    lines.append(f" {res.resname}-{res.id[1]} of chain {chain.id}: C-terminus (COO-, OXT accepts)\n")
+    return lines
+
+
 def remove_lonepair(structure):
     """
     objective: Removing lone pair atoms from all the residues in a given structure
@@ -878,7 +903,7 @@ def remove_lonepair(structure):
                     print(f"Cannot remove LP as residue name is: {res.resname} has no LP\n")
                 continue
 
-            for lp in removeLPdict[res.resname]:
+            for lp in removeLPdict[res.resname] + gc.LPOXT:
                 try:
                     res.detach_child(lp)
                 except KeyError:

@@ -199,6 +199,10 @@ def place_lonepair_on_backbone(structure, lastSerial):
                         lpCoordBB = compute_hydrogen_coords_sp2( np.array([heavy0, heavy1, heavy2]),  clashOccurs=0)
                         LPname = ['LP1', 'LP2'] 
                         countSerial, bbLPcoordsInfo = add_lonepair_to_residue(res, LPname, lpCoordBB, countSerial, bbLPcoordsInfo)
+                        if 'OXT' in res:
+                            # C-terminal carboxylate: the second oxygen gets in-plane lone pairs as well
+                            lpCoordOXT = compute_hydrogen_coords_sp2(np.array([heavy0, res['OXT'].coord, heavy2]), clashOccurs=0)
+                            countSerial, bbLPcoordsInfo = add_lonepair_to_residue(res, gc.LPOXT, lpCoordOXT, countSerial, bbLPcoordsInfo)
     return countSerial, bbLPcoordsInfo
 
 def place_lonepair(res,lastSerial, hvys, LPnameAll):
