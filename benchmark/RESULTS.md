@@ -34,6 +34,11 @@ His are scored separately). ECE: calibration error of `confidence`, lower is bet
 - Carbonic anhydrase 4Y0J (Gln92 and His94, the case that motivated this): wrong in full-v1; with all three changes
   both are right, from the deposited input and from the scrambled input (both flipped back; Gln92 by 7 kcal/mol).
 
+**Decision:** changes 1 and 2 are kept; change 3 was reverted because of its mixed effect. The code on `working` is
+identical to step 2 (4e81c4a), so `step2-metal-his` is the current result. Carbonic anhydrase 4Y0J is right without
+change 3 as well: His94 is HID, and Gln92 keeps its orientation because His94's ND1-H donation now outweighs the flat
+penalty from its Asn67 contact (GLN 4.66 vs GLNR 6.64 kcal/mol).
+
 Open: the many new ties after 3 mean RAPA lacks information to orient those amides rather than that the old flat
 charge was right; how ties are broken (now: keep the input) matters for real, unscrambled inputs. His tautomers stay
 near the always-HIE baseline, and protonated Asp/Glu are still not examined unless paired.
