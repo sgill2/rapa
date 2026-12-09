@@ -1601,7 +1601,7 @@ def find_coordinating_metal(atoms, metal_atoms, atom_type):
 
 
 METAL_SIDE_CHAINS = {  # residue -> (coordinating atoms, atom type, state it is set to)
-    'HIS': (('ND1', 'NE2'), 'N', 'HIM'),
+    'HIS': (('ND1', 'NE2', 'CD2', 'CE1'), 'N', 'HIM'),  # ring C positions: a flipped ring, see metal_his_state
     'CYS': (('SG',), 'S', 'CYM'),
     'CYM': (('SG',), 'S', 'CYM'),
     'ASP': (('OD1', 'OD2'), 'O', 'ASP'),
@@ -1609,16 +1609,27 @@ METAL_SIDE_CHAINS = {  # residue -> (coordinating atoms, atom type, state it is 
 }
 
 
+# ring atom at whose position a metal sits -> (ring N actually there, whether the input ring is flipped)
+_HIS_RING_POSITIONS = {'ND1': ('ND1', False), 'NE2': ('NE2', False), 'CD2': ('ND1', True), 'CE1': ('NE2', True)}
+
+
 def metal_his_state(residue, metal_atoms):
     """
-    State of a metal-bound His: the ring N that does not bind the metal carries the hydrogen.
-    NE2 binds -> HID, ND1 binds -> HIE, both bind (e.g. a bridging His) -> HIM (no ring hydrogen).
+    State of a metal-bound His, or None if no ring position binds a metal: the ring N that does not bind the metal
+    carries the hydrogen. NE2 binds -> HID, ND1 binds -> HIE, both bind (e.g. a bridging His) -> HIM.
+    A metal at the position labelled CD2 or CE1 means the input ring is flipped (a carbon cannot coordinate), so the
+    flipped state is returned (HIDR/HIER/HIMR is not used: HIM -> HIM).
     """
-    nd1 = find_coordinating_metal([residue['ND1']], metal_atoms, 'N') if 'ND1' in residue else None
-    ne2 = find_coordinating_metal([residue['NE2']], metal_atoms, 'N') if 'NE2' in residue else None
-    if nd1 is not None and ne2 is not None:
+    bound = [name for name in _HIS_RING_POSITIONS if name in residue
+             and find_coordinating_metal([residue[name]], metal_atoms, 'N') is not None]
+    if not bound:
+        return None
+    flipped = all(_HIS_RING_POSITIONS[name][1] for name in bound)
+    ring_n = {_HIS_RING_POSITIONS[name][0] for name in bound
+              if _HIS_RING_POSITIONS[name][1] == flipped}
+    if ring_n == {'ND1', 'NE2'}:
         return 'HIM'
-    return 'HID' if ne2 is not None else 'HIE'
+    return ('HID' if ring_n == {'NE2'} else 'HIE') + ('R' if flipped else '')
 
 
 def set_states_around_metal(structure):
@@ -1652,8 +1663,10 @@ def set_states_around_metal(structure):
         lines.append(f" {res.resname}-{res.id[1]} of chain {chainID} coordinates {metal.get_parent().resname.strip()}"
                      f"-{metal.get_parent().id[1]}: set to {set_state}\n")
         if res.resname == 'HIS':
-            setup_HIS(res, structure, set_state)
+            setup_HIS(res, structure, set_state[:3])
             res = structure[modelID][chainID][residue.id]
+            if set_state.endswith('R'):
+                setup_rotamer_in_structure(res, structure)  # the input ring was flipped: flip it back
         else:
             res.resname = set_state
         res.isKnown = 1

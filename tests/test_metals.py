@@ -90,6 +90,19 @@ class TestMetals(unittest.TestCase):
         chain = structure[0]['A']
         self.assertEqual([sa.metal_his_state(chain[n], metals) for n in (94, 96, 119)], ['HID', 'HID', 'HIE'])
 
+    def test_flipped_ring_in_input(self):
+        # swap the ring atom labels of Zn-bound His94 (NE2-bound) and His119 (ND1-bound), as in a misoriented input
+        structure = PDBParser(QUIET=True).get_structure('1bcd', os.path.join(REPO, 'examples', '1bcd_noH.pdb'))
+        chain = structure[0]['A']
+        for n in (94, 119):
+            for a, b in (('ND1', 'CD2'), ('CE1', 'NE2')):
+                ca, cb = chain[n][a].get_coord().copy(), chain[n][b].get_coord().copy()
+                chain[n][a].set_coord(cb)
+                chain[n][b].set_coord(ca)
+        metals = sa.get_metal_atoms(structure)
+        self.assertEqual([sa.metal_his_state(chain[n], metals) for n in (94, 119)], ['HIDR', 'HIER'])
+        self.assertIsNone(sa.metal_his_state(chain[64], metals))  # His64 is not a zinc ligand
+
     def test_without_metal_asp25_is_protonated(self):
         self.assertEqual(row(self.plain, 'A', 25)['output_name'], 'ASH')
 
