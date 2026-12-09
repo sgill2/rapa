@@ -113,7 +113,15 @@ def hbond_energy(r, theta, gamma, attractive=True,
                 else:
                     return max_u+off_set
             elif derivative == 0.0:
-                # If the derivative is exactly zero, the energy is zero
+                # The attractive curve is flat zero here: the pair is in range but would not interact at this
+                # geometry. How much a like-like pair costs then is gc.like_like_mode (see global_constants).
+                if gc.like_like_mode == 'none':
+                    return 0.0
+                if gc.like_like_mode == 'distance':
+                    span = gc.hbond_d - gc.like_like_full_dist
+                    return off_set * float(np.clip((gc.hbond_d - r) / span, 0.0, 1.0))
+                if gc.like_like_mode == 'angle':
+                    return off_set * float(np.cos(np.radians(theta)) * np.cos(np.radians(gamma)))
                 return off_set
             else:
                 # Return the inverse energy for repulsive interactions

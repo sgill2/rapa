@@ -175,6 +175,11 @@ def worker(job):
     from Bio.PDB import MMCIFParser
     import rapa
 
+    from rapa import global_constants as gc
+    for key, value in job.get('gc', {}).items():  # internal settings under test (--gc)
+        if not hasattr(gc, key):
+            raise ValueError(f"unknown global_constants setting: {key}")
+        setattr(gc, key, type(getattr(gc, key))(value))
     result = {'pdb_id': job['pdb_id'], 'config': job['config'], 'status': 'ok'}
     start = time.time()
     with tempfile.TemporaryDirectory() as tmp:
@@ -349,6 +354,8 @@ def main():
     parser.add_argument('--timeout', type=int, default=900, help='seconds per entry and configuration')
     parser.add_argument('--max_outputs', type=int, default=1,
                         help='RAPA --max_outputs (default 1: only the lowest-energy model is scored)')
+    parser.add_argument('--gc', action='append', default=[], metavar='KEY=VALUE',
+                        help='override a rapa.global_constants setting in every run, e.g. --gc tiebreak=contacts')
     parser.add_argument('--no_scramble', action='store_true',
                         help='keep the deposited orientations in the input (ties then count as correct; for checks)')
     parser.add_argument('--label', default=datetime.datetime.now().strftime('%Y%m%d-%H%M'))
@@ -380,7 +387,8 @@ def main():
             print(f"  {pdb_id}: download failed ({exc})")
 
     jobs = [{'pdb_id': p, 'cif': cifs[p], 'config': c, 'max_outputs': args.max_outputs,
-             'scramble': 0.0 if args.no_scramble else 0.5} for p in cifs for c in configs]
+             'scramble': 0.0 if args.no_scramble else 0.5,
+             'gc': dict(item.split('=', 1) for item in args.gc)} for p in cifs for c in configs]
     print(f"Running {len(jobs)} jobs ({len(cifs)} entries x {len(configs)} configurations) on {args.jobs} workers")
     entries = []
     start = time.time()
@@ -416,7 +424,8 @@ def main():
     summary, lines = summarize(rows, entries, configs)
     header = [f"# RAPA neutron benchmark: {args.label}", '',
               f"{len(cifs)} entries from {os.path.relpath(args.set, REPO)}, configurations: {', '.join(configs)}, "
-              f"max_outputs={args.max_outputs}, wall time {time.time() - start:.0f} s.",
+              f"max_outputs={args.max_outputs}, wall time {time.time() - start:.0f} s."
+              + (f" Settings: {', '.join(args.gc)}." if args.gc else ''),
               ('Input NOT scrambled (--no_scramble): ties keep the deposited, correct orientation.' if args.no_scramble
                else 'Half of the scored Asn/Gln/His side chains were flipped in the input (seeded per entry), so a '
                     'residue RAPA cannot decide is right about half the time.'), '']

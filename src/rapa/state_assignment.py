@@ -995,6 +995,34 @@ def compute_energy_for_given_state(resState):
     return enSumTotal, enSumForHvys
 
 
+def contact_tiebreak_score(resState):
+    """
+    Weak secondary score for ordering exactly tied states (gc.tiebreak == 'contacts'), lower is better: over the
+    residue's polar atoms and the known polar atoms of other residues within gc.tiebreak_radius, +1/r for a like-like
+    pair (donor-donor, acceptor-acceptor) and -1/r for a donor-acceptor pair. Hydrogen directions are ignored.
+    """
+    struct = resState.parent.parent.parent
+    score = 0.0
+    for atom in rra.rapa_residue(resState).get_unknown_residue_acceptor_donor_atoms():
+        own = rra.rapa_atom(atom).get_behavior().abbrev
+        if own not in ('do', 'ac'):
+            continue
+        partners = stp.get_known_donor_acceptor_list_for_one_atom(struct, atom, aaType='DONOR_ACCEPTOR_BOTH')
+        partners = [p for p in partners if p.get_parent() is not resState]
+        if not partners:
+            continue
+        for p in Bio.PDB.NeighborSearch(partners).search(atom.coord, gc.tiebreak_radius):
+            other = rra.rapa_atom(p).get_behavior().abbrev
+            if other in ('do', 'ac'):
+                score += (1.0 if other == own else -1.0) / max(float(p - atom), 0.5)
+    return score
+
+
+def _state_sort_key(entry):
+    """Sort key for [resState, energy, ...] entries: energy, then (gc.tiebreak == 'contacts') the contact score."""
+    return (entry[1], getattr(entry[0], 'rapa_tiebreak', 0.0))
+
+
 def compute_energy_for_all_states(unknownRes, structStates):
 
     """
@@ -1031,6 +1059,8 @@ def compute_energy_for_all_states(unknownRes, structStates):
         resStates.append(resState)
         #compute energy for the given state:
         enSumTotalResState, enSumForHvys = compute_energy_for_given_state(resState)
+        if gc.tiebreak == 'contacts':
+            resState.rapa_tiebreak = contact_tiebreak_score(resState)
         energyList.append([resState, enSumTotalResState, structState, resState, con ])
 
     # remember the energy of every candidate state on the residues, for the output summary.
@@ -1238,7 +1268,10 @@ def evaluate_degenerate_cases(unknownRes, structure, S, energyArray, sortedEnArr
     if(allEnergyZero):
     ##not degenerate
         #IF HIS->default to HIE else keep the original state
-        if(unknownRes.resname=='HIS'): 
+        if gc.tiebreak == 'contacts' and unknownRes.resname not in ('ASP', 'GLU'):
+            # no hydrogen-bond information: let the contact score decide (sortedEnArray is ordered by it)
+            nameOfRes2keep = sortedEnArray[0, -1]
+        elif(unknownRes.resname=='HIS'): 
             nameOfRes2keep='HIE'
         else:
             nameOfRes2keep=unknownRes.resname
@@ -1427,7 +1460,7 @@ def evaluate_HIP_cases(unknownRes, structure, S, changeVal, skipVal, skipResInfo
           #create the list and array of energy information
           energyList = [[resHIP, sumOrigState,S[sHIP], resHIP,'HIP'], [resHIPR, sumRotamer, S[sHIP],resHIPR ,'HIPR']]
           energyArray = np.array(energyList)
-          sortedEnList = sorted(energyList,key=lambda x: (x[1]))
+          sortedEnList = sorted(energyList, key=_state_sort_key)
           sortedEnArray = np.array(sortedEnList)
 
 
@@ -1797,7 +1830,7 @@ def iterate_list_of_unknown_residues_and_set_states(structure):
             energyList, resStates = compute_energy_for_all_states(unknownRes, S)
 
             energyArray = np.array(energyList, dtype=object)
-            sortedEnList = sorted(energyList,key=lambda x: (x[1]))
+            sortedEnList = sorted(energyList, key=_state_sort_key)
             sortedEnArray = np.array(sortedEnList, dtype=object)
 
             # sortedEnArray: column 0: residue objects, column1: energy value
