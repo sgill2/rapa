@@ -238,7 +238,14 @@ def score(entry):
         base.update(source=source, confidence=confidence, gap=row['gap_to_next_best'],
                     output_name=row['output_name'], flipped=row['flipped'])
         if source == 'metal':
-            out.append(dict(base, status='metal'))
+            # fixed by RAPA's metal rule, so not counted with the assigned residues; His is still checked
+            extra = {}
+            if truth['type'] == 'HIS':
+                orientation_ok = row['flipped'] == scrambled
+                extra = dict(truth=truth['truth_state'], orientation_correct=orientation_ok,
+                             tautomer_correct=row['output_name'] == truth['truth_state'],
+                             correct=orientation_ok and row['output_name'] == truth['truth_state'])
+            out.append(dict(base, status='metal', **extra))
             continue
         decided = source in ('assigned', 'degenerate_branch') and (row['gap_to_next_best'] or 0) != 0
         base['decided'] = decided
@@ -300,6 +307,14 @@ def summarize(rows, entries, configs):
             lines += ['', '| His truth \\ RAPA | HID | HIE | HIP |', '|---|---|---|---|']
             for t in ('HID', 'HIE', 'HIP'):
                 lines.append(f"| {t} | " + ' | '.join(str(confusion.get((t, p), 0)) for p in ('HID', 'HIE', 'HIP')) + ' |')
+        metal_his = [r for r in rows if r['config'] == config and r.get('status') == 'metal' and r['type'] == 'HIS']
+        if metal_his:
+            predicted = ', '.join(f"{n}: {sum(r['output_name'] == n for r in metal_his)}" for n in ('HID', 'HIE', 'HIM'))
+            actual = ', '.join(f"{n}: {sum(r['truth'] == n for r in metal_his)}" for n in ('HID', 'HIE', 'HIP'))
+            n_ok = sum(r['tautomer_correct'] for r in metal_his)
+            lines += ['', f"Metal-bound His (fixed by the metal rule, not in the table above): {len(metal_his)}; "
+                          f"state correct {pct(n_ok, len(metal_his))} (RAPA: {predicted}; truth: {actual})"]
+            c['metal-bound His'] = {'n': len(metal_his), 'correct': n_ok}
         acids = [r for r in scored if r['type'] in ('ASP', 'GLU')]
         if acids:
             tp = sum(r['predicted_protonated'] and r['truth'] == 'protonated' for r in acids)
@@ -381,6 +396,9 @@ def main():
     rows = [r for e in entries for r in score(e)]
     out_dir = os.path.join(HERE, 'runs', args.label)
     os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, 'raw.jsonl'), 'w') as f:  # everything the workers returned, for re-scoring
+        for e in entries:
+            f.write(json.dumps(e) + '\n')
     fields = ['pdb_id', 'config', 'chain', 'resnum', 'icode', 'type', 'status', 'truth', 'scrambled', 'output_name',
               'flipped', 'source', 'gap', 'confidence', 'decided', 'correct', 'orientation_correct',
               'tautomer_correct', 'predicted_protonated']
