@@ -1,6 +1,6 @@
 PROGRAM CALL: rapa.run('1xl2_noH.pdb', {'out_prefix': '1xl2', 'output_dir': '1xl2_outputs'})
 Removed 0 hydrogen/deuterium atom record(s) from 1xl2_noH.pdb; 1811 non-hydrogen atom record(s) written to 1xl2_outputs/1xl2_noH_stripH.pdb
-The PDB ID being used: 1xl2_noH and start time is: 2026-12-09 11:49:24
+The PDB ID being used: 1xl2_noH and start time is: 2026-12-09 11:52:39
 
 The structure has number of models 1: [<Model id=0>] and number of chains: 2: [<Chain id=A>, <Chain id=B>]
 
@@ -117,10 +117,10 @@ Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain
 
 ***********************************************************************************************
 
-energy sum acceptor from func:2.216397458015429 and current enSumTotal:2.216397458015429
-[[[[0.0]], [[0.0]]], [[[0.0]], [[0.0]]], [[np.float64(-0.7624931339685448)]], [[np.float64(0.6396571282580306)]], [[0.0], [2.5]], [[0.0], [0.0]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(-0.1607665362740569)]], [[0.0]]]
+energy sum acceptor from func:-0.28360254198457113 and current enSumTotal:-0.28360254198457113
+[[[[0.0]], [[0.0]]], [[[0.0]], [[0.0]]], [[np.float64(-0.7624931339685448)]], [[np.float64(0.6396571282580306)]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(-0.1607665362740569)]], [[0.0]]]
 Evaluate given residue state, hvyAt: <Atom OD2> and All close atoms: [[<Atom OD2>, 25, 'ASH', 'bo', np.float32(0.0)], [<Atom OD1>, 25, 'ASH', 'ac', np.float32(2.2009478)]]
-For this state:<Residue ASH het=  resseq=25 icode= > tot energy is: 2.216397458015429
+For this state:<Residue ASH het=  resseq=25 icode= > tot energy is: -0.28360254198457113
 ************************************************************************
 ************************************************************************
 ************************************************************************
@@ -155,9 +155,9 @@ Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain
 
 ***********************************************************************************************
 
-energy sum acceptor from func:2.216397458015429 and current enSumTotal:2.216397458015429
-[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.7624931339685448)]], [[np.float64(0.6396571282580306)]], [[0.0], [2.5]], [[0.0], [0.0]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(-0.1607665362740569)]], [[0.0]]]
-For this state:<Residue ASP het=  resseq=25 icode= > tot energy is: 2.216397458015429
+energy sum acceptor from func:-0.28360254198457113 and current enSumTotal:-0.28360254198457113
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.7624931339685448)]], [[np.float64(0.6396571282580306)]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(-0.1607665362740569)]], [[0.0]]]
+For this state:<Residue ASP het=  resseq=25 icode= > tot energy is: -0.28360254198457113
 ************************************************************************
 ************************************************************************
 ************************************************************************
@@ -183,26 +183,29 @@ Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain
 
 ***********************************************************************************************
 
-energy sum acceptor from func:2.216397458015429 and current enSumTotal:2.216397458015429
-[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.7624931339685448)]], [[np.float64(0.6396571282580306)]], [[0.0], [2.5]], [[0.0], [0.0]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(-0.1607665362740569)]], [[0.0]]]
-For this state:<Residue ASP het=  resseq=25 icode= > tot energy is: 2.216397458015429
+energy sum acceptor from func:-0.28360254198457113 and current enSumTotal:-0.28360254198457113
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.7624931339685448)]], [[np.float64(0.6396571282580306)]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(-0.1607665362740569)]], [[0.0]]]
+For this state:<Residue ASP het=  resseq=25 icode= > tot energy is: -0.28360254198457113
 ************************************************************************
 ************************************************************************
 Not checking for HIP- as <Residue ASP het=  resseq=25 icode= > of <Chain id=A> and currently am not on HIS or all the HIS energies are zero
 
-One state for current residue: ASH has minimum energy that is more than 1kcal smaller than all the other states.
- Sorted energy for all states are: [0.0 np.float64(2.216397458015429) np.float64(2.216397458015429)
- np.float64(2.216397458015429)]
-Setting the state to:isRotamer: 0
-
-
-Atom found in h-bonding distance neighborhood of OD1 belonging to <Residue ASP het=  resseq=25 icode= > of <Chain id=A> is : [],
-                     and  Atom found in h-bonding distance neighborhood of OD2 belonging to <Residue ASP het=  resseq=25 icode= > of <Chain id=A> is : [<Atom OD2>] 
-
-The unknownASP/GLU pair for <Residue ASP het=  resseq=25 icode= > of <Chain id=A> is:  <Residue ASP het=  resseq=25 icode= > of chain: <Chain id=B>
-
+For current residue: ASP there are more than one states whose energy difference is less than 1kcal
+Sorted energy for all states are: [np.float64(-0.28360254198457113) np.float64(-0.28360254198457113)
+ np.float64(-0.28360254198457113) 0.0]
+Start evaluating if they are actually degenerate...
+Skipping: <Residue ASP het=  resseq=25 icode= > as lowest vals:-0.28360254198457113 and -0.28360254198457113, degenergate Info: [[<Residue ASH het=  resseq=25 icode= > np.float64(-0.28360254198457113)
+  <Structure id=1xl2_noH_HLPsp2> <Residue ASH het=  resseq=25 icode= >
+  'ASH_OD1A']
+ [<Residue ASP het=  resseq=25 icode= > np.float64(-0.28360254198457113)
+  <Structure id=1xl2_noH_HLPsp2> <Residue ASP het=  resseq=25 icode= >
+  'ASH_OD1B']
+ [<Residue ASP het=  resseq=25 icode= > np.float64(-0.28360254198457113)
+  <Structure id=1xl2_noH_HLPsp2> <Residue ASP het=  resseq=25 icode= >
+  'ASH_OD2B']] with [np.float64(0.0) np.float64(0.0) np.float64(0.0)]<1
+###########################################################################
 ################################################################################################################################################################
-unknown residue number: 5/22 and unknown res is: <Residue GLN het=  resseq=58 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 3
+unknown residue number: 5/22 and unknown res is: <Residue GLN het=  resseq=58 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 2
 There are known residues nearby for current residue: GLN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -235,10 +238,10 @@ Setting the state to:isRotamer: 0
 
 
 ################################################################################################################################################################
-unknown residue number: 6/22 and unknown res is: <Residue GLN het=  resseq=61 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 4
+unknown residue number: 6/22 and unknown res is: <Residue GLN het=  resseq=61 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 3
 This is a GLN w/o polar atoms nearby, setting state to known!
 ################################################################################################################################################################
-unknown residue number: 7/22 and unknown res is: <Residue HIS het=  resseq=69 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 5
+unknown residue number: 7/22 and unknown res is: <Residue HIS het=  resseq=69 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 4
 There are known residues nearby for current residue: HIS,branching the structure to check the energy!!
 
 Tried to place lone pairs but no Lone pairs for: <Residue HIP het=  resseq=69 icode= > on chain: <Chain id=A> 
@@ -279,45 +282,22 @@ For this state:<Residue HIE het=  resseq=69 icode= > tot energy is: 0.0
 ************************************************************************
 State: HIDR, with ID 69 and chain: <Chain id=A> and isRotamer: 1
 Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 69, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 69, 'HID', 'ac', np.float32(2.193732)], [<Atom N>, 69, 'HID', 'do', np.float32(3.2288823)]]
-energy sum donor from func:2.5 and current enSumTotal:2.5
-[[[0.0]], [[2.5]]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]], [[0.0]]]
 Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 69, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 69, 'HID', 'do', np.float32(2.193732)]]
-energy sum acceptor from func:0.0 and current enSumTotal:2.5
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
 [[[0.0]]]
-For this state:<Residue HID het=  resseq=69 icode= > tot energy is: 2.5
+For this state:<Residue HID het=  resseq=69 icode= > tot energy is: 0.0
 ************************************************************************
 ************************************************************************
-Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 69, 'HIP', 'do', np.float32(0.0)], [<Atom NE2>, 69, 'HIP', 'do', np.float32(2.1526225)]]
-energy sum donor from func:0.0 and current enSumTotal:0.0
-[[[0.0]]]
-For this state:<Residue HIP het=  resseq=69 icode= > tot energy is: 0.0
-************************************************************************
-************************************************************************
-Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 69, 'HIP', 'do', np.float32(0.0)], [<Atom ND1>, 69, 'HIP', 'do', np.float32(2.1526225)]]
-energy sum donor from func:0.0 and current enSumTotal:0.0
-[[[0.0]]]
-For this state:<Residue HIP het=  resseq=69 icode= > tot energy is: 0.0
-************************************************************************
-************************************************************************
-Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 69, 'HIP', 'do', np.float32(0.0)], [<Atom NE2>, 69, 'HIP', 'do', np.float32(2.193732)], [<Atom N>, 69, 'HIP', 'do', np.float32(3.2288823)]]
-energy sum donor from func:2.5 and current enSumTotal:2.5
-[[[0.0]], [[2.5]]]
-For this state:<Residue HIP het=  resseq=69 icode= > tot energy is: 2.5
-************************************************************************
-************************************************************************
-Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 69, 'HIP', 'do', np.float32(0.0)], [<Atom ND1>, 69, 'HIP', 'do', np.float32(2.193732)]]
-energy sum donor from func:0.0 and current enSumTotal:0.0
-[[[0.0]]]
-For this state:<Residue HIP het=  resseq=69 icode= > tot energy is: 0.0
-************************************************************************
-************************************************************************
-continuing as HIP is not an option!!
+Not checking for HIP- as <Residue HIS het=  resseq=69 icode= > of <Chain id=A> and currently am not on HIS or all the HIS energies are zero
+
 For current residue: HIS there are more than one states whose energy difference is less than 1kcal
-Sorted energy for all states are: [0.0 0.0 0.0 2.5]
+Sorted energy for all states are: [0.0 0.0 0.0 0.0]
 Start evaluating if they are actually degenerate...
-Smallest Energy is zero and the next one is either pos or zero!,Saving residue: <Residue HIE het=  resseq=69 icode= > to residue state corresponding to minimum energy  i.e 0.0 and isRotamer:0 (specifically:smallest: 0.0 and next smallest:0.0)
+ALL ENERGIES = 0, Saving residue: <Residue HIE het=  resseq=69 icode= > to residue state corresponding to minimum energy  i.e 0.0 and isRotamer:0
 ################################################################################################################################################################
-unknown residue number: 8/22 and unknown res is: <Residue ASN het=  resseq=83 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 6
+unknown residue number: 8/22 and unknown res is: <Residue ASN het=  resseq=83 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 5
 There are known residues nearby for current residue: ASN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -337,20 +317,20 @@ Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1
 energy sum acceptor from func:6.035651087108851 and current enSumTotal:6.035651087108851
 [[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.142365624345863)], [np.float64(2.8932854627629885)]], [[0.0], [0.0]]]
 Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 83, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 83, 'ASN', 'ac', np.float32(2.2981865)], [<Atom N>, 34, 'GLU', 'do', np.float32(2.7946856)], [<Atom N>, 83, 'ASN', 'do', np.float32(3.357585)]]
-energy sum donor from func:10.060926859319625 and current enSumTotal:16.096577946428475
-[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.727339383812615)]], [[np.float64(3.8335874755070103)]], [[2.5]], [[0.0]]]
-For this state:<Residue ASN het=  resseq=83 icode= > tot energy is: 16.096577946428475
+energy sum donor from func:7.5609268593196255 and current enSumTotal:13.596577946428477
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.727339383812615)]], [[np.float64(3.8335874755070103)]], [[0.0]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=83 icode= > tot energy is: 13.596577946428477
 ************************************************************************
 ************************************************************************
 Not checking for HIP- as <Residue ASN het=  resseq=83 icode= > of <Chain id=A> and currently am not on HIS or all the HIS energies are zero
 
 One state for current residue: ASN has minimum energy that is more than 1kcal smaller than all the other states.
- Sorted energy for all states are: [np.float64(-2.9202015270221597) np.float64(16.096577946428475)]
+ Sorted energy for all states are: [np.float64(-2.9202015270221597) np.float64(13.596577946428477)]
 Setting the state to:isRotamer: 0
 
 
 ################################################################################################################################################################
-unknown residue number: 9/22 and unknown res is: <Residue ASN het=  resseq=88 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 7
+unknown residue number: 9/22 and unknown res is: <Residue ASN het=  resseq=88 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 6
 There are known residues nearby for current residue: ASN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -438,20 +418,20 @@ Side chain hydrogen placed, for <Residue THR het=  resseq=31 icode= > with chain
 
 ***********************************************************************************************
 
-energy sum donor from func:8.779572434720428 and current enSumTotal:14.53428380246897
-[[[0.0], [0.0]], [[0.0], [0.0]], [[[0.0]], [[0.0]]], [[[0.0]], [[0.0]]], [[np.float64(3.1105552795310674)]], [[0.0]], [[0.0]], [[np.float64(3.169017155189361)]], [[2.5]], [[0.0]]]
-For this state:<Residue ASN het=  resseq=88 icode= > tot energy is: 14.53428380246897
+energy sum donor from func:6.2795724347204285 and current enSumTotal:12.03428380246897
+[[[0.0], [0.0]], [[0.0], [0.0]], [[[0.0]], [[0.0]]], [[[0.0]], [[0.0]]], [[np.float64(3.1105552795310674)]], [[0.0]], [[0.0]], [[np.float64(3.169017155189361)]], [[0.0]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=88 icode= > tot energy is: 12.03428380246897
 ************************************************************************
 ************************************************************************
 Not checking for HIP- as <Residue ASN het=  resseq=88 icode= > of <Chain id=A> and currently am not on HIS or all the HIS energies are zero
 
 One state for current residue: ASN has minimum energy that is more than 1kcal smaller than all the other states.
- Sorted energy for all states are: [np.float64(-6.18331793788674) np.float64(14.53428380246897)]
+ Sorted energy for all states are: [np.float64(-6.18331793788674) np.float64(12.03428380246897)]
 Setting the state to:isRotamer: 0
 
 
 ################################################################################################################################################################
-unknown residue number: 10/22 and unknown res is: <Residue GLN het=  resseq=92 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 8
+unknown residue number: 10/22 and unknown res is: <Residue GLN het=  resseq=92 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 7
 There are known residues nearby for current residue: GLN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -468,23 +448,23 @@ For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 0.0692781994
 ************************************************************************
 State: GLNR, with ID 92 and chain: <Chain id=A> and isRotamer: 1
 Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 92, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 92, 'GLN', 'do', np.float32(2.2209253)], [<Atom O>, 72, 'ILE', 'ac', np.float32(2.8331127)]]
-energy sum acceptor from func:6.121175924852184 and current enSumTotal:6.121175924852184
-[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.621175924852184)], [2.5]]]
+energy sum acceptor from func:3.621175924852184 and current enSumTotal:3.621175924852184
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.621175924852184)], [0.0]]]
 Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 92, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 92, 'GLN', 'ac', np.float32(2.2209253)], [<Atom N>, 72, 'ILE', 'do', np.float32(2.9152408)], [<Atom O>, 72, 'ILE', 'ac', np.float32(3.2898371)]]
-energy sum donor from func:4.3897535686991915 and current enSumTotal:10.510929493551377
+energy sum donor from func:4.3897535686991915 and current enSumTotal:8.010929493551377
 [[[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[np.float64(5.3902410669784935)]], [[0.0], [0.0]], [[0.0], [np.float64(-1.000487498279302)]]]
-For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 10.510929493551377
+For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 8.010929493551377
 ************************************************************************
 ************************************************************************
 Not checking for HIP- as <Residue GLN het=  resseq=92 icode= > of <Chain id=A> and currently am not on HIS or all the HIS energies are zero
 
 One state for current residue: GLN has minimum energy that is more than 1kcal smaller than all the other states.
- Sorted energy for all states are: [np.float64(0.0692781994185312) np.float64(10.510929493551377)]
+ Sorted energy for all states are: [np.float64(0.0692781994185312) np.float64(8.010929493551377)]
 Setting the state to:isRotamer: 0
 
 
 ################################################################################################################################################################
-unknown residue number: 11/22 and unknown res is: <Residue ASN het=  resseq=98 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 9
+unknown residue number: 11/22 and unknown res is: <Residue ASN het=  resseq=98 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 8
 There are known residues nearby for current residue: ASN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -516,7 +496,7 @@ Sorted energy for all states are: [0.0 0.0]
 Start evaluating if they are actually degenerate...
 ALL ENERGIES = 0, Saving residue: <Residue ASN het=  resseq=98 icode= > to residue state corresponding to minimum energy  i.e 0.0 and isRotamer:0
 ################################################################################################################################################################
-unknown residue number: 12/22 and unknown res is: <Residue GLN het=  resseq=2 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 10
+unknown residue number: 12/22 and unknown res is: <Residue GLN het=  resseq=2 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 9
 There are known residues nearby for current residue: GLN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -583,7 +563,7 @@ Setting the state to:isRotamer: 0
 
 
 ################################################################################################################################################################
-unknown residue number: 13/22 and unknown res is: <Residue GLN het=  resseq=7 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 11
+unknown residue number: 13/22 and unknown res is: <Residue GLN het=  resseq=7 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 10
 There are known residues nearby for current residue: GLN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -603,23 +583,151 @@ Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1
 energy sum acceptor from func:0.0 and current enSumTotal:0.0
 [[[0.0], [0.0]], [[0.0], [0.0]]]
 Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 7, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 7, 'GLN', 'ac', np.float32(2.2453625)], [<Atom N>, 7, 'GLN', 'do', np.float32(3.345766)]]
-energy sum donor from func:2.5 and current enSumTotal:2.5
-[[[0.0], [0.0]], [[0.0], [0.0]], [[2.5]], [[0.0]]]
-For this state:<Residue GLN het=  resseq=7 icode= > tot energy is: 2.5
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]]]
+For this state:<Residue GLN het=  resseq=7 icode= > tot energy is: 0.0
 ************************************************************************
 ************************************************************************
 Not checking for HIP- as <Residue GLN het=  resseq=7 icode= > of <Chain id=B> and currently am not on HIS or all the HIS energies are zero
 
-One state for current residue: GLN has minimum energy that is more than 1kcal smaller than all the other states.
- Sorted energy for all states are: [0.0 2.5]
-Setting the state to:isRotamer: 0
-
-
+For current residue: GLN there are more than one states whose energy difference is less than 1kcal
+Sorted energy for all states are: [0.0 0.0]
+Start evaluating if they are actually degenerate...
+ALL ENERGIES = 0, Saving residue: <Residue GLN het=  resseq=7 icode= > to residue state corresponding to minimum energy  i.e 0.0 and isRotamer:0
 ################################################################################################################################################################
-unknown residue number: 14/22 and unknown res is: <Residue GLN het=  resseq=18 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 12
+unknown residue number: 14/22 and unknown res is: <Residue GLN het=  resseq=18 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 11
 This is a GLN w/o polar atoms nearby, setting state to known!
 ################################################################################################################################################################
-unknown residue number: 16/22 and unknown res is: <Residue GLN het=  resseq=58 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 13
+unknown residue number: 15/22 and unknown res is: <Residue ASP het=  resseq=25 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 12
+There are known residues nearby for current residue: ASP,branching the structure to check the energy!!
+
+Atom found in h-bonding distance neighborhood of OD1 belonging to <Residue ASP het=  resseq=25 icode= > of <Chain id=B> is : [],
+                     and  Atom found in h-bonding distance neighborhood of OD2 belonging to <Residue ASP het=  resseq=25 icode= > of <Chain id=B> is : [<Atom OD2>] 
+
+The unknownASP/GLU pair for <Residue ASP het=  resseq=25 icode= > of <Chain id=B> is:  <Residue ASP het=  resseq=25 icode= > of chain: <Chain id=A>
+
+Need to create ASH from ASP_A:<Residue ASP het=  resseq=25 icode= > from <Chain id=B>, and <Residue ASP het=  resseq=25 icode= > from from <Chain id=A> with minimum distance: 3.8349111080169678.
+         All distances from lone pair(LP3/LP4 or LP5/LP6) associated with OD of ASP_A to OD of ASP_B: ['ODA_LP3A_OD1B', 'ODA_LP4A_OD1B', 'ODA_LP3A_OD2B', 'ODA_LP4A_OD2B'] are: [np.float32(6.3642735), np.float32(4.680472), np.float32(5.229838), np.float32(3.834911)]. Dropping LP:<Atom LP4> as it is associated with minimum distance 
+
+Need to create ASH from ASP_A:<Residue ASP het=  resseq=25 icode= > from <Chain id=B>, and <Residue ASP het=  resseq=25 icode= > from from <Chain id=A> with minimum distance: 2.1138579845428467.
+         All distances from lone pair(LP3/LP4 or LP5/LP6) associated with OD of ASP_A to OD of ASP_B: ['ODA_LP3A_OD1B', 'ODA_LP4A_OD1B', 'ODA_LP3A_OD2B', 'ODA_LP4A_OD2B'] are: [np.float32(4.9396243), np.float32(3.5435452), np.float32(3.1189115), np.float32(2.113858)]. Dropping LP:<Atom LP6> as it is associated with minimum distance 
+
+Need to create ASH from ASP_A:<Residue ASP het=  resseq=25 icode= > from <Chain id=A>, and <Residue ASP het=  resseq=25 icode= > from from <Chain id=B> with minimum distance: 4.208974838256836.
+         All distances from lone pair(LP3/LP4 or LP5/LP6) associated with OD of ASP_A to OD of ASP_B: ['ODA_LP3A_OD1B', 'ODA_LP4A_OD1B', 'ODA_LP3A_OD2B', 'ODA_LP4A_OD2B'] are: [np.float32(6.3974886), np.float32(4.7712893), np.float32(5.481134), np.float32(4.208975)]. Dropping LP:<Atom LP4> as it is associated with minimum distance 
+
+Need to create ASH from ASP_A:<Residue ASP het=  resseq=25 icode= > from <Chain id=A>, and <Residue ASP het=  resseq=25 icode= > from from <Chain id=B> with minimum distance: 2.2724854946136475.
+         All distances from lone pair(LP3/LP4 or LP5/LP6) associated with OD of ASP_A to OD of ASP_B: ['ODA_LP3A_OD1B', 'ODA_LP4A_OD1B', 'ODA_LP3A_OD2B', 'ODA_LP4A_OD2B'] are: [np.float32(4.571143), np.float32(3.3319461), np.float32(2.9105568), np.float32(2.2724855)]. Dropping LP:<Atom LP6> as it is associated with minimum distance 
+
+Atom found in h-bonding distance neighborhood of OD1 belonging to <Residue ASP het=  resseq=25 icode= > of <Chain id=B> is : [],
+                     and  Atom found in h-bonding distance neighborhood of OD2 belonging to <Residue ASP het=  resseq=25 icode= > of <Chain id=B> is : [<Atom OD2>] 
+
+The unknownASP/GLU pair for <Residue ASP het=  resseq=25 icode= > of <Chain id=B> is:  <Residue ASP het=  resseq=25 icode= > of chain: <Chain id=A>
+
+************************************************************************
+State: ASH_OD1A, with ID 25 and chain: <Chain id=B> and isRotamer: 0
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 25, 'ASH', 'ac', np.float32(0.0)], [<Atom OD2>, 25, 'ASH', 'bo', np.float32(2.2118003)], [<Atom N>, 27, 'GLY', 'do', np.float32(2.9386506)], [<Atom O>, 25, 'ASH', 'ac', np.float32(3.2037237)], [<Atom N>, 26, 'THR', 'do', np.float32(3.279657)], [<Atom N>, 28, 'ALA', 'do', np.float32(3.2881866)], [<Atom N>, 27, 'GLY', 'do', np.float32(3.3567994)]]
+
+***********************************************************************************************
+
+Place hydrogen for for <Residue THR het=  resseq=26 icode= >, 26 of chain: <Chain id=B> 
+Need to look for coord so H does not clash. max hyd=1. Currently at iteration:i:35
+Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain: <Chain id=B>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 2577 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain: <Chain id=B>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 2578 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain: <Chain id=B>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 2579 !
+
+***********************************************************************************************
+
+energy sum acceptor from func:0.315387271683619 and current enSumTotal:0.315387271683619
+[[[[0.0]], [[0.0]]], [[[0.0]], [[0.0]]], [[np.float64(-0.41956648413953346)]], [[np.float64(0.6000306639092186)]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(0.0989687275629203)]], [[np.float64(0.035954364351013623)]]]
+Evaluate given residue state, hvyAt: <Atom OD2> and All close atoms: [[<Atom OD2>, 25, 'ASH', 'bo', np.float32(0.0)], [<Atom OD1>, 25, 'ASH', 'ac', np.float32(2.2118003)]]
+For this state:<Residue ASH het=  resseq=25 icode= > tot energy is: 0.315387271683619
+************************************************************************
+************************************************************************
+************************************************************************
+State: ASH_OD2A, with ID 25 and chain: <Chain id=B> and isRotamer: 0
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 25, 'ASH', 'ac', np.float32(0.0)], [<Atom OD2>, 25, 'ASH', 'bo', np.float32(2.2118003)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[[0.0]], [[0.0]]], [[[0.0]], [[0.0]]]]
+Evaluate given residue state, hvyAt: <Atom OD2> and All close atoms: [[<Atom OD2>, 25, 'ASH', 'bo', np.float32(0.0)], [<Atom OD1>, 25, 'ASH', 'ac', np.float32(2.2118003)], [<Atom N>, 27, 'GLY', 'do', np.float32(2.9386506)], [<Atom O>, 25, 'ASH', 'ac', np.float32(3.2037237)], [<Atom N>, 26, 'THR', 'do', np.float32(3.279657)], [<Atom N>, 28, 'ALA', 'do', np.float32(3.2881866)], [<Atom N>, 27, 'GLY', 'do', np.float32(3.3567994)]]
+For this state:<Residue ASH het=  resseq=25 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+************************************************************************
+State: ASH_OD1B, with ID 25 and chain: <Chain id=A> and isRotamer: 0
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 25, 'ASP', 'ac', np.float32(0.0)], [<Atom OD2>, 25, 'ASP', 'ac', np.float32(2.2118003)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom OD2> and All close atoms: [[<Atom OD2>, 25, 'ASP', 'ac', np.float32(0.0)], [<Atom OD1>, 25, 'ASP', 'ac', np.float32(2.2118003)], [<Atom N>, 27, 'GLY', 'do', np.float32(2.9386506)], [<Atom O>, 25, 'ASP', 'ac', np.float32(3.2037237)], [<Atom N>, 26, 'THR', 'do', np.float32(3.279657)], [<Atom N>, 28, 'ALA', 'do', np.float32(3.2881866)], [<Atom N>, 27, 'GLY', 'do', np.float32(3.3567994)]]
+
+***********************************************************************************************
+
+Place hydrogen for for <Residue THR het=  resseq=26 icode= >, 26 of chain: <Chain id=B> 
+Need to look for coord so H does not clash. max hyd=1. Currently at iteration:i:35
+Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain: <Chain id=B>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 2577 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain: <Chain id=B>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 2578 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain: <Chain id=B>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 2579 !
+
+***********************************************************************************************
+
+energy sum acceptor from func:0.315387271683619 and current enSumTotal:0.315387271683619
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.41956648413953346)]], [[np.float64(0.6000306639092186)]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(0.0989687275629203)]], [[np.float64(0.035954364351013623)]]]
+For this state:<Residue ASP het=  resseq=25 icode= > tot energy is: 0.315387271683619
+************************************************************************
+************************************************************************
+************************************************************************
+State: ASH_OD2B, with ID 25 and chain: <Chain id=A> and isRotamer: 0
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 25, 'ASP', 'ac', np.float32(0.0)], [<Atom OD2>, 25, 'ASP', 'ac', np.float32(2.2118003)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom OD2> and All close atoms: [[<Atom OD2>, 25, 'ASP', 'ac', np.float32(0.0)], [<Atom OD1>, 25, 'ASP', 'ac', np.float32(2.2118003)], [<Atom N>, 27, 'GLY', 'do', np.float32(2.9386506)], [<Atom O>, 25, 'ASP', 'ac', np.float32(3.2037237)], [<Atom N>, 26, 'THR', 'do', np.float32(3.279657)], [<Atom N>, 28, 'ALA', 'do', np.float32(3.2881866)], [<Atom N>, 27, 'GLY', 'do', np.float32(3.3567994)]]
+
+***********************************************************************************************
+
+Place hydrogen for for <Residue THR het=  resseq=26 icode= >, 26 of chain: <Chain id=B> 
+Need to look for coord so H does not clash. max hyd=1. Currently at iteration:i:35
+Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain: <Chain id=B>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 2577 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain: <Chain id=B>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 2578 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=26 icode= > with chain: <Chain id=B>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 2579 !
+
+***********************************************************************************************
+
+energy sum acceptor from func:0.315387271683619 and current enSumTotal:0.315387271683619
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.41956648413953346)]], [[np.float64(0.6000306639092186)]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(0.0989687275629203)]], [[np.float64(0.035954364351013623)]]]
+For this state:<Residue ASP het=  resseq=25 icode= > tot energy is: 0.315387271683619
+************************************************************************
+************************************************************************
+Not checking for HIP- as <Residue ASP het=  resseq=25 icode= > of <Chain id=B> and currently am not on HIS or all the HIS energies are zero
+
+For current residue: ASP there are more than one states whose energy difference is less than 1kcal
+Sorted energy for all states are: [0.0 np.float64(0.315387271683619) np.float64(0.315387271683619)
+ np.float64(0.315387271683619)]
+Start evaluating if they are actually degenerate...
+Smallest Energy is zero and the next one is either pos or zero!,Saving residue: <Residue ASH het=  resseq=25 icode= > to residue state corresponding to minimum energy  i.e 0.0 and isRotamer:0 (specifically:smallest: 0.0 and next smallest:0.315387271683619)
+Atom found in h-bonding distance neighborhood of OD1 belonging to <Residue ASP het=  resseq=25 icode= > of <Chain id=B> is : [],
+                     and  Atom found in h-bonding distance neighborhood of OD2 belonging to <Residue ASP het=  resseq=25 icode= > of <Chain id=B> is : [<Atom OD2>] 
+
+The unknownASP/GLU pair for <Residue ASP het=  resseq=25 icode= > of <Chain id=B> is:  <Residue ASP het=  resseq=25 icode= > of chain: <Chain id=A>
+
+################################################################################################################################################################
+unknown residue number: 16/22 and unknown res is: <Residue GLN het=  resseq=58 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 13
 There are known residues nearby for current residue: GLN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -652,10 +760,10 @@ Setting the state to:isRotamer: 0
 
 
 ################################################################################################################################################################
-unknown residue number: 17/22 and unknown res is: <Residue GLN het=  resseq=61 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 14
+unknown residue number: 17/22 and unknown res is: <Residue GLN het=  resseq=61 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 14
 This is a GLN w/o polar atoms nearby, setting state to known!
 ################################################################################################################################################################
-unknown residue number: 18/22 and unknown res is: <Residue HIS het=  resseq=69 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 15
+unknown residue number: 18/22 and unknown res is: <Residue HIS het=  resseq=69 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 15
 There are known residues nearby for current residue: HIS,branching the structure to check the energy!!
 
 Tried to place lone pairs but no Lone pairs for: <Residue HIP het=  resseq=69 icode= > on chain: <Chain id=B> 
@@ -663,23 +771,23 @@ Tried to place lone pairs but no Lone pairs for: <Residue HIP het=  resseq=69 ic
 ************************************************************************
 State: HIE, with ID 69 and chain: <Chain id=B> and isRotamer: 0
 Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 69, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 69, 'HIE', 'do', np.float32(2.1317322)], [<Atom O>, 67, 'CYS', 'ac', np.float32(3.178269)], [<Atom N>, 69, 'HIE', 'do', np.float32(3.3856184)]]
-energy sum acceptor from func:5.140937057527313 and current enSumTotal:5.140937057527313
-[[[0.0]], [[np.float64(2.640937057527313)], [2.5]], [[0.0]]]
+energy sum acceptor from func:2.640937057527313 and current enSumTotal:2.640937057527313
+[[[0.0]], [[np.float64(2.640937057527313)], [0.0]], [[0.0]]]
 Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 69, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 69, 'HIE', 'ac', np.float32(2.1317322)]]
-energy sum donor from func:0.0 and current enSumTotal:5.140937057527313
+energy sum donor from func:0.0 and current enSumTotal:2.640937057527313
 [[[0.0]]]
-For this state:<Residue HIE het=  resseq=69 icode= > tot energy is: 5.140937057527313
+For this state:<Residue HIE het=  resseq=69 icode= > tot energy is: 2.640937057527313
 ************************************************************************
 ************************************************************************
 ************************************************************************
 State: HID, with ID 69 and chain: <Chain id=B> and isRotamer: 0
 Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 69, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 69, 'HID', 'ac', np.float32(2.1317322)], [<Atom O>, 67, 'CYS', 'ac', np.float32(3.178269)], [<Atom N>, 69, 'HID', 'do', np.float32(3.3856184)]]
-energy sum donor from func:1.1679075201409148 and current enSumTotal:1.1679075201409148
-[[[0.0]], [[np.float64(-1.0276333443131165)], [np.float64(-0.3044591355459687)]], [[2.5]]]
+energy sum donor from func:-1.3320924798590852 and current enSumTotal:-1.3320924798590852
+[[[0.0]], [[np.float64(-1.0276333443131165)], [np.float64(-0.3044591355459687)]], [[0.0]]]
 Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 69, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 69, 'HID', 'do', np.float32(2.1317322)]]
-energy sum acceptor from func:0.0 and current enSumTotal:1.1679075201409148
+energy sum acceptor from func:0.0 and current enSumTotal:-1.3320924798590852
 [[[0.0]]]
-For this state:<Residue HID het=  resseq=69 icode= > tot energy is: 1.1679075201409148
+For this state:<Residue HID het=  resseq=69 icode= > tot energy is: -1.3320924798590852
 ************************************************************************
 ************************************************************************
 ************************************************************************
@@ -705,9 +813,9 @@ For this state:<Residue HID het=  resseq=69 icode= > tot energy is: 0.0
 ************************************************************************
 ************************************************************************
 Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 69, 'HIP', 'do', np.float32(0.0)], [<Atom NE2>, 69, 'HIP', 'do', np.float32(2.1317322)], [<Atom O>, 67, 'CYS', 'ac', np.float32(3.178269)], [<Atom N>, 69, 'HIP', 'do', np.float32(3.3856184)]]
-energy sum donor from func:1.1679075201409148 and current enSumTotal:1.1679075201409148
-[[[0.0]], [[np.float64(-1.0276333443131165)], [np.float64(-0.3044591355459687)]], [[2.5]]]
-For this state:<Residue HIP het=  resseq=69 icode= > tot energy is: 1.1679075201409148
+energy sum donor from func:-1.3320924798590852 and current enSumTotal:-1.3320924798590852
+[[[0.0]], [[np.float64(-1.0276333443131165)], [np.float64(-0.3044591355459687)]], [[0.0]]]
+For this state:<Residue HIP het=  resseq=69 icode= > tot energy is: -1.3320924798590852
 ************************************************************************
 ************************************************************************
 Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 69, 'HIP', 'do', np.float32(0.0)], [<Atom ND1>, 69, 'HIP', 'do', np.float32(2.1317322)]]
@@ -729,12 +837,13 @@ For this state:<Residue HIP het=  resseq=69 icode= > tot energy is: 0.0
 ************************************************************************
 ************************************************************************
 continuing as HIP is not an option!!
-For current residue: HIS there are more than one states whose energy difference is less than 1kcal
-Sorted energy for all states are: [0.0 0.0 np.float64(1.1679075201409148) np.float64(5.140937057527313)]
-Start evaluating if they are actually degenerate...
-Smallest Energy is zero and the next one is either pos or zero!,Saving residue: <Residue HIE het=  resseq=69 icode= > to residue state corresponding to minimum energy  i.e 0.0 and isRotamer:1 (specifically:smallest: 0.0 and next smallest:0.0)
+One state for current residue: HID has minimum energy that is more than 1kcal smaller than all the other states.
+ Sorted energy for all states are: [np.float64(-1.3320924798590852) 0.0 0.0 np.float64(2.640937057527313)]
+Setting the state to:isRotamer: 0
+
+
 ################################################################################################################################################################
-unknown residue number: 19/22 and unknown res is: <Residue ASN het=  resseq=83 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 16
+unknown residue number: 19/22 and unknown res is: <Residue ASN het=  resseq=83 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 16
 There are known residues nearby for current residue: ASN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -767,7 +876,7 @@ Setting the state to:isRotamer: 0
 
 
 ################################################################################################################################################################
-unknown residue number: 20/22 and unknown res is: <Residue ASN het=  resseq=88 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 17
+unknown residue number: 20/22 and unknown res is: <Residue ASN het=  resseq=88 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 17
 There are known residues nearby for current residue: ASN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -855,20 +964,20 @@ Side chain hydrogen placed, for <Residue THR het=  resseq=31 icode= > with chain
 
 ***********************************************************************************************
 
-energy sum donor from func:8.515291716640611 and current enSumTotal:13.892494291189724
-[[[0.0], [0.0]], [[0.0], [0.0]], [[[0.0]], [[0.0]]], [[[0.0]], [[0.0]]], [[np.float64(3.1537549339853364)]], [[0.0]], [[2.5]], [[0.0]], [[0.0]], [[np.float64(2.861536782655274)]]]
-For this state:<Residue ASN het=  resseq=88 icode= > tot energy is: 13.892494291189724
+energy sum donor from func:6.01529171664061 and current enSumTotal:11.392494291189724
+[[[0.0], [0.0]], [[0.0], [0.0]], [[[0.0]], [[0.0]]], [[[0.0]], [[0.0]]], [[np.float64(3.1537549339853364)]], [[0.0]], [[0.0]], [[0.0]], [[0.0]], [[np.float64(2.861536782655274)]]]
+For this state:<Residue ASN het=  resseq=88 icode= > tot energy is: 11.392494291189724
 ************************************************************************
 ************************************************************************
 Not checking for HIP- as <Residue ASN het=  resseq=88 icode= > of <Chain id=B> and currently am not on HIS or all the HIS energies are zero
 
 One state for current residue: ASN has minimum energy that is more than 1kcal smaller than all the other states.
- Sorted energy for all states are: [np.float64(-4.254879242379623) np.float64(13.892494291189724)]
+ Sorted energy for all states are: [np.float64(-4.254879242379623) np.float64(11.392494291189724)]
 Setting the state to:isRotamer: 0
 
 
 ################################################################################################################################################################
-unknown residue number: 21/22 and unknown res is: <Residue GLN het=  resseq=92 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 18
+unknown residue number: 21/22 and unknown res is: <Residue GLN het=  resseq=92 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 18
 There are known residues nearby for current residue: GLN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -885,23 +994,23 @@ For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: -3.185053723
 ************************************************************************
 State: GLNR, with ID 92 and chain: <Chain id=B> and isRotamer: 1
 Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 92, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 92, 'GLN', 'do', np.float32(2.2705562)], [<Atom O>, 72, 'ILE', 'ac', np.float32(2.8654518)], [<Atom O>, 88, 'ASN', 'ac', np.float32(3.32927)]]
-energy sum acceptor from func:11.703796838889428 and current enSumTotal:11.703796838889428
-[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[2.5], [np.float64(3.4462380397897165)]], [[np.float64(3.2575587990997112)], [2.5]], [[0.0], [0.0]]]
+energy sum acceptor from func:6.703796838889428 and current enSumTotal:6.703796838889428
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(3.4462380397897165)]], [[np.float64(3.2575587990997112)], [0.0]], [[0.0], [0.0]]]
 Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 92, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 92, 'GLN', 'ac', np.float32(2.2705562)], [<Atom N>, 72, 'ILE', 'do', np.float32(2.8174732)]]
-energy sum donor from func:5.789147519902311 and current enSumTotal:17.49294435879174
+energy sum donor from func:5.789147519902311 and current enSumTotal:12.492944358791739
 [[[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[np.float64(5.789147519902311)]]]
-For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 17.49294435879174
+For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 12.492944358791739
 ************************************************************************
 ************************************************************************
 Not checking for HIP- as <Residue GLN het=  resseq=92 icode= > of <Chain id=B> and currently am not on HIS or all the HIS energies are zero
 
 One state for current residue: GLN has minimum energy that is more than 1kcal smaller than all the other states.
- Sorted energy for all states are: [np.float64(-3.1850537235255674) np.float64(17.49294435879174)]
+ Sorted energy for all states are: [np.float64(-3.1850537235255674) np.float64(12.492944358791739)]
 Setting the state to:isRotamer: 0
 
 
 ################################################################################################################################################################
-unknown residue number: 22/22 and unknown res is: <Residue ASN het=  resseq=98 icode= > and its known val:0 and is rotamer:0, Skip value:0, ChangeVal: 19
+unknown residue number: 22/22 and unknown res is: <Residue ASN het=  resseq=98 icode= > and its known val:0 and is rotamer:0, Skip value:1, ChangeVal: 19
 There are known residues nearby for current residue: ASN,branching the structure to check the energy!!
 
 ************************************************************************
@@ -1022,15 +1131,15 @@ Looked for clash within all residues
 Writing file at: ./1xl2_outputs/1xl2_0.pdb 
 ####################################################################################################
 Changes relative to the input PDB (flipped = side chain rotated 180 degrees):
- A:25 ASP -> ASH (assigned, E=0.00, next best +2.22, confidence 0.93)
- A:69 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.33)
- B:69 HIS -> HIE, flipped (assigned, E=0.00, next best +0.00, confidence 0.47)
+ A:69 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.25)
+ B:25 ASP -> ASH (assigned, E=0.00, next best +0.32, confidence 0.36)
+ B:69 HIS -> HID (assigned, E=-1.33, next best +1.33, confidence 0.82)
 3 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1xl2_outputs/1xl2_summary.csv, 1xl2_outputs/1xl2_summary.json
 
 Generating pymol script based on output PDB files
 ####################################################################################################
-Done. Execution time is: 6.111373 seconds
+Done. Execution time is: 3.549790 seconds
 Number of files generated: 1 and files generated:
 ./1xl2_outputs/1xl2_0.pdb
 
