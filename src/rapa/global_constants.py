@@ -74,18 +74,19 @@ btwResClashDist = 1.3
 # Metal sites. Coordination cutoffs (Angstrom) per metal residue name, by coordinating atom: His ring N, Cys SG and
 # Asp/Glu carboxylate O. A residue with such an atom within the cutoff is treated as metal-bound: HIS->HIM, CYS->CYM,
 # ASP/GLU kept deprotonated. Cutoffs are the typical metal-ligand distance in protein structures (Harding, Acta Cryst
-# D 2006) plus ~0.4 A; None = that metal is not treated as binding this atom type. Zn/Mg keep RAPA's original 2.4 A
-# His cutoff. Alternative residue names map to the same entry (FE2 -> FE, CU1 -> CU, ...).
+# D 2006) plus ~0.4 A (His N: ~0.6 A, as room-temperature and neutron structures run longer, e.g. Zn-NE2 2.42 A for
+# His94 in carbonic anhydrase 4Y0J); None = that metal is not treated as binding this atom type.
+# Alternative residue names map to the same entry (FE2 -> FE, CU1 -> CU, ...).
 metal_sites = {
-    'ZN': {'N': 2.4, 'S': 2.8, 'O': 2.5},
-    'MG': {'N': 2.4, 'S': None, 'O': 2.5},
+    'ZN': {'N': 2.6, 'S': 2.8, 'O': 2.5},
+    'MG': {'N': 2.6, 'S': None, 'O': 2.5},
     'CA': {'N': None, 'S': None, 'O': 2.8},
-    'MN': {'N': 2.6, 'S': 2.8, 'O': 2.6},
-    'FE': {'N': 2.5, 'S': 2.7, 'O': 2.5},
-    'CU': {'N': 2.4, 'S': 2.6, 'O': 2.4},
-    'CO': {'N': 2.5, 'S': 2.7, 'O': 2.5},
-    'NI': {'N': 2.5, 'S': 2.6, 'O': 2.5},
-    'CD': {'N': 2.7, 'S': 2.9, 'O': 2.7},
+    'MN': {'N': 2.8, 'S': 2.8, 'O': 2.6},
+    'FE': {'N': 2.7, 'S': 2.7, 'O': 2.5},
+    'CU': {'N': 2.6, 'S': 2.6, 'O': 2.4},
+    'CO': {'N': 2.7, 'S': 2.7, 'O': 2.5},
+    'NI': {'N': 2.7, 'S': 2.6, 'O': 2.5},
+    'CD': {'N': 2.9, 'S': 2.9, 'O': 2.7},
     'NA': {'N': None, 'S': None, 'O': 2.8},
     'K':  {'N': None, 'S': None, 'O': 3.2},
 }
