@@ -1,5 +1,43 @@
 # Neutron benchmark results
 
+## Like-like penalty and tie-breaking (2026-12-09)
+
+Code 6ed7862 (metal-His changes kept, flat penalty restored), with the experimental settings `gc.like_like_mode`
+(what a like-like pair costs where it would not interact at its geometry) and `gc.tiebreak` set via
+`run_benchmark.py --gc`. Default configuration, scrambled input unless noted.
+
+| like-like mode / tie-break | Asn/Gln (all / decided) | His orient. | His taut. | His both | ECE |
+|---|---|---|---|---|---|
+| **flat / input** (current default; step2-metal-his) | 80.3% / 88.0% | 58.3% | 52.0% | 37.5% | 0.162 |
+| none / input (step3-penalty) | 78.3% / 88.6% | 57.7% | 51.7% | 36.6% | 0.139 |
+| distance / input | 80.3% / 88.1% | 57.5% | 51.7% | 36.8% | 0.145 |
+| **angle / input** | **80.5% / 88.2%** | 58.1% | 50.9% | 36.4% | **0.137** |
+| flat / contacts | 80.1% / 88.1% | 59.0% | 49.4% | 37.3% | 0.165 |
+| none / contacts | 78.9% / 88.8% | 57.9% | 47.2% | 35.7% | 0.137 |
+| distance / contacts | 80.1% / 88.1% | 58.5% | 48.9% | 36.6% | 0.148 |
+| angle / contacts | 80.2% / 88.3% | 59.0% | 48.0% | 36.2% | 0.135 |
+
+Checks of flat vs angle (tie-break input):
+
+| | Asn/Gln (all / decided) | His orient. | His taut. | ECE |
+|---|---|---|---|---|
+| `--waters`, flat | 79.5% / 83.5% | 70.5% | 49.6% | 0.192 |
+| `--waters`, angle | 79.4% / 83.5% | 71.8% | 49.5% | 0.168 |
+| unscrambled input, flat | 90.9% / 88.3% | 71.1% | 51.1% | 0.154 |
+| unscrambled input, angle | 91.2% / 88.6% | 71.0% | 50.0% | 0.146 |
+
+- **Penalty.** The flat penalty carries real information (removing it costs 2 points of Asn/Gln accuracy), but only
+  when the two groups' hydrogens/lone pairs face each other. Scaling it by cos θ · cos γ (`angle`) keeps the accuracy
+  of `flat` and improves calibration as much as removing it, in every setting tested (ECE 0.162 → 0.137 scrambled,
+  0.192 → 0.168 with waters, 0.154 → 0.146 unscrambled). Paired with `flat`, Asn/Gln change 13 wrong→right and
+  10 right→wrong; His 5 and 11; His tautomer accuracy is about 1 point lower in each setting (about 5 residues,
+  within noise but consistently in that direction).
+- **Tie-break.** The contact score (+1/r like-like, −1/r donor-acceptor to 4.5 Å) does not help: Asn/Gln are unchanged
+  or slightly worse and His tautomers 2-5 points worse with every penalty mode. Keeping the input orientation is also
+  worth about 10 points of Asn/Gln accuracy when the input is right (90.9% unscrambled vs 80.3% scrambled), so for real
+  inputs, where deposited orientations are mostly right, it is the better tie-break. The many remaining ties
+  (about 400 Asn/Gln, 180 His) are residues for which RAPA's 3.4 Å hydrogen-bond terms have no information.
+
 ## Metal-His and like-like penalty changes (2026-12-09)
 
 Three changes, measured cumulatively against `full-v1` with the same set and harness (default and `--waters`;
