@@ -1,5 +1,43 @@
 # Neutron benchmark results
 
+## Metal-His and like-like penalty changes (2026-12-09)
+
+Three changes, measured cumulatively against `full-v1` with the same set and harness (default and `--waters`;
+`--clash` had no effect in full-v1). Table from `python benchmark/compare_runs.py full-v1 step1-cutoff
+step2-metal-his step3-penalty`. Asn/Gln: all scored / only where RAPA decided. His columns: assigned His (metal-bound
+His are scored separately). ECE: calibration error of `confidence`, lower is better.
+
+| run (default settings) | Asn/Gln | His orient. | His taut. | His both | metal His | ECE |
+|---|---|---|---|---|---|---|
+| full-v1 | 80.3% / 88.1% | 57.1% | 51.1% | 36.9% | 0% (22) | 0.166 |
+| 1. His-metal N cutoff +0.2 Å (3c8dc69) | 80.3% / 88.1% | 57.1% | 51.2% | 36.9% | 0% (25) | 0.166 |
+| 2. metal His as HID/HIE, flipped rings detected (e8920ae, 4e81c4a) | 80.3% / 88.0% | 58.3% | 52.0% | 37.5% | **100% (45)** | 0.162 |
+| 3. no flat like-like penalty (a837a09) | 78.3% / **88.6%** | 57.7% | 51.7% | 36.6% | 100% (45) | **0.139** |
+
+| run (`--waters`) | Asn/Gln | His orient. | His taut. | His both | metal His | ECE |
+|---|---|---|---|---|---|---|
+| full-v1 | 79.4% / 83.5% | 70.0% | 49.9% | 40.3% | 0% (22) | 0.194 |
+| 1. cutoff | 79.4% / 83.5% | 70.0% | 50.0% | 40.3% | 0% (25) | 0.194 |
+| 2. metal His | 79.5% / 83.5% | 70.5% | 49.6% | 40.2% | 100% (45) | 0.192 |
+| 3. penalty | 78.3% / 83.6% | **71.8%** | 50.0% | **40.9%** | 100% (45) | **0.171** |
+
+- **1** on its own finds 3 more metal-bound His (e.g. carbonic anhydrase His94, Zn-NE2 2.42 Å) but they were still
+  HIM, so nothing else moves.
+- **2** is the clear win: metal-bound His went from always wrong (HIM never matches a neutral tautomer) to all 45
+  right, and 20 more metal sites are found because a metal on a ring-carbon position is now read as a flipped ring.
+  Assigned His improve slightly (their metal-bound neighbours now donate).
+- **3** removes decisions that were driven by the flat 2.5 kcal/mol charge: 123 Asn/Gln that were decided become
+  ties (95 of them had been right, 28 wrong), so overall Asn/Gln accuracy drops 2 points on scrambled input, where a
+  tie is a coin flip, while accuracy where RAPA decides rises and `confidence` is better calibrated (ECE 0.162 →
+  0.139). Among residues decided both before and after, 16 went wrong → right and 21 right → wrong. With waters it
+  also helps His orientation (70.5% → 71.8%).
+- Carbonic anhydrase 4Y0J (Gln92 and His94, the case that motivated this): wrong in full-v1; with all three changes
+  both are right, from the deposited input and from the scrambled input (both flipped back; Gln92 by 7 kcal/mol).
+
+Open: the many new ties after 3 mean RAPA lacks information to orient those amides rather than that the old flat
+charge was right; how ties are broken (now: keep the input) matters for real, unscrambled inputs. His tautomers stay
+near the always-HIE baseline, and protonated Asp/Glu are still not examined unless paired.
+
 ## full-v1 (2026-12-09)
 
 Code: `working` branch after the termini/confidence commits (7d1fd25) plus the prepare/ligand fixes committed with
