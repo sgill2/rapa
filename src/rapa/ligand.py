@@ -93,10 +93,11 @@ def pseudo_hydrogen_toward(donor_atom, partner_atom, bond_length=None):
 
 
 def _is_hydrogen(atom):
+    """Hydrogen or deuterium (neutron structures model exchanged hydrogens as D)."""
     element = (atom.element or '').strip().upper()
     if element:
-        return element == 'H'
-    return atom.get_id().lstrip('0123456789').upper().startswith('H')
+        return element in ('H', 'D')
+    return atom.get_id().lstrip('0123456789').upper().startswith(('H', 'D'))
 
 
 def get_ligand_hydrogens_bonded_to(atom):

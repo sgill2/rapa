@@ -125,6 +125,17 @@ class TestAltlocs(unittest.TestCase):
                 self.assertAlmostEqual(float(cg[30:38]) - original[cg[12:16]], expect_x_shift, places=3)
                 self.assertTrue(any(line.startswith('Alternate conformations') for line in report))
 
+    def test_altlocs_on_hydrogens_only(self):
+        # neutron models often give only exchangeable H/D alternate locations; this used to raise KeyError
+        lines = []
+        for line in read_lines():
+            lines.append(line)
+            if line.startswith('ATOM') and line[22:26].strip() == '49' and line[12:16].strip() == 'ND2':
+                lines.append(line[:12] + ' D21' + 'A' + line[17:54] + '  0.60' + line[60:76] + ' D\n')
+                lines.append(line[:12] + ' H21' + 'B' + line[17:54] + '  0.40' + line[60:76] + ' H\n')
+        atoms, report = self.prepared_asn49(lines)
+        self.assertEqual(len(atoms), 8)  # hydrogens removed, heavy atoms untouched
+
     def test_point_mutation_heterogeneity(self):
         # conformer B is a different residue type: only conformer A (the higher occupancy) survives
         atoms, _ = self.prepared_asn49(with_altlocs(0.7, 0.3, resname_b='ASP'))

@@ -99,12 +99,15 @@ def choose_altlocs(lines):
     For each residue with alternate conformations, the altloc to keep: highest mean occupancy over its atoms
     (hydrogens ignored), ties to the first listed. Returns {residue position: (kept altloc, {altloc: occupancy})}.
     """
-    totals = {}
+    totals, hydrogen_totals = {}, {}
     for line in lines:
-        if line.startswith(('ATOM', 'HETATM')) and line[16] != ' ' and not is_hydrogen_atom_line(line):
-            per_altloc = totals.setdefault(_residue_position(line), {})
+        if line.startswith(('ATOM', 'HETATM')) and line[16] != ' ':
+            target = hydrogen_totals if is_hydrogen_atom_line(line) else totals
+            per_altloc = target.setdefault(_residue_position(line), {})
             total, count = per_altloc.get(line[16], (0.0, 0))
             per_altloc[line[16]] = (total + _occupancy(line), count + 1)
+    for position, per_altloc in hydrogen_totals.items():
+        totals.setdefault(position, per_altloc)  # only hydrogens have alternate locations: choose by those
     chosen = {}
     for position, per_altloc in totals.items():
         mean = {alt: total / count for alt, (total, count) in per_altloc.items()}

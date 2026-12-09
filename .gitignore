@@ -9,3 +9,5 @@ dist/
 /*_outputs/
 /examples/*_outputs/
 /test-outputs/
+/benchmark/data/
+/benchmark/runs/
