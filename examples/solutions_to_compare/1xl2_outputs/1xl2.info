@@ -41,12 +41,12 @@ Unknown residues:
  ASN-98 of chain B
 ####################################################################################################
 Changes relative to the input PDB (flipped = side chain rotated 180 degrees):
- A:69 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.25)
- B:25 ASP -> ASH (assigned, E=0.00, next best +0.32, confidence 0.36)
- B:69 HIS -> HID (assigned, E=-1.33, next best +1.33, confidence 0.82)
+ A:25 ASP -> ASH (assigned, E=0.00, next best +2.22, confidence 0.93)
+ A:69 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.33)
+ B:69 HIS -> HIE, flipped (assigned, E=0.00, next best +0.00, confidence 0.47)
 3 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1xl2_outputs/1xl2_summary.csv, 1xl2_outputs/1xl2_summary.json
 ####################################################################################################
-Done. Execution time is: 3.549790 seconds
+Done. Execution time is: 6.111373 seconds
 Number of files generated: 1 and files generated:
 ./1xl2_outputs/1xl2_0.pdb

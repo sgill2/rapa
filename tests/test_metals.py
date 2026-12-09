@@ -3,7 +3,7 @@ Metal sites (gc.metal_sites): residues that coordinate a metal are fixed instead
 
 Uses HIV protease (examples/1xl2_noH.pdb), which has no metals, with metal ions added next to:
   - the catalytic Asp25 of chain A (Ca2+ on OD1): Asp A25 must stay deprotonated, and its pair partner Asp B25
-    (normally resolved together with it) is kept deprotonated too. Without the metal RAPA protonates one of them.
+    (normally resolved together with it) is kept deprotonated too. Without the metal RAPA makes A25 ASH.
   - His A69 (Fe on NE2): HIS -> HID (the hydrogen sits on the free ring N, ND1)
   - Cys A67 (Zn on SG): CYS -> CYM
 Zn-bound His in carbonic anhydrase (1bcd): His94/His96 bind through NE2 (HID), His119 through ND1 (HIE).
@@ -103,9 +103,8 @@ class TestMetals(unittest.TestCase):
         self.assertEqual([sa.metal_his_state(chain[n], metals) for n in (94, 119)], ['HIDR', 'HIER'])
         self.assertIsNone(sa.metal_his_state(chain[64], metals))  # His64 is not a zinc ligand
 
-    def test_without_metal_dyad_has_one_ash(self):
-        # the catalytic Asp25 pair shares one proton; which of the two (nearly symmetric) carries it may vary
-        self.assertEqual(sorted(row(self.plain, c, 25)['output_name'] for c in 'AB'), ['ASH', 'ASP'])
+    def test_without_metal_asp25_is_protonated(self):
+        self.assertEqual(row(self.plain, 'A', 25)['output_name'], 'ASH')
 
     def test_calcium_keeps_carboxylate_and_partner_deprotonated(self):
         a25, b25 = row(self.metals, 'A', 25), row(self.metals, 'B', 25)

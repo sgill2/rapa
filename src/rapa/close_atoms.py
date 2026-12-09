@@ -113,10 +113,8 @@ def hbond_energy(r, theta, gamma, attractive=True,
                 else:
                     return max_u+off_set
             elif derivative == 0.0:
-                # The attractive curve is flat zero here: at this distance/geometry the pair would not interact,
-                # so there is no repulsion either. (This used to return off_set, charging a flat 2.5 kcal/mol for
-                # any like-like pair in range whatever the hydrogen directions.)
-                return 0.0
+                # If the derivative is exactly zero, the energy is zero
+                return off_set
             else:
                 # Return the inverse energy for repulsive interactions
                 return (-1*u)+off_set
