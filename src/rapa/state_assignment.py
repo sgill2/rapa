@@ -1609,10 +1609,23 @@ METAL_SIDE_CHAINS = {  # residue -> (coordinating atoms, atom type, state it is 
 }
 
 
+def metal_his_state(residue, metal_atoms):
+    """
+    State of a metal-bound His: the ring N that does not bind the metal carries the hydrogen.
+    NE2 binds -> HID, ND1 binds -> HIE, both bind (e.g. a bridging His) -> HIM (no ring hydrogen).
+    """
+    nd1 = find_coordinating_metal([residue['ND1']], metal_atoms, 'N') if 'ND1' in residue else None
+    ne2 = find_coordinating_metal([residue['NE2']], metal_atoms, 'N') if 'NE2' in residue else None
+    if nd1 is not None and ne2 is not None:
+        return 'HIM'
+    return 'HID' if ne2 is not None else 'HIE'
+
+
 def set_states_around_metal(structure):
     """
     Set the residues that coordinate a metal (see gc.metal_sites) and mark them known:
-    HIS -> HIM, CYS -> CYM, and ASP/GLU kept deprotonated.
+    HIS -> HID/HIE (H on the ring N that does not bind the metal; HIM if both do), CYS -> CYM,
+    and ASP/GLU kept deprotonated.
     Returns (structure, report lines).
     """
     metal_atoms = get_metal_atoms(structure)
@@ -1632,12 +1645,14 @@ def set_states_around_metal(structure):
         modelID = residue.parent.parent.id
         chainID = residue.parent.id
         res = structure[modelID][chainID][residue.id]
+        if res.resname == 'HIS':
+            set_state = metal_his_state(res, metal_atoms)
         if gc.log_file:
             print(f"This is a {res.resname} w/ metal nearby, setting state to known {set_state}!")
         lines.append(f" {res.resname}-{res.id[1]} of chain {chainID} coordinates {metal.get_parent().resname.strip()}"
                      f"-{metal.get_parent().id[1]}: set to {set_state}\n")
         if res.resname == 'HIS':
-            setup_HIS(res, structure, 'HIM')
+            setup_HIS(res, structure, set_state)
             res = structure[modelID][chainID][residue.id]
         else:
             res.resname = set_state

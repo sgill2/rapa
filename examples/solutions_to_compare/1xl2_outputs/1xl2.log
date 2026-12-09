@@ -1,6 +1,6 @@
 PROGRAM CALL: rapa.run('1xl2_noH.pdb', {'out_prefix': '1xl2', 'output_dir': '1xl2_outputs'})
 Removed 0 hydrogen/deuterium atom record(s) from 1xl2_noH.pdb; 1811 non-hydrogen atom record(s) written to 1xl2_outputs/1xl2_noH_stripH.pdb
-The PDB ID being used: 1xl2_noH and start time is: 2026-11-30 14:43:19
+The PDB ID being used: 1xl2_noH and start time is: 2026-12-09 11:49:24
 
 The structure has number of models 1: [<Model id=0>] and number of chains: 2: [<Chain id=A>, <Chain id=B>]
 
@@ -1030,7 +1030,7 @@ Summary files: 1xl2_outputs/1xl2_summary.csv, 1xl2_outputs/1xl2_summary.json
 
 Generating pymol script based on output PDB files
 ####################################################################################################
-Done. Execution time is: 4.421127 seconds
+Done. Execution time is: 6.111373 seconds
 Number of files generated: 1 and files generated:
 ./1xl2_outputs/1xl2_0.pdb
 

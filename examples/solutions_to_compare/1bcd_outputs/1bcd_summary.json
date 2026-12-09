@@ -465,12 +465,12 @@
           "flipped": false,
           "changed": false,
           "source": "assigned",
-          "energy": 70.85,
-          "gap_to_next_best": 2.413,
-          "confidence": 0.983,
+          "energy": 67.944,
+          "gap_to_next_best": 12.635,
+          "confidence": 1.0,
           "state_energies": {
-            "GLN": 70.85,
-            "GLNR": 73.263
+            "GLN": 67.944,
+            "GLNR": 80.579
           }
         },
         {
@@ -479,7 +479,7 @@
           "resnum": 94,
           "icode": "",
           "input_name": "HIS",
-          "output_name": "HIM",
+          "output_name": "HID",
           "flipped": false,
           "changed": true,
           "source": "metal",
@@ -494,7 +494,7 @@
           "resnum": 96,
           "icode": "",
           "input_name": "HIS",
-          "output_name": "HIM",
+          "output_name": "HID",
           "flipped": false,
           "changed": true,
           "source": "metal",
@@ -609,7 +609,7 @@
           "resnum": 119,
           "icode": "",
           "input_name": "HIS",
-          "output_name": "HIM",
+          "output_name": "HIE",
           "flipped": false,
           "changed": true,
           "source": "metal",
@@ -1548,12 +1548,12 @@
           "flipped": false,
           "changed": false,
           "source": "assigned",
-          "energy": 70.85,
-          "gap_to_next_best": 2.413,
-          "confidence": 0.983,
+          "energy": 67.944,
+          "gap_to_next_best": 12.635,
+          "confidence": 1.0,
           "state_energies": {
-            "GLN": 70.85,
-            "GLNR": 73.263
+            "GLN": 67.944,
+            "GLNR": 80.579
           }
         },
         {
@@ -1562,7 +1562,7 @@
           "resnum": 94,
           "icode": "",
           "input_name": "HIS",
-          "output_name": "HIM",
+          "output_name": "HID",
           "flipped": false,
           "changed": true,
           "source": "metal",
@@ -1577,7 +1577,7 @@
           "resnum": 96,
           "icode": "",
           "input_name": "HIS",
-          "output_name": "HIM",
+          "output_name": "HID",
           "flipped": false,
           "changed": true,
           "source": "metal",
@@ -1692,7 +1692,7 @@
           "resnum": 119,
           "icode": "",
           "input_name": "HIS",
-          "output_name": "HIM",
+          "output_name": "HIE",
           "flipped": false,
           "changed": true,
           "source": "metal",

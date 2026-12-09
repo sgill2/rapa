@@ -4,9 +4,9 @@ Metal sites (gc.metal_sites): residues that coordinate a metal are fixed instead
 Uses HIV protease (examples/1xl2_noH.pdb), which has no metals, with metal ions added next to:
   - the catalytic Asp25 of chain A (Ca2+ on OD1): Asp A25 must stay deprotonated, and its pair partner Asp B25
     (normally resolved together with it) is kept deprotonated too. Without the metal RAPA makes A25 ASH.
-  - His A69 (Fe on NE2): HIS -> HIM
+  - His A69 (Fe on NE2): HIS -> HID (the hydrogen sits on the free ring N, ND1)
   - Cys A67 (Zn on SG): CYS -> CYM
-Zn-bound His in carbonic anhydrase (1bcd) is covered by the reference-output test.
+Zn-bound His in carbonic anhydrase (1bcd): His94/His96 bind through NE2 (HID), His119 through ND1 (HIE).
 
 Run with:   python tests/test_metals.py     (or: pytest tests/)
 Takes about 10 seconds.
@@ -83,6 +83,13 @@ class TestMetals(unittest.TestCase):
         self.assertIsNone(sa.metal_params('HOH'))
         self.assertIsNone(sa.metal_params('CA')['N'])  # calcium binds oxygen only
 
+    def test_zinc_his_tautomers_in_carbonic_anhydrase(self):
+        # His94 and His96 bind Zn through NE2 (-> HID), His119 through ND1 (-> HIE)
+        structure = PDBParser(QUIET=True).get_structure('1bcd', os.path.join(REPO, 'examples', '1bcd_noH.pdb'))
+        metals = sa.get_metal_atoms(structure)
+        chain = structure[0]['A']
+        self.assertEqual([sa.metal_his_state(chain[n], metals) for n in (94, 96, 119)], ['HID', 'HID', 'HIE'])
+
     def test_without_metal_asp25_is_protonated(self):
         self.assertEqual(row(self.plain, 'A', 25)['output_name'], 'ASH')
 
@@ -93,8 +100,8 @@ class TestMetals(unittest.TestCase):
 
     def test_iron_his_is_him(self):
         r = row(self.metals, 'A', 69)
-        self.assertEqual((r['output_name'], r['source']), ('HIM', 'metal'))
-        self.assertNotEqual(row(self.metals, 'B', 69)['output_name'], 'HIM')  # no metal on chain B
+        self.assertEqual((r['output_name'], r['source']), ('HID', 'metal'))
+        self.assertNotEqual(row(self.metals, 'B', 69)['source'], 'metal')  # no metal on chain B
 
     def test_zinc_cys_is_cym(self):
         r = row(self.metals, 'A', 67)
@@ -106,7 +113,7 @@ class TestMetals(unittest.TestCase):
         with open(self.metals.info_file) as f:
             info = f.read()
         self.assertIn('ASP-25 of chain A coordinates CA-901', info)
-        self.assertIn('HIS-69 of chain A coordinates FE2-902', info)
+        self.assertIn('HIS-69 of chain A coordinates FE2-902: set to HID', info)
         self.assertIn('CYS-67 of chain A coordinates ZN-903', info)
 
 

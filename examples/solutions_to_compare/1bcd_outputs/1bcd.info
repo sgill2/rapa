@@ -44,9 +44,9 @@ Unknown residues:
  GLN-255 of chain A
 
 Metal sites:
- HIS-94 of chain A coordinates ZN-262: set to HIM
- HIS-96 of chain A coordinates ZN-262: set to HIM
- HIS-119 of chain A coordinates ZN-262: set to HIM
+ HIS-94 of chain A coordinates ZN-262: set to HID
+ HIS-96 of chain A coordinates ZN-262: set to HID
+ HIS-119 of chain A coordinates ZN-262: set to HIE
 ####################################################################################################
 Residues w/ degenerate states: (energy of different states within 1 kcal/mol)
  HIS-122 of chain A
@@ -60,10 +60,10 @@ In all 2 outputs:
  A:17 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.49)
  A:36 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.33)
  A:64 HIS -> HID (assigned, E=0.00, next best +0.00, confidence 0.33)
- A:94 HIS -> HIM (metal)
- A:96 HIS -> HIM (metal)
+ A:94 HIS -> HID (metal)
+ A:96 HIS -> HID (metal)
  A:107 HIS -> HID (assigned, E=-2.05, next best +2.05, confidence 0.94)
- A:119 HIS -> HIM (metal)
+ A:119 HIS -> HIE (metal)
  A:178 ASN flipped (assigned, E=-2.45, next best +1.16, confidence 0.88)
  A:253 ASN flipped (assigned, E=-0.83, next best +3.84, confidence 1.00)
 Only in 1bcd_0.pdb:
@@ -73,7 +73,7 @@ Only in 1bcd_1.pdb:
 13 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1bcd_outputs/1bcd_summary.csv, 1bcd_outputs/1bcd_summary.json
 ####################################################################################################
-Done. Execution time is: 10.674006 seconds
+Done. Execution time is: 15.333051 seconds
 Number of files generated: 2 and files generated:
 ./1bcd_outputs/1bcd_0.pdb
 ./1bcd_outputs/1bcd_1.pdb

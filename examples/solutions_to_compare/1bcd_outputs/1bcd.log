@@ -1,6 +1,6 @@
 PROGRAM CALL: rapa.run('1bcd_noH.pdb', {'out_prefix': '1bcd', 'output_dir': '1bcd_outputs'})
 Removed 0 hydrogen/deuterium atom record(s) from 1bcd_noH.pdb; 2352 non-hydrogen atom record(s) written to 1bcd_outputs/1bcd_noH_stripH.pdb
-The PDB ID being used: 1bcd_noH and start time is: 2026-11-30 14:43:09
+The PDB ID being used: 1bcd_noH and start time is: 2026-12-09 11:49:09
 
 The structure has number of models 1: [<Model id=0>] and number of chains: 1: [<Chain id=A>]
 
@@ -52,14 +52,14 @@ Unknown residues:
  ASN-253 of chain A
  GLN-255 of chain A
 
-This is a HIS w/ metal nearby, setting state to known HIM!
-This is a HIS w/ metal nearby, setting state to known HIM!
-This is a HIS w/ metal nearby, setting state to known HIM!
+This is a HIS w/ metal nearby, setting state to known HID!
+This is a HIS w/ metal nearby, setting state to known HID!
+This is a HIS w/ metal nearby, setting state to known HIE!
 
 Metal sites:
- HIS-94 of chain A coordinates ZN-262: set to HIM
- HIS-96 of chain A coordinates ZN-262: set to HIM
- HIS-119 of chain A coordinates ZN-262: set to HIM
+ HIS-94 of chain A coordinates ZN-262: set to HID
+ HIS-96 of chain A coordinates ZN-262: set to HID
+ HIS-119 of chain A coordinates ZN-262: set to HIE
 
 ####################################################################################################
 New resolve_residue_ambiguities_in_one_structure call. Current function call count: 1
@@ -738,13 +738,13 @@ There are known residues nearby for current residue: GLN,branching the structure
 
 ************************************************************************
 State: GLN, with ID 92 and chain: <Chain id=A> and isRotamer: 0
-Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 92, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 92, 'GLN', 'do', np.float32(2.1844194)], [<Atom ND1>, 94, 'HIM', 'do', np.float32(2.766207)], [<Atom N>, 93, 'PHE', 'do', np.float32(3.3261697)]]
-energy sum acceptor from func:35.42500949799156 and current enSumTotal:35.42500949799156
-[[[0.0], [0.0]], [[0.0], [np.float64(35.42500949799156)]], [], [], [[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 92, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 92, 'GLN', 'do', np.float32(2.1844194)], [<Atom ND1>, 94, 'HID', 'do', np.float32(2.766207)], [<Atom N>, 93, 'PHE', 'do', np.float32(3.3261697)]]
+energy sum acceptor from func:32.51938521375146 and current enSumTotal:32.51938521375146
+[[[0.0], [0.0]], [[0.0], [np.float64(35.42500949799156)]], [[0.0]], [[np.float64(-2.905624284240099)]], [[0.0]], [[0.0]]]
 Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 92, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 92, 'GLN', 'ac', np.float32(2.1844194)]]
-energy sum donor from func:35.42500949799156 and current enSumTotal:70.85001899598312
+energy sum donor from func:35.42500949799156 and current enSumTotal:67.94439471174303
 [[[0.0], [0.0]], [[0.0], [np.float64(35.42500949799156)]]]
-For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 70.85001899598312
+For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 67.94439471174303
 ************************************************************************
 ************************************************************************
 ************************************************************************
@@ -752,16 +752,16 @@ State: GLNR, with ID 92 and chain: <Chain id=A> and isRotamer: 1
 Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 92, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 92, 'GLN', 'do', np.float32(2.1844194)]]
 energy sum acceptor from func:36.63169259827005 and current enSumTotal:36.63169259827005
 [[[0.0], [0.0]], [[0.0], [np.float64(36.63169259827005)]]]
-Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 92, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 92, 'GLN', 'ac', np.float32(2.1844194)], [<Atom ND1>, 94, 'HIM', 'do', np.float32(2.766207)], [<Atom N>, 93, 'PHE', 'do', np.float32(3.3261697)]]
-energy sum donor from func:36.63169259827005 and current enSumTotal:73.2633851965401
-[[[0.0], [0.0]], [[0.0], [np.float64(36.63169259827005)]], [], [], [[0.0]], [[0.0]]]
-For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 73.2633851965401
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 92, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 92, 'GLN', 'ac', np.float32(2.1844194)], [<Atom ND1>, 94, 'HID', 'do', np.float32(2.766207)], [<Atom N>, 93, 'PHE', 'do', np.float32(3.3261697)]]
+energy sum donor from func:43.94752271607108 and current enSumTotal:80.57921531434113
+[[[0.0], [0.0]], [[0.0], [np.float64(36.63169259827005)]], [[0.0]], [[np.float64(7.315830117801031)]], [[0.0]], [[0.0]]]
+For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 80.57921531434113
 ************************************************************************
 ************************************************************************
 Not checking for HIP- as <Residue GLN het=  resseq=92 icode= > of <Chain id=A> and currently am not on HIS or all the HIS energies are zero
 
 One state for current residue: GLN has minimum energy that is more than 1kcal smaller than all the other states.
- Sorted energy for all states are: [np.float64(70.85001899598312) np.float64(73.2633851965401)]
+ Sorted energy for all states are: [np.float64(67.94439471174303) np.float64(80.57921531434113)]
 Setting the state to:isRotamer: 0
 
 
@@ -1754,13 +1754,13 @@ pcAtom:<Atom C>, coord:[  0.692 -17.427  -1.865] and pc atm parent: <Residue ASP
 and distance is: 1.2993205785751343 
 
 potential clash atom = [<Atom N>]
-original atom: <Atom C>, its coord: [-3.003  1.554 -0.828], its parent: <Residue HIM het=  resseq=119 icode= >  orig atm parent is rotamer: 0,
+original atom: <Atom C>, its coord: [-3.003  1.554 -0.828], its parent: <Residue HIE het=  resseq=119 icode= >  orig atm parent is rotamer: 0,
 pcAtom:<Atom N>, coord:[-3.954  2.068 -0.115] and pc atm parent: <Residue LEU het=  resseq=120 icode= >, pc atm (parent is rotamer): 0
 and distance is: 1.2949771881103516 
 
 potential clash atom = [<Atom C>]
 original atom: <Atom N>, its coord: [-3.954  2.068 -0.115], its parent: <Residue LEU het=  resseq=120 icode= >  orig atm parent is rotamer: 0,
-pcAtom:<Atom C>, coord:[-3.003  1.554 -0.828] and pc atm parent: <Residue HIM het=  resseq=119 icode= >, pc atm (parent is rotamer): 0
+pcAtom:<Atom C>, coord:[-3.003  1.554 -0.828] and pc atm parent: <Residue HIE het=  resseq=119 icode= >, pc atm (parent is rotamer): 0
 and distance is: 1.2949771881103516 
 
 potential clash atom = [<Atom N>]
@@ -2074,13 +2074,13 @@ pcAtom:<Atom C>, coord:[  0.692 -17.427  -1.865] and pc atm parent: <Residue ASP
 and distance is: 1.2993205785751343 
 
 potential clash atom = [<Atom N>]
-original atom: <Atom C>, its coord: [-3.003  1.554 -0.828], its parent: <Residue HIM het=  resseq=119 icode= >  orig atm parent is rotamer: 0,
+original atom: <Atom C>, its coord: [-3.003  1.554 -0.828], its parent: <Residue HIE het=  resseq=119 icode= >  orig atm parent is rotamer: 0,
 pcAtom:<Atom N>, coord:[-3.954  2.068 -0.115] and pc atm parent: <Residue LEU het=  resseq=120 icode= >, pc atm (parent is rotamer): 0
 and distance is: 1.2949771881103516 
 
 potential clash atom = [<Atom C>]
 original atom: <Atom N>, its coord: [-3.954  2.068 -0.115], its parent: <Residue LEU het=  resseq=120 icode= >  orig atm parent is rotamer: 0,
-pcAtom:<Atom C>, coord:[-3.003  1.554 -0.828] and pc atm parent: <Residue HIM het=  resseq=119 icode= >, pc atm (parent is rotamer): 0
+pcAtom:<Atom C>, coord:[-3.003  1.554 -0.828] and pc atm parent: <Residue HIE het=  resseq=119 icode= >, pc atm (parent is rotamer): 0
 and distance is: 1.2949771881103516 
 
 potential clash atom = [<Atom N>]
@@ -2252,10 +2252,10 @@ In all 2 outputs:
  A:17 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.49)
  A:36 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.33)
  A:64 HIS -> HID (assigned, E=0.00, next best +0.00, confidence 0.33)
- A:94 HIS -> HIM (metal)
- A:96 HIS -> HIM (metal)
+ A:94 HIS -> HID (metal)
+ A:96 HIS -> HID (metal)
  A:107 HIS -> HID (assigned, E=-2.05, next best +2.05, confidence 0.94)
- A:119 HIS -> HIM (metal)
+ A:119 HIS -> HIE (metal)
  A:178 ASN flipped (assigned, E=-2.45, next best +1.16, confidence 0.88)
  A:253 ASN flipped (assigned, E=-0.83, next best +3.84, confidence 1.00)
 Only in 1bcd_0.pdb:
@@ -2267,7 +2267,7 @@ Summary files: 1bcd_outputs/1bcd_summary.csv, 1bcd_outputs/1bcd_summary.json
 
 Generating pymol script based on output PDB files
 ####################################################################################################
-Done. Execution time is: 10.674006 seconds
+Done. Execution time is: 15.333051 seconds
 Number of files generated: 2 and files generated:
 ./1bcd_outputs/1bcd_0.pdb
 ./1bcd_outputs/1bcd_1.pdb

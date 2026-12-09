@@ -12,7 +12,8 @@ source is one of:
     degenerate_branch   several states within the energy cutoff; this output is one of the branches
     no_polar_neighbors  no polar atoms nearby (HIS defaults to HIE, ASN/GLN kept as in the input)
     no_known_neighbors  only other unresolved residues nearby; kept as in the input
-    metal               coordinates a metal: HIS->HIM, CYS->CYM, ASP/GLU kept deprotonated
+    metal               coordinates a metal: HIS->HID/HIE (H on the free ring N; HIM if both bind),
+                        CYS->CYM, ASP/GLU kept deprotonated
     fixed               pinned with --fix
     outside_region      outside the --around region; kept as in the input
     pair_partner_fixed  ASP/GLU whose pair partner was fixed or outside the --around region
