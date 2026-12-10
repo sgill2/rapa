@@ -38,6 +38,14 @@ outputs_truncated = False # set to True when the --max_outputs cap stops further
 ligand_hbond_H_dist = 1.15 # max ligand heavy atom-H distance (Angstrom) to count the H as bonded
 water_OH_dist = 0.96 # O-H bond length (Angstrom) of the pseudo hydrogen used when a water donates
 water_resnames = ('HOH', 'WAT', 'H2O', 'DOD', 'TIP', 'SOL') # residue names treated as water by --waters
+# A water has two hydrogens and two lone pairs: it donates to at most water_max_hbonds acceptors and accepts from at
+# most water_max_hbonds donors. A contact counts only if fewer than that many other settled partners of the same kind
+# (known residues, backbone, ligands; not other waters) are closer to the water. None: no limit (every contact scored).
+water_max_hbonds = 2
+# Which residues' states waters take part in scoring ('all', or 'his': only His) and how much a water contact counts
+# (1.0 = full hydrogen-bond energy). Experimental settings, chosen with the neutron benchmark.
+waters_for = 'all'
+water_weight = 1.0
 
 # steric clash term (--clash): polar hydrogens placed for a candidate state vs carbon/sulfur atoms of other residues
 clash_check = False # set by --clash

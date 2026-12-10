@@ -189,6 +189,7 @@ def configure_run(args):
     gc.max_outputs = args.max_outputs
     gc.clash_check = bool(getattr(args, 'clash', False))
     cats.reset_clash_cache()
+    cats.reset_water_cache()
     gc.outputs_truncated = False
     gc.ECutOff = 0 if args.single_pdb_out else 1
     summary.reset()

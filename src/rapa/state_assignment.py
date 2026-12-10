@@ -990,7 +990,11 @@ def compute_energy_for_given_state(resState):
     LOAAresState = rra.rapa_residue(resState).get_unknown_residue_acceptor_donor_atoms()
 
     #Find the energy for all the side chain active atoms of the unknown residue
-    enSumTotal, enSumForHvys = compute_energy_for_given_atoms(resState, LOAAresState)
+    if gc.waters_for == 'his' and resState.resname not in gc.HIStypes:
+        with lig.waters_ignored():  # waters only score His states (gc.waters_for)
+            enSumTotal, enSumForHvys = compute_energy_for_given_atoms(resState, LOAAresState)
+    else:
+        enSumTotal, enSumForHvys = compute_energy_for_given_atoms(resState, LOAAresState)
 
     return enSumTotal, enSumForHvys
 

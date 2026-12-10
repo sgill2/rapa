@@ -681,12 +681,14 @@ def compute_energy_as_acceptor(acceptorAt, lp_vec, donorAt, attractive = 1, atyp
 
 ##############################COMPUTE ENERGY################################################################
     if(attractive==1 and lig.is_water_atom(atom2)):
-        # water donating to this acceptor: assume one of its hydrogens points straight at the acceptor
+        # water donating to this acceptor: assume one of its hydrogens points straight at the acceptor, if the water
+        # has a hydrogen to spare (gc.water_max_hbonds)
         atom3Coord = lig.pseudo_hydrogen_toward(atom2, atom1)
         r, theta = get_r_theta(atom1, atom2, atom3Coord, hydNotAtom = 1)
         # never repulsive: a water too close to sit on the potential's attractive side is most likely misplaced or
         # partially occupied, and should not count against a state
-        energy = min(hbond_energy(r, theta, gamma, attractive), 0.0)
+        energy = gc.water_weight * min(hbond_energy(r, theta, gamma, attractive), 0.0) \
+            if water_has_capacity(atom2, atom1, 'donate') else 0.0
         check_energy_range(energy)
         enValAcc.append([energy])
         enSumAcc = enSumAcc+energy
@@ -823,7 +825,8 @@ def compute_energy_as_donor(acceptorAt, hh_coord, donorAt, attractive = 1, atype
         # ligand and water acceptors have no lone-pair atoms: assume one points straight at the donor
         energy = hbond_energy(r, theta, 0.0, attractive=True)
         if lig.is_water_atom(acceptorAt):
-            energy = min(energy, 0.0)  # never repulsive, see compute_energy_as_acceptor
+            # never repulsive (see compute_energy_as_acceptor), and only if the water has a lone pair to spare
+            energy = gc.water_weight * min(energy, 0.0) if water_has_capacity(acceptorAt, donorAt, 'accept') else 0.0
         check_energy_range(energy)
         enValDon.append([energy])
         enSumDon = enSumDon + energy
@@ -998,6 +1001,58 @@ def calc_lone_pair_toward_donor(A, X, B, r=1.0, tol=1e-8):
     LP_coord = A + r * d
     return {"d": d, "LP": LP_coord, "exact": exact}
 
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Water hydrogen-bond capacity (--waters)
+
+_water_search_cache = {}
+
+
+def _polar_neighbor_search(structure):
+    """NeighborSearch over the structure's N/O atoms, cached per structure object."""
+    entry = _water_search_cache.get(id(structure))
+    if entry is not None and entry[0]() is structure:
+        return entry[1]
+    atoms = [a for a in structure.get_atoms() if (a.element or '').strip().upper() in ('N', 'O')]
+    ns = Bio.PDB.NeighborSearch(atoms) if atoms else None
+    _water_search_cache[id(structure)] = (weakref.ref(structure), ns)
+    return ns
+
+
+def water_has_capacity(water, partner, role):
+    """
+    Whether a water can make this contact (gc.water_max_hbonds): role 'donate' (the water donates to partner, an
+    acceptor) or 'accept' (it accepts from partner, a donor). False when at least gc.water_max_hbonds other settled
+    partners of that kind (known residues, backbone, ligands; not waters or partner's own residue) are closer.
+    """
+    if gc.water_max_hbonds is None:
+        return True
+    structure = water.get_parent().get_parent().get_parent().get_parent()
+    ns = _polar_neighbor_search(structure)
+    if ns is None:
+        return True
+    wanted = gc.acceptor.abbrev if role == 'donate' else gc.donor.abbrev
+    distance = water - partner
+    closer = 0
+    for atom in ns.search(water.coord, gc.hbond_d + 0.5):
+        residue = atom.get_parent()
+        if residue is partner.get_parent() or residue is water.get_parent() or lig.is_water_residue(residue):
+            continue
+        d = water - atom
+        if d >= distance or d > gc.hbond_d:
+            continue
+        settled = (getattr(residue, 'isKnown', 1) == 1 or lig.is_fixed_partner_residue(residue)
+                   or rra.rapa_atom(atom).is_backbone() == 1)
+        if settled and rra.rapa_atom(atom).get_behavior().abbrev == wanted:
+            closer += 1
+            if closer >= gc.water_max_hbonds:
+                return False
+    return True
+
+
+def reset_water_cache():
+    _water_search_cache.clear()
 
 
 # ---------------------------------------------------------------------------------------------------------------
