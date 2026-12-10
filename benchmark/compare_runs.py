@@ -22,12 +22,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BINS = [(0.0, 0.5), (0.5, 0.7), (0.7, 0.9), (0.9, 0.99), (0.99, 1.0001)]
 
 
-def load(label):
+SPLITS = {}
+
+
+def split_of(pdb_id):
+    if not SPLITS:
+        with open(os.path.join(HERE, 'neutron_set.csv'), newline='') as f:
+            SPLITS.update({r['pdb_id']: r.get('split', '') for r in csv.DictReader(f)})
+    return SPLITS.get(pdb_id, '')
+
+
+def load(label, split='all'):
     with open(os.path.join(HERE, 'runs', label, 'residues.csv'), newline='') as f:
-        rows = list(csv.DictReader(f))
+        rows = [r for r in csv.DictReader(f) if split in ('all', split_of(r['pdb_id']))]
     entries_path = os.path.join(HERE, 'runs', label, 'entries.csv')
     with open(entries_path, newline='') as f:
-        entries = list(csv.DictReader(f))
+        entries = [e for e in csv.DictReader(f) if split in ('all', split_of(e['pdb_id']))]
     return rows, entries
 
 
@@ -81,8 +91,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('labels', nargs='+')
     parser.add_argument('--configs', default='default,waters')
+    parser.add_argument('--split', default='tune', choices=['all', 'tune', 'holdout'],
+                        help='which half of the set to report (default: tune; holdout only for final checks)')
     args = parser.parse_args()
-    runs = {label: load(label) for label in args.labels}
+    runs = {label: load(label, args.split) for label in args.labels}
+    print(f"split: {args.split}")
     for config in args.configs.split(','):
         table = {label: metrics(rows, entries, config) for label, (rows, entries) in runs.items()}
         columns = list(next(iter(table.values())))

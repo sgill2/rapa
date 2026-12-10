@@ -349,6 +349,8 @@ def main():
     parser.add_argument('--set', default=os.path.join(HERE, 'neutron_set.csv'))
     parser.add_argument('--ids', default='', help='comma-separated PDB IDs (default: the whole set)')
     parser.add_argument('--limit', type=int, default=0, help='only the first N entries of the set')
+    parser.add_argument('--split', default='all', choices=['all', 'tune', 'holdout'],
+                        help='run only one half of the set (default: all; results are split in compare_runs.py)')
     parser.add_argument('--configs', default=','.join(CONFIGS), help=f"comma-separated, from {', '.join(CONFIGS)}")
     parser.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) - 1))
     parser.add_argument('--timeout', type=int, default=900, help='seconds per entry and configuration')
@@ -368,7 +370,9 @@ def main():
         return
 
     with open(args.set) as f:
-        ids = [row['pdb_id'] for row in csv.DictReader(f)]
+        set_rows = list(csv.DictReader(f))
+    splits = {row['pdb_id']: row.get('split', '') for row in set_rows}
+    ids = [row['pdb_id'] for row in set_rows if args.split in ('all', row.get('split'))]
     if args.ids:
         ids = [i.strip().upper() for i in args.ids.split(',') if i.strip()]
     if args.limit:
@@ -401,13 +405,13 @@ def main():
                   f"{' - ' + entry.get('error', '').splitlines()[0][:120] if entry.get('error') else ''}"
                   f" ({entry.get('seconds', '?')} s)", flush=True)
 
-    rows = [r for e in entries for r in score(e)]
+    rows = [dict(r, split=splits.get(r['pdb_id'], '')) for e in entries for r in score(e)]
     out_dir = os.path.join(HERE, 'runs', args.label)
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, 'raw.jsonl'), 'w') as f:  # everything the workers returned, for re-scoring
         for e in entries:
             f.write(json.dumps(e) + '\n')
-    fields = ['pdb_id', 'config', 'chain', 'resnum', 'icode', 'type', 'status', 'truth', 'scrambled', 'output_name',
+    fields = ['pdb_id', 'split', 'config', 'chain', 'resnum', 'icode', 'type', 'status', 'truth', 'scrambled', 'output_name',
               'flipped', 'source', 'gap', 'confidence', 'decided', 'correct', 'orientation_correct',
               'tautomer_correct', 'predicted_protonated']
     with open(os.path.join(out_dir, 'residues.csv'), 'w', newline='') as f:
