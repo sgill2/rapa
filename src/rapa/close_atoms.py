@@ -687,8 +687,8 @@ def compute_energy_as_acceptor(acceptorAt, lp_vec, donorAt, attractive = 1, atyp
         r, theta = get_r_theta(atom1, atom2, atom3Coord, hydNotAtom = 1)
         # never repulsive: a water too close to sit on the potential's attractive side is most likely misplaced or
         # partially occupied, and should not count against a state
-        energy = gc.water_weight * min(hbond_energy(r, theta, gamma, attractive), 0.0) \
-            if water_has_capacity(atom2, atom1, 'donate') else 0.0
+        energy = min(hbond_energy(r, theta, gamma, attractive), 0.0) if water_has_capacity(atom2, atom1, 'donate') \
+            else 0.0
         check_energy_range(energy)
         enValAcc.append([energy])
         enSumAcc = enSumAcc+energy
@@ -826,7 +826,7 @@ def compute_energy_as_donor(acceptorAt, hh_coord, donorAt, attractive = 1, atype
         energy = hbond_energy(r, theta, 0.0, attractive=True)
         if lig.is_water_atom(acceptorAt):
             # never repulsive (see compute_energy_as_acceptor), and only if the water has a lone pair to spare
-            energy = gc.water_weight * min(energy, 0.0) if water_has_capacity(acceptorAt, donorAt, 'accept') else 0.0
+            energy = min(energy, 0.0) if water_has_capacity(acceptorAt, donorAt, 'accept') else 0.0
         check_energy_range(energy)
         enValDon.append([energy])
         enSumDon = enSumDon + energy

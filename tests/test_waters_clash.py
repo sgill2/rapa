@@ -85,9 +85,12 @@ class TestWaters(unittest.TestCase):
         cos = np.dot(to_h, to_partner) / (np.linalg.norm(to_h) * np.linalg.norm(to_partner))
         self.assertAlmostEqual(float(cos), 1.0, places=5)
 
-    def test_waters_add_hydrogen_bonds(self):
-        # Gln24 has crystallographic waters next to its amide: its kept orientation scores better with them
-        self.assertLess(row(self.waters, 'A', 24)['energy'], row(self.base, 'A', 24)['energy'] - 1.0)
+    def test_waters_score_his_only(self):
+        # His127 has crystallographic waters next to its ring: its tautomers score better with them
+        base, wet = row(self.base, 'A', 127)['state_energies'], row(self.waters, 'A', 127)['state_energies']
+        self.assertLess(min(wet.values()), min(base.values()) - 1.0)
+        # Gln24 also has waters next to its amide, but waters do not score Asn/Gln (gc.waters_for = 'his')
+        self.assertEqual(row(self.waters, 'A', 24)['state_energies'], row(self.base, 'A', 24)['state_energies'])
 
     def test_waters_alone_do_not_make_histidines_charged(self):
         for r in self.waters.residues:  # every output model

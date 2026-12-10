@@ -42,10 +42,10 @@ water_resnames = ('HOH', 'WAT', 'H2O', 'DOD', 'TIP', 'SOL') # residue names trea
 # most water_max_hbonds donors. A contact counts only if fewer than that many other settled partners of the same kind
 # (known residues, backbone, ligands; not other waters) are closer to the water. None: no limit (every contact scored).
 water_max_hbonds = 2
-# Which residues' states waters take part in scoring ('all', or 'his': only His) and how much a water contact counts
-# (1.0 = full hydrogen-bond energy). Experimental settings, chosen with the neutron benchmark.
-waters_for = 'all'
-water_weight = 1.0
+# Which residues' states waters (--waters) take part in scoring: 'his' (default) or 'all'. In the neutron benchmark
+# waters improve His orientations (55% -> 71%) but make Asn/Gln decisions worse when they score them (89% -> 85% where
+# decided): a rotatable water satisfies either amide orientation, so its idealized contacts decide the flip by noise.
+waters_for = 'his'
 
 # steric clash term (--clash): polar hydrogens placed for a candidate state vs carbon/sulfur atoms of other residues
 clash_check = False # set by --clash
