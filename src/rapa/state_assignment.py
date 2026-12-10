@@ -1870,6 +1870,86 @@ def iterate_list_of_unknown_residues_and_set_states(structure):
    
     return structure,changeVal,skipVal,skipResInfo
 
+_SIDE_CHAIN_HLP = {'HIS': ('HD1', 'HE2', 'LP3', 'LP4'), 'ASN': ('HD21', 'HD22', 'LP3', 'LP4'),
+                   'GLN': ('HE21', 'HE22', 'LP3', 'LP4')}
+
+
+def _family(resname):
+    return 'HIS' if resname in gc.HIStypes else resname
+
+
+def _set_his_tautomer(res, structure, tautomer):
+    """Re-place a His's ring hydrogen and lone pair for tautomer ('HID' or 'HIE'), in place."""
+    for name in _SIDE_CHAIN_HLP['HIS']:
+        if name in res:
+            res.detach_child(name)
+    setup_HIS(res, structure, tautomer)
+
+
+def _flip_side_chain(res, structure):
+    """Flip an amide or His ring 180 degrees in place (and back, if called twice)."""
+    flipped = getattr(res, 'isRotamer', 0)
+    setup_rotamer_in_structure(res, structure)
+    res.isRotamer = 1 - flipped
+
+
+def refine_assignments(structure):
+    """
+    Second pass over a fully assigned structure (gc.refine_passes): residues are assigned one at a time, and a residue
+    decided early did not see its later neighbours. Re-score each Asn/Gln/His that was assigned by energy, now that
+    all neighbours are settled, against its alternatives (Asn/Gln: flipped amide; His: the other tautomer, and both
+    with the ring flipped; HIP, metal-bound and fixed residues are left alone), and switch to the best one if it is
+    lower by more than gc.refine_margin. Repeated until nothing changes or gc.refine_passes passes.
+    Returns the number of switches; they are listed in the .info file.
+    """
+    switches = []
+    for _ in range(gc.refine_passes):
+        changed = 0
+        for res in list(structure.get_residues()):
+            family = _family(res.resname)
+            if getattr(res, 'rapa_source', None) != 'assigned' or family not in _SIDE_CHAIN_HLP or res.resname == 'HIP':
+                continue
+            current_tautomer = res.resname
+            current = float(compute_energy_for_given_state(res)[0])
+            tautomers = ('HID', 'HIE') if family == 'HIS' else (res.resname,)
+            options = {}
+            for flip in (0, 1):
+                if flip:
+                    _flip_side_chain(res, structure)
+                for tautomer in tautomers:
+                    if (tautomer, flip) == (current_tautomer, 0):
+                        continue
+                    if family == 'HIS':
+                        _set_his_tautomer(res, structure, tautomer)
+                    options[(tautomer, flip)] = float(compute_energy_for_given_state(res)[0])
+                if family == 'HIS':
+                    _set_his_tautomer(res, structure, current_tautomer)
+                if flip:
+                    _flip_side_chain(res, structure)
+            (tautomer, flip), best = min(options.items(), key=lambda item: item[1])
+            if best < current - gc.refine_margin:
+                before = res.resname + ('R' if res.isRotamer else '')
+                if flip:
+                    _flip_side_chain(res, structure)
+                if family == 'HIS' and tautomer != current_tautomer:
+                    _set_his_tautomer(res, structure, tautomer)
+                label = res.resname + ('R' if res.isRotamer else '')
+                energies = dict(getattr(res, 'rapa_state_energies', None) or {})
+                energies[before] = current
+                energies[label] = best
+                res.rapa_state_energies, res.rapa_state, res.rapa_energy = energies, label, best
+                switches.append(f" {res.get_parent().id}:{res.id[1]} {before} -> {label} "
+                                f"({current:.2f} -> {best:.2f} kcal/mol)\n")
+                changed += 1
+        if not changed:
+            break
+    if switches:
+        with open(gc.out_info_file, "a") as fInfo:
+            fInfo.write(f"\nRefinement pass: {len(switches)} residue(s) switched to a better state once all neighbours "
+                        f"were assigned:\n" + ''.join(switches))
+    return len(switches)
+
+
 def resolve_residue_ambiguities_in_one_structure(structure, set_original_centroid=False, generated_files=None,
                                                  pdb_file_num=None, outprefix='out', branched_residues=None,
                                                  call_count=None):
@@ -2009,6 +2089,9 @@ def resolve_residue_ambiguities_in_one_structure(structure, set_original_centroi
 
     if gc.log_file:
         print(f"No more unknown for this structure, Writing result to: {fPDBname}")
+
+    if gc.refine_passes > 0:
+        refine_assignments(structure)
 
     stp.detect_clash_within_structure(structure)
     stp.detect_clash_within_residue_for_all_residues(structure)

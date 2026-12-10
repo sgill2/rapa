@@ -47,6 +47,12 @@ water_max_hbonds = 2
 # decided): a rotatable water satisfies either amide orientation, so its idealized contacts decide the flip by noise.
 waters_for = 'his'
 
+# Refinement: after all residues are assigned (one at a time, in order), re-score every Asn/Gln/His that was assigned
+# by energy with all its neighbours now settled, and switch it to a better state (amide flip; His tautomer and ring
+# flip) if that is lower by more than refine_margin kcal/mol. Repeated up to refine_passes times. 0 = off.
+refine_passes = 0
+refine_margin = 1.0
+
 # steric clash term (--clash): polar hydrogens placed for a candidate state vs carbon/sulfur atoms of other residues
 clash_check = False # set by --clash
 
