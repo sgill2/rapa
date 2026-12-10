@@ -50,7 +50,8 @@ waters_for = 'his'
 # Refinement: after all residues are assigned (one at a time, in order), re-score every Asn/Gln/His that was assigned
 # by energy with all its neighbours now settled, and switch it to a better state (amide flip; His tautomer and ring
 # flip) if that is lower by more than refine_margin kcal/mol. Repeated up to refine_passes times. 0 = off.
-refine_passes = 0
+# Tune half of the neutron benchmark: margin 1.0 fixed 8 residues and broke none; a 0.25 margin broke some.
+refine_passes = 3
 refine_margin = 1.0
 
 # steric clash term (--clash): polar hydrogens placed for a candidate state vs carbon/sulfur atoms of other residues
