@@ -1,5 +1,53 @@
 # Neutron benchmark results
 
+## Robustness, waters, refinement and calibration, with a tune/holdout split (2026-12-09)
+
+The set is now split by protein into a **tune** half (54 entries) and a **holdout** half (48). Changes below were
+chosen on the tune half only; the holdout half is reported at the end. (The earlier metal-His and like-like penalty
+decisions were made on the whole set, so the holdout is clean only for this round's changes.) Baseline `v2-robust` =
+code after the robustness fixes; final `v2-final` = all changes (9ec84bb), confidence recalibrated afterwards.
+
+1. **Incomplete residues and other crashes** (9da14a9). All 102 structures now run (84 before): residues missing
+   atoms RAPA needs are left as they are and reported; backbone N-H only across real peptide bonds; ASP/GLU pairs
+   across chains (a real bug: the 1xl2 dyad was scoring chain A's Asp25 for chain B's states); orphaned pair members.
+   Adds 83 His to the tune half and 40 to the holdout; accuracy on them is similar.
+2. **Water capacity** (2 donations / 2 acceptances per water): tune Asn/Gln 84.4% → 84.8% decided, otherwise
+   unchanged. Kept as the physically sounder model.
+3. **Waters score His only** (a6afdba), chosen over waters for all residues and half-weight waters (tune, `--waters`):
+
+   | waters | Asn/Gln (all / decided) | His orient. | His both | ECE |
+   |---|---|---|---|---|
+   | all residues | 81.5% / 84.8% | 70.5% | 41.2% | 0.159 |
+   | **His only** | 82.1% / 89.3% | 70.7% | 41.2% | 0.125 |
+   | half weight | 81.6% / 85.0% | 68.5% | 38.4% | 0.140 |
+
+4. **Refinement pass** (re-score Asn/Gln/His once all neighbours are assigned; 3 passes, margin 1.0 kcal/mol;
+   9ec84bb). Tune: 8 residues wrong → right, none right → wrong (margin 0.25 broke some). **Holdout (default): 4 fixed,
+   5 broken**, so its benefit does not generalize; the effect is within noise. The main loop already defers residues
+   without settled neighbours, so ordering cascades like 4Y0J are rare.
+5. **Confidence temperature** fitted on the tune half (`benchmark/fit_kT.py`): 2.9 (default) / 3.2 (`--waters`) →
+   kT = 3.0 kcal/mol instead of 0.593. Holdout calibration:
+
+   | | ECE | log-loss |
+   |---|---|---|
+   | default, kT 0.593 → 3.0 | 0.155 → **0.048** | 1.050 → 0.449 |
+   | `--waters`, kT 0.593 → 3.0 | 0.147 → **0.031** | 1.112 → 0.478 |
+
+**Holdout, baseline vs final** (`python benchmark/compare_runs.py v2-robust v2-final --split holdout`; the ECE column
+there uses the run-time kT 0.593, see 5 for the recalibrated values):
+
+| holdout | Asn/Gln (all / decided) | His orient. | His taut. | His both |
+|---|---|---|---|---|
+| default, v2-robust | 77.5% / 86.0% | 58.7% | 50.8% | 36.2% |
+| default, v2-final | 77.5% / 85.8% | 58.4% | 50.5% | 35.9% |
+| `--waters`, v2-robust | 77.7% / 82.1% | 71.4% | 49.2% | 40.3% |
+| `--waters`, v2-final | 77.5% / **85.7%** | 70.8% | 50.2% | **41.0%** |
+
+The His-only waters change replicates on the holdout (Asn/Gln decisions with waters 82.1% → 85.7%); the refinement
+pass does not; the confidence recalibration does. Joint X-ray/neutron entries were already included (77 of 102);
+the redundancy filter leaves out 152 further entries of proteins already in the set, which would add His mostly in
+repeated environments.
+
 ## Like-like penalty and tie-breaking (2026-12-09)
 
 Code 6ed7862 (metal-His changes kept, flat penalty restored), with the experimental settings `gc.like_like_mode`

@@ -27,7 +27,11 @@ always count as correct. The benchmark therefore **flips half of the scored Asn/
 ## The set
 `neutron_set.csv` (committed) is built by `build_set.py` from all PDB entries with neutron diffraction: protein only,
 resolution ≤ 2.5 Å, one entry per protein (grouped by UniProt accessions, or by sequence; best resolution kept).
-The first build gave 102 entries from 263 neutron structures.
+The first build gave 102 entries from 263 neutron structures (77 of them joint X-ray/neutron).
+
+The set is split by protein into a **tune** half and a **holdout** half (`split` column, hash of the UniProt
+accessions, so a protein is never in both). Choose settings on the tune half (`compare_runs.py` reports it by default)
+and look at the holdout half (`--split holdout`) only for a final check.
 
 ## Running
 ```bash
@@ -46,5 +50,10 @@ Results go to `benchmark/runs/<label>/`:
   of the `confidence` column
 - `residues.csv`: one row per scored residue and configuration
 - `entries.csv`: status, run time, ligands and skip counts per entry and configuration
+
+Other tools:
+- `compare_runs.py RUN1 RUN2 ... [--split tune|holdout|all]`: runs side by side
+- `fit_kT.py RUN [--config default]`: fit the temperature of `confidence` on the tune half, report tune and holdout
+- `run_benchmark.py --gc KEY=VALUE`: override a `rapa.global_constants` setting in every run, for experiments
 
 `data/` and `runs/` are not committed; results worth keeping are written up in `RESULTS.md`.
