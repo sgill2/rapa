@@ -26,9 +26,10 @@ negative means this state was not the lowest-energy one (a degenerate branch, or
 nitrogens are individually favorable). HIP/HIPR energies are listed in state_energies but not used for the gap.
 
 confidence is the Boltzmann weight of the chosen state among the candidate states, exp(-E/kT) / sum(exp(-E_i/kT))
-at kT = 0.593 kcal/mol (298 K): 1.0 = the alternatives are far higher in energy, 0.5 = an even tie between two
-states. HIP/HIPR only take part when HIP is the chosen state. It is a relative measure from RAPA's hydrogen-bond
-energies, not a calibrated probability, and it is empty where no energies were compared (defaults, fixed, metal).
+with kT = gc.confidence_kT (3.0 kcal/mol, fitted on the neutron benchmark so that it reads as the probability that
+the chosen state is right): 1.0 = the alternatives are far higher in energy, 0.5 = an even tie between two states.
+HIP/HIPR only take part when HIP is the chosen state. It is empty where no energies were compared (defaults, fixed,
+metal).
 
 Copyright (c) 2025 Ventus Therapeutics U.S., Inc.
 Released under the MIT License (see LICENSE).

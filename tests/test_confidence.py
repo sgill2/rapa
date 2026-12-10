@@ -17,8 +17,9 @@ sys.path.insert(0, os.path.join(REPO, 'src'))  # so the tests also run without i
 
 import rapa  # noqa: E402
 from rapa.summary import boltzmann_confidence  # noqa: E402
+from rapa import global_constants as gc  # noqa: E402
 
-KT = 0.593
+KT = gc.confidence_kT
 
 
 class TestBoltzmannConfidence(unittest.TestCase):
@@ -30,7 +31,7 @@ class TestBoltzmannConfidence(unittest.TestCase):
 
     def test_tie_and_clear_winner(self):
         self.assertAlmostEqual(boltzmann_confidence({'GLN': 0.0, 'GLNR': 0.0}, 'GLN'), 0.5)
-        self.assertGreater(boltzmann_confidence({'GLN': -6.0, 'GLNR': 12.0}, 'GLN'), 0.9999)
+        self.assertGreater(boltzmann_confidence({'GLN': -6.0, 'GLNR': 12.0}, 'GLN'), 0.99)
 
     def test_hip_only_competes_when_chosen(self):
         energies = {'HID': -2.0, 'HIDR': 0.0, 'HIE': 3.0, 'HIER': 0.0, 'HIP': -2.1, 'HIPR': 0.0}

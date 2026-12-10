@@ -42,7 +42,7 @@
           "source": "assigned",
           "energy": -0.414,
           "gap_to_next_best": 0.414,
-          "confidence": 0.501,
+          "confidence": 0.342,
           "state_energies": {
             "HID": 0.0,
             "HIDR": -0.414,
@@ -79,7 +79,7 @@
           "source": "assigned",
           "energy": 69.346,
           "gap_to_next_best": 16.618,
-          "confidence": 1.0,
+          "confidence": 0.996,
           "state_energies": {
             "ASN": 69.346,
             "ASNR": 85.965
@@ -112,7 +112,7 @@
           "source": "assigned",
           "energy": -6.264,
           "gap_to_next_best": 6.264,
-          "confidence": 1.0,
+          "confidence": 0.801,
           "state_energies": {
             "HID": 14.322,
             "HIDR": 0.0,
@@ -134,7 +134,7 @@
           "source": "assigned",
           "energy": -0.197,
           "gap_to_next_best": 0.197,
-          "confidence": 0.41,
+          "confidence": 0.313,
           "state_energies": {
             "HID": 0.0,
             "HIDR": -0.197,
@@ -186,7 +186,7 @@
           "source": "assigned",
           "energy": -4.151,
           "gap_to_next_best": 15.972,
-          "confidence": 1.0,
+          "confidence": 0.995,
           "state_energies": {
             "GLN": -4.151,
             "GLNR": 11.82
@@ -234,7 +234,7 @@
           "source": "assigned",
           "energy": 0.0,
           "gap_to_next_best": 0.0,
-          "confidence": 0.252,
+          "confidence": 0.25,
           "state_energies": {
             "HID": 0.0,
             "HIDR": 0.022,
@@ -301,7 +301,7 @@
           "source": "assigned",
           "energy": -5.374,
           "gap_to_next_best": 22.502,
-          "confidence": 1.0,
+          "confidence": 0.999,
           "state_energies": {
             "ASN": -5.374,
             "ASNR": 17.127
@@ -319,7 +319,7 @@
           "source": "assigned",
           "energy": 2.252,
           "gap_to_next_best": 11.708,
-          "confidence": 1.0,
+          "confidence": 0.98,
           "state_energies": {
             "ASN": 2.252,
             "ASNR": 13.959
@@ -337,7 +337,7 @@
           "source": "assigned",
           "energy": 0.0,
           "gap_to_next_best": 0.0,
-          "confidence": 0.269,
+          "confidence": 0.254,
           "state_energies": {
             "HID": 0.0,
             "HIDR": 0.0,
@@ -359,7 +359,7 @@
           "source": "assigned",
           "energy": 85.19,
           "gap_to_next_best": 1.237,
-          "confidence": 0.89,
+          "confidence": 0.602,
           "state_energies": {
             "ASN": 85.19,
             "ASNR": 86.427
@@ -467,7 +467,7 @@
           "source": "assigned",
           "energy": 67.944,
           "gap_to_next_best": 12.635,
-          "confidence": 1.0,
+          "confidence": 0.985,
           "state_energies": {
             "GLN": 67.944,
             "GLNR": 80.579
@@ -530,7 +530,7 @@
           "source": "assigned",
           "energy": 73.984,
           "gap_to_next_best": 12.93,
-          "confidence": 1.0,
+          "confidence": 0.987,
           "state_energies": {
             "GLN": 73.984,
             "GLNR": 86.913
@@ -563,7 +563,7 @@
           "source": "assigned",
           "energy": -2.046,
           "gap_to_next_best": 2.046,
-          "confidence": 0.939,
+          "confidence": 0.434,
           "state_energies": {
             "HID": -2.046,
             "HIDR": 0.0,
@@ -630,7 +630,7 @@
           "source": "assigned",
           "energy": -3.412,
           "gap_to_next_best": 2.911,
-          "confidence": 0.99,
+          "confidence": 0.571,
           "state_energies": {
             "HID": -3.412,
             "HIDR": -0.501,
@@ -652,7 +652,7 @@
           "source": "assigned",
           "energy": -2.656,
           "gap_to_next_best": 11.468,
-          "confidence": 1.0,
+          "confidence": 0.979,
           "state_energies": {
             "ASN": -2.656,
             "ASNR": 8.811
@@ -685,7 +685,7 @@
           "source": "assigned",
           "energy": -0.124,
           "gap_to_next_best": 2.988,
-          "confidence": 0.994,
+          "confidence": 0.73,
           "state_energies": {
             "GLN": -0.124,
             "GLNR": 2.863
@@ -733,7 +733,7 @@
           "source": "assigned",
           "energy": -1.342,
           "gap_to_next_best": 4.404,
-          "confidence": 0.999,
+          "confidence": 0.813,
           "state_energies": {
             "GLN": -1.342,
             "GLNR": 3.062
@@ -796,7 +796,7 @@
           "source": "assigned",
           "energy": -2.452,
           "gap_to_next_best": 1.157,
-          "confidence": 0.876,
+          "confidence": 0.595,
           "state_energies": {
             "ASN": -1.296,
             "ASNR": -2.452
@@ -904,7 +904,7 @@
           "source": "assigned",
           "energy": -6.429,
           "gap_to_next_best": 16.8,
-          "confidence": 1.0,
+          "confidence": 0.996,
           "state_energies": {
             "GLN": -6.429,
             "GLNR": 10.371
@@ -922,7 +922,7 @@
           "source": "assigned",
           "energy": -3.31,
           "gap_to_next_best": 9.504,
-          "confidence": 1.0,
+          "confidence": 0.96,
           "state_energies": {
             "ASN": -3.31,
             "ASNR": 6.194
@@ -940,7 +940,7 @@
           "source": "assigned",
           "energy": 5.894,
           "gap_to_next_best": 7.012,
-          "confidence": 1.0,
+          "confidence": 0.912,
           "state_energies": {
             "ASN": 5.894,
             "ASNR": 12.906
@@ -1033,7 +1033,7 @@
           "source": "assigned",
           "energy": 77.701,
           "gap_to_next_best": 9.897,
-          "confidence": 1.0,
+          "confidence": 0.964,
           "state_energies": {
             "ASN": 77.701,
             "ASNR": 87.599
@@ -1051,7 +1051,7 @@
           "source": "assigned",
           "energy": -1.034,
           "gap_to_next_best": 7.205,
-          "confidence": 1.0,
+          "confidence": 0.917,
           "state_energies": {
             "GLN": -1.034,
             "GLNR": 6.171
@@ -1069,7 +1069,7 @@
           "source": "assigned",
           "energy": -0.831,
           "gap_to_next_best": 3.84,
-          "confidence": 0.998,
+          "confidence": 0.782,
           "state_energies": {
             "ASN": 3.008,
             "ASNR": -0.831
@@ -1087,7 +1087,7 @@
           "source": "assigned",
           "energy": 0.0,
           "gap_to_next_best": 1.088,
-          "confidence": 0.862,
+          "confidence": 0.59,
           "state_energies": {
             "GLN": 0.0,
             "GLNR": 1.088

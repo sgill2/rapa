@@ -1,6 +1,6 @@
 PROGRAM CALL: rapa.run('1bcd_noH.pdb', {'out_prefix': '1bcd', 'output_dir': '1bcd_outputs'})
 Removed 0 hydrogen/deuterium atom record(s) from 1bcd_noH.pdb; 2352 non-hydrogen atom record(s) written to 1bcd_outputs/1bcd_noH_stripH.pdb
-The PDB ID being used: 1bcd_noH and start time is: 2026-12-09 16:06:32
+The PDB ID being used: 1bcd_noH and start time is: 2026-12-09 17:24:25
 
 The structure has number of models 1: [<Model id=0>] and number of chains: 1: [<Chain id=A>]
 
@@ -1507,6 +1507,624 @@ Setting the state to:isRotamer: 0
 No more unknown present
 Break out of the while loop
 No more unknown for this structure, Writing result to: 1bcd_0.pdb
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 4, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 4, 'HID', 'ac', np.float32(2.1492512)], [<Atom O>, 5, 'TRP', 'ac', np.float32(3.0047922)]]
+energy sum donor from func:-0.41359784457432625 and current enSumTotal:-0.41359784457432625
+[[[0.0]], [[0.0], [np.float64(-0.41359784457432625)]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 4, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 4, 'HID', 'do', np.float32(2.1492512)]]
+energy sum acceptor from func:0.0 and current enSumTotal:-0.41359784457432625
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=4 icode= > tot energy is: -0.41359784457432625
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 4, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 4, 'HIE', 'do', np.float32(2.1492512)], [<Atom O>, 5, 'TRP', 'ac', np.float32(3.0047922)]]
+energy sum acceptor from func:4.66263836522049 and current enSumTotal:4.66263836522049
+[[[0.0]], [[0.0], [np.float64(4.66263836522049)]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 4, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 4, 'HIE', 'ac', np.float32(2.1492512)]]
+energy sum donor from func:0.0 and current enSumTotal:4.66263836522049
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=4 icode= > tot energy is: 4.66263836522049
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 4, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 4, 'HID', 'ac', np.float32(2.1584542)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 4, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 4, 'HID', 'do', np.float32(2.1584542)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=4 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 4, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 4, 'HIE', 'do', np.float32(2.1584542)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 4, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 4, 'HIE', 'ac', np.float32(2.1584542)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=4 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 11, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 11, 'ASN', 'do', np.float32(2.1925166)], [<Atom N>, 8, 'GLY', 'do', np.float32(2.775442)], [<Atom N>, 11, 'ASN', 'do', np.float32(2.9295418)], [<Atom N>, 12, 'GLY', 'do', np.float32(3.2984602)]]
+energy sum acceptor from func:36.369678565123145 and current enSumTotal:36.369678565123145
+[[[0.0], [0.0]], [[0.0], [np.float64(34.620808651031744)]], [[np.float64(1.0834321178138602)]], [[np.float64(0.32796722450123283)]], [[np.float64(0.33747057177630246)]], [[0.0]], [[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 11, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 11, 'ASN', 'ac', np.float32(2.1925166)], [<Atom O>, 4, 'HID', 'ac', np.float32(3.2768025)]]
+energy sum donor from func:32.97672682478873 and current enSumTotal:69.34640538991187
+[[[0.0], [0.0]], [[0.0], [np.float64(34.620808651031744)]], [[np.float64(-1.611365400215167)], [np.float64(-0.03271642602784919)]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=11 icode= > tot energy is: 69.34640538991187
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 11, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 11, 'ASN', 'do', np.float32(2.1925166)], [<Atom O>, 4, 'HID', 'ac', np.float32(3.2768025)]]
+energy sum acceptor from func:40.10445482777972 and current enSumTotal:40.10445482777972
+[[[0.0], [0.0]], [[0.0], [np.float64(36.208918226986974)]], [[np.float64(3.74368299181036)], [0.15185360898238767]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 11, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 11, 'ASN', 'ac', np.float32(2.1925166)], [<Atom N>, 8, 'GLY', 'do', np.float32(2.775442)], [<Atom N>, 11, 'ASN', 'do', np.float32(2.9295418)], [<Atom N>, 12, 'GLY', 'do', np.float32(3.2984602)]]
+energy sum donor from func:45.86023591755448 and current enSumTotal:85.9646907453342
+[[[0.0], [0.0]], [[0.0], [np.float64(36.208918226986974)]], [[0.5986563054148545]], [[np.float64(3.425962272935238)]], [[np.float64(2.87359986839357)]], [[0.0]], [[np.float64(2.753099243823846)]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=11 icode= > tot energy is: 85.9646907453342
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 15, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 15, 'HIE', 'do', np.float32(2.1676836)], [<Atom NZ>, 18, 'LYS', 'do', np.float32(2.8819096)]]
+energy sum acceptor from func:-4.216183044253663 and current enSumTotal:-4.216183044253663
+[[[0.0]], [[np.float64(-4.216183044253663)], [0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 15, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 15, 'HIE', 'ac', np.float32(2.1676836)], [<Atom O>, 9, 'LYS', 'ac', np.float32(3.1392734)]]
+energy sum donor from func:-2.0482270240695484 and current enSumTotal:-6.264410068323212
+[[[0.0]], [[np.float64(-2.0482270240695484)], [0.0]]]
+For this state:<Residue HIE het=  resseq=15 icode= > tot energy is: -6.264410068323212
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 15, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 15, 'HID', 'ac', np.float32(2.1676836)], [<Atom NZ>, 18, 'LYS', 'do', np.float32(2.8819096)]]
+energy sum donor from func:7.614409390539969 and current enSumTotal:7.614409390539969
+[[[0.0]], [[np.float64(7.614409390539969)], [0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 15, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 15, 'HID', 'do', np.float32(2.1676836)], [<Atom O>, 9, 'LYS', 'ac', np.float32(3.1392734)]]
+energy sum acceptor from func:5.397810955885625 and current enSumTotal:13.012220346425593
+[[[0.0]], [[np.float64(5.397810955885625)], [0.0]]]
+For this state:<Residue HID het=  resseq=15 icode= > tot energy is: 13.012220346425593
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 15, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 15, 'HID', 'ac', np.float32(2.1979659)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 15, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 15, 'HID', 'do', np.float32(2.1979659)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=15 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 15, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 15, 'HIE', 'do', np.float32(2.1979659)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 15, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 15, 'HIE', 'ac', np.float32(2.1979659)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=15 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 17, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 17, 'HID', 'ac', np.float32(2.157615)], [<Atom N>, 17, 'HID', 'do', np.float32(3.3122065)], [<Atom O>, 14, 'GLU', 'ac', np.float32(3.3493335)]]
+energy sum donor from func:-0.19707720225144387 and current enSumTotal:-0.19707720225144387
+[[[0.0]], [[0.5710783091349269]], [[np.float64(-0.7681555113863707)], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 17, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 17, 'HID', 'do', np.float32(2.157615)]]
+energy sum acceptor from func:0.0 and current enSumTotal:-0.19707720225144387
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=17 icode= > tot energy is: -0.19707720225144387
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 17, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 17, 'HIE', 'do', np.float32(2.157615)], [<Atom N>, 17, 'HIE', 'do', np.float32(3.3122065)], [<Atom O>, 14, 'GLU', 'ac', np.float32(3.3493335)]]
+energy sum acceptor from func:3.1586235880823255 and current enSumTotal:3.1586235880823255
+[[[0.0]], [[np.float64(0.043495374114712604)]], [[np.float64(3.115128213967613)], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 17, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 17, 'HIE', 'ac', np.float32(2.157615)]]
+energy sum donor from func:0.0 and current enSumTotal:3.1586235880823255
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=17 icode= > tot energy is: 3.1586235880823255
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 17, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 17, 'HID', 'ac', np.float32(2.1113684)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 17, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 17, 'HID', 'do', np.float32(2.1113684)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=17 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 17, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 17, 'HIE', 'do', np.float32(2.1113684)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 17, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 17, 'HIE', 'ac', np.float32(2.1113684)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=17 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 28, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 28, 'GLN', 'do', np.float32(2.2600021)], [<Atom NH1>, 246, 'ARG', 'do', np.float32(2.7623541)]]
+energy sum acceptor from func:1.0028528993617574 and current enSumTotal:1.0028528993617574
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(-1.036422380750694)]], [[0.0], [np.float64(2.0392752801124514)]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 28, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 28, 'GLN', 'ac', np.float32(2.2600021)], [<Atom OE2>, 205, 'GLU', 'ac', np.float32(2.8557243)], [<Atom O>, 203, 'LEU', 'ac', np.float32(3.1573277)], [<Atom O>, 22, 'ILE', 'ac', np.float32(3.1780858)]]
+energy sum donor from func:-5.154313809887418 and current enSumTotal:-4.15146091052566
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-1.4211703931702804)], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.36834742956801314)], [np.float64(-3.364795987149124)]], [[0.0], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=28 icode= > tot energy is: -4.15146091052566
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 28, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 28, 'GLN', 'do', np.float32(2.2600021)], [<Atom OE2>, 205, 'GLU', 'ac', np.float32(2.8557243)], [<Atom O>, 203, 'LEU', 'ac', np.float32(3.1573277)], [<Atom O>, 22, 'ILE', 'ac', np.float32(3.1780858)]]
+energy sum acceptor from func:7.927386137691645 and current enSumTotal:7.927386137691645
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.2209908113302)], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.32935074685571863], [np.float64(4.377044579505727)]], [[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 28, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 28, 'GLN', 'ac', np.float32(2.2600021)], [<Atom NH1>, 246, 'ARG', 'do', np.float32(2.7623541)]]
+energy sum donor from func:3.8926760256655095 and current enSumTotal:11.820062163357154
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(3.8522987954470715)]], [[0.0], [0.04037723021843805]]]
+For this state:<Residue GLN het=  resseq=28 icode= > tot energy is: 11.820062163357154
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 36, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 36, 'HIE', 'do', np.float32(2.1496675)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 36, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 36, 'HIE', 'ac', np.float32(2.1496675)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=36 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 36, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 36, 'HID', 'ac', np.float32(2.1496675)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 36, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 36, 'HID', 'do', np.float32(2.1496675)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=36 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 36, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 36, 'HID', 'ac', np.float32(2.197606)], [<Atom N>, 36, 'HID', 'do', np.float32(3.3856435)]]
+energy sum donor from func:0.021981324382588794 and current enSumTotal:0.021981324382588794
+[[[0.0]], [[0.021981324382588794]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 36, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 36, 'HID', 'do', np.float32(2.197606)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.021981324382588794
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=36 icode= > tot energy is: 0.021981324382588794
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 36, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 36, 'HIE', 'do', np.float32(2.197606)], [<Atom N>, 36, 'HIE', 'do', np.float32(3.3856435)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 36, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 36, 'HIE', 'ac', np.float32(2.197606)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=36 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 61, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 61, 'ASN', 'do', np.float32(2.3225963)], [<Atom N>, 63, 'GLY', 'do', np.float32(2.7966878)], [<Atom N>, 62, 'ASN', 'do', np.float32(3.098279)]]
+energy sum acceptor from func:0.5146675368758924 and current enSumTotal:0.5146675368758924
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.640663151985728)]], [[np.float64(1.1553306888616204)]], [[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 61, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 61, 'ASN', 'ac', np.float32(2.3225963)], [<Atom O>, 167, 'ILE', 'ac', np.float32(3.0328534)], [<Atom O>, 168, 'LYS', 'ac', np.float32(3.1078289)], [<Atom O>, 230, 'ASN', 'ac', np.float32(3.2442348)]]
+energy sum donor from func:-5.889102159118993 and current enSumTotal:-5.3744346222431005
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-2.5171787071639526)], [np.float64(0.0009215201533709916)]], [[0.0], [0.0]], [[np.float64(0.2175885401334563)], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.2654871815060922)], [np.float64(-3.3249463307357754)]]]
+For this state:<Residue ASN het=  resseq=61 icode= > tot energy is: -5.3744346222431005
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 61, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 61, 'ASN', 'do', np.float32(2.3225963)], [<Atom O>, 167, 'ILE', 'ac', np.float32(3.0328534)], [<Atom O>, 168, 'LYS', 'ac', np.float32(3.1078289)], [<Atom O>, 230, 'ASN', 'ac', np.float32(3.2442348)]]
+energy sum acceptor from func:9.931042340999841 and current enSumTotal:9.931042340999841
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.821480705721811)], [0.3082771046397346]], [[0.0], [0.0]], [[0.5484859206132318], [0.0]], [[0.39224232747963783], [0.0]], [[0.0], [0.0]], [[0.16876543621857282], [np.float64(4.691790846326854)]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 61, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 61, 'ASN', 'ac', np.float32(2.3225963)], [<Atom N>, 63, 'GLY', 'do', np.float32(2.7966878)], [<Atom N>, 62, 'ASN', 'do', np.float32(3.098279)]]
+energy sum donor from func:7.196192063145446 and current enSumTotal:17.127234404145288
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.7813410371848093)]], [[0.37705252414223295]], [[np.float64(3.037798501818404)]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=61 icode= > tot energy is: 17.127234404145288
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 62, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 62, 'ASN', 'do', np.float32(2.2112515)], [<Atom N>, 64, 'HID', 'do', np.float32(2.945734)], [<Atom N>, 62, 'ASN', 'do', np.float32(3.0196676)], [<Atom O>, 65, 'ALA', 'ac', np.float32(3.0264351)], [<Atom N>, 65, 'ALA', 'do', np.float32(3.1766174)], [<Atom N>, 63, 'GLY', 'do', np.float32(3.194366)], [<Atom O>, 62, 'ASN', 'ac', np.float32(3.3207266)], [<Atom ND1>, 64, 'HID', 'do', np.float32(3.3539536)]]
+energy sum acceptor from func:2.251648972106585 and current enSumTotal:2.251648972106585
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-2.0137553311303193)]], [[np.float64(0.19716793837398505)]], [[np.float64(0.20206724986590974)]], [[0.0]], [[0.0], [np.float64(3.007748156698354)]], [[0.0], [np.float64(2.871238806164248)]], [[np.float64(-0.0718115943142772)]], [[np.float64(-1.9410062535513157)]], [[0.0]], [[0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 62, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 62, 'ASN', 'ac', np.float32(2.2112515)], [<Atom NE2>, 64, 'HID', 'ac', np.float32(3.3667622)]]
+energy sum donor from func:0.0 and current enSumTotal:2.251648972106585
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=62 icode= > tot energy is: 2.251648972106585
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 62, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 62, 'ASN', 'do', np.float32(2.2112515)], [<Atom NE2>, 64, 'HID', 'ac', np.float32(3.3667622)]]
+energy sum acceptor from func:0.1581965447050443 and current enSumTotal:0.1581965447050443
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.1581965447050443]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 62, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 62, 'ASN', 'ac', np.float32(2.2112515)], [<Atom N>, 64, 'HID', 'do', np.float32(2.945734)], [<Atom N>, 62, 'ASN', 'do', np.float32(3.0196676)], [<Atom O>, 65, 'ALA', 'ac', np.float32(3.0264351)], [<Atom N>, 65, 'ALA', 'do', np.float32(3.1766174)], [<Atom N>, 63, 'GLY', 'do', np.float32(3.194366)], [<Atom O>, 62, 'ASN', 'ac', np.float32(3.3207266)], [<Atom ND1>, 64, 'HID', 'do', np.float32(3.3539536)]]
+energy sum donor from func:13.959301251449592 and current enSumTotal:14.117497796154636
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.8070148080700092)]], [[0.426935203394501]], [[np.float64(2.7599054085526653)]], [[0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.2665638187026148]], [[np.float64(3.8447697567322665)]], [[np.float64(2.854112255997535)]], [[0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=62 icode= > tot energy is: 14.117497796154636
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 64, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 64, 'HID', 'ac', np.float32(2.1723852)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 64, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 64, 'HID', 'do', np.float32(2.1723852)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=64 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 64, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 64, 'HIE', 'do', np.float32(2.1723852)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 64, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 64, 'HIE', 'ac', np.float32(2.1723852)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=64 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 64, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 64, 'HID', 'ac', np.float32(2.1744642)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 64, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 64, 'HID', 'do', np.float32(2.1744642)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=64 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 64, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 64, 'HIE', 'do', np.float32(2.1744642)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 64, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 64, 'HIE', 'ac', np.float32(2.1744642)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=64 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 67, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 67, 'ASN', 'do', np.float32(2.1840608)]]
+energy sum acceptor from func:42.5949518675869 and current enSumTotal:42.5949518675869
+[[[0.0], [0.0]], [[0.0], [np.float64(42.5949518675869)]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 67, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 67, 'ASN', 'ac', np.float32(2.1840608)], [<Atom N>, 67, 'ASN', 'do', np.float32(3.1308153)]]
+energy sum donor from func:42.5949518675869 and current enSumTotal:85.1899037351738
+[[[0.0], [0.0]], [[0.0], [np.float64(42.5949518675869)]], [[0.0]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=67 icode= > tot energy is: 85.1899037351738
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 67, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 67, 'ASN', 'do', np.float32(2.1840608)], [<Atom N>, 67, 'ASN', 'do', np.float32(3.1308153)]]
+energy sum acceptor from func:43.21353680959514 and current enSumTotal:43.21353680959514
+[[[0.0], [0.0]], [[0.0], [np.float64(43.21353680959514)]], [[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 67, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 67, 'ASN', 'ac', np.float32(2.1840608)]]
+energy sum donor from func:43.21353680959514 and current enSumTotal:86.42707361919028
+[[[0.0], [0.0]], [[0.0], [np.float64(43.21353680959514)]]]
+For this state:<Residue ASN het=  resseq=67 icode= > tot energy is: 86.42707361919028
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 92, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 92, 'GLN', 'do', np.float32(2.1844194)], [<Atom ND1>, 94, 'HID', 'do', np.float32(2.766207)], [<Atom N>, 93, 'PHE', 'do', np.float32(3.3261697)]]
+energy sum acceptor from func:32.51938521375146 and current enSumTotal:32.51938521375146
+[[[0.0], [0.0]], [[0.0], [np.float64(35.42500949799156)]], [[0.0]], [[np.float64(-2.905624284240099)]], [[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 92, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 92, 'GLN', 'ac', np.float32(2.1844194)]]
+energy sum donor from func:35.42500949799156 and current enSumTotal:67.94439471174303
+[[[0.0], [0.0]], [[0.0], [np.float64(35.42500949799156)]]]
+For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 67.94439471174303
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 92, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 92, 'GLN', 'do', np.float32(2.1844194)]]
+energy sum acceptor from func:36.63169259827005 and current enSumTotal:36.63169259827005
+[[[0.0], [0.0]], [[0.0], [np.float64(36.63169259827005)]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 92, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 92, 'GLN', 'ac', np.float32(2.1844194)], [<Atom ND1>, 94, 'HID', 'do', np.float32(2.766207)], [<Atom N>, 93, 'PHE', 'do', np.float32(3.3261697)]]
+energy sum donor from func:43.94752271607108 and current enSumTotal:80.57921531434113
+[[[0.0], [0.0]], [[0.0], [np.float64(36.63169259827005)]], [[0.0]], [[np.float64(7.315830117801031)]], [[0.0]], [[0.0]]]
+For this state:<Residue GLN het=  resseq=92 icode= > tot energy is: 80.57921531434113
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 103, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 103, 'GLN', 'do', np.float32(2.187906)]]
+energy sum acceptor from func:37.43613621041157 and current enSumTotal:37.43613621041157
+[[[0.0], [0.0]], [[0.0], [np.float64(37.43613621041157)]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 103, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 103, 'GLN', 'ac', np.float32(2.187906)], [<Atom OD1>, 243, 'ASP', 'ac', np.float32(2.7545044)], [<Atom OD2>, 243, 'ASP', 'ac', np.float32(3.3044653)]]
+energy sum donor from func:36.54738331207268 and current enSumTotal:73.98351952248424
+[[[0.0], [0.0]], [[0.0], [np.float64(37.43613621041157)]], [[0.0], [np.float64(-0.5460012068434121)]], [[0.0], [0.0]], [[0.0], [np.float64(-0.34275169149547136)]], [[0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=103 icode= > tot energy is: 73.98351952248424
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 103, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 103, 'GLN', 'do', np.float32(2.187906)], [<Atom OD1>, 243, 'ASP', 'ac', np.float32(2.7545044)], [<Atom OD2>, 243, 'ASP', 'ac', np.float32(3.3044653)]]
+energy sum acceptor from func:48.15105927502907 and current enSumTotal:48.15105927502907
+[[[0.0], [0.0]], [[0.0], [np.float64(38.76232164895897)]], [[0.0], [np.float64(3.978466202221622)]], [[0.0], [0.0]], [[0.0], [np.float64(2.837640336827362)]], [[0.0], [np.float64(2.572631087021116)]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 103, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 103, 'GLN', 'ac', np.float32(2.187906)]]
+energy sum donor from func:38.76232164895897 and current enSumTotal:86.91338092398803
+[[[0.0], [0.0]], [[0.0], [np.float64(38.76232164895897)]]]
+For this state:<Residue GLN het=  resseq=103 icode= > tot energy is: 86.91338092398803
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 107, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 107, 'HID', 'ac', np.float32(2.13638)], [<Atom OE2>, 117, 'GLU', 'ac', np.float32(2.7376127)]]
+energy sum donor from func:0.5556046702127189 and current enSumTotal:0.5556046702127189
+[[[0.0]], [[np.float64(1.4008227506789215)], [np.float64(-0.8452180804662026)]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 107, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 107, 'HID', 'do', np.float32(2.13638)], [<Atom OH>, 194, 'TYR', 'bo', np.float32(2.7602255)]]
+energy sum acceptor from func:-2.6012632318334714 and current enSumTotal:-2.0456585616207525
+[[[0.0]], [[[np.float64(-2.6012632318334714)]], [[0.0]]]]
+For this state:<Residue HID het=  resseq=107 icode= > tot energy is: -2.0456585616207525
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 107, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 107, 'HIE', 'do', np.float32(2.13638)], [<Atom OE2>, 117, 'GLU', 'ac', np.float32(2.7376127)]]
+energy sum acceptor from func:4.275004195321715 and current enSumTotal:4.275004195321715
+[[[0.0]], [[0.4579625507757109], [np.float64(3.8170416445460047)]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 107, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 107, 'HIE', 'ac', np.float32(2.13638)], [<Atom OH>, 194, 'TYR', 'bo', np.float32(2.7602255)]]
+energy sum donor from func:7.3801750832893775 and current enSumTotal:11.655179278611094
+[[[0.0]], [[[0.0]], [[np.float64(7.3801750832893775)]]]]
+For this state:<Residue HIE het=  resseq=107 icode= > tot energy is: 11.655179278611094
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 107, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 107, 'HID', 'ac', np.float32(2.197784)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 107, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 107, 'HID', 'do', np.float32(2.197784)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HID het=  resseq=107 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 107, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 107, 'HIE', 'do', np.float32(2.197784)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 107, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 107, 'HIE', 'ac', np.float32(2.197784)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+For this state:<Residue HIE het=  resseq=107 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 122, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 122, 'HID', 'ac', np.float32(2.166891)], [<Atom N>, 122, 'HID', 'do', np.float32(3.0632963)], [<Atom O>, 142, 'ALA', 'ac', np.float32(3.1433043)], [<Atom O>, 120, 'LEU', 'ac', np.float32(3.1557553)]]
+energy sum donor from func:-1.3219409136596574 and current enSumTotal:-1.3219409136596574
+[[[0.0]], [[0.06950270007745958]], [[np.float64(-0.8541493249037169)], [np.float64(-0.4763489577667368)]], [[np.float64(-0.06094533106666322)], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 122, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 122, 'HID', 'do', np.float32(2.166891)], [<Atom OH>, 51, 'TYR', 'bo', np.float32(2.7705913)]]
+energy sum acceptor from func:-2.090251198707369 and current enSumTotal:-3.4121921123670265
+[[[0.0]], [[[np.float64(-2.090251198707369)]], [[0.0]]]]
+For this state:<Residue HID het=  resseq=122 icode= > tot energy is: -3.4121921123670265
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 122, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 122, 'HIE', 'do', np.float32(2.166891)], [<Atom N>, 122, 'HIE', 'do', np.float32(3.0632963)], [<Atom O>, 142, 'ALA', 'ac', np.float32(3.1433043)], [<Atom O>, 120, 'LEU', 'ac', np.float32(3.1557553)]]
+energy sum acceptor from func:5.955640527035998 and current enSumTotal:5.955640527035998
+[[[0.0]], [[0.0]], [[np.float64(2.6456727041147925)], [0.6743153693065856]], [[np.float64(2.63565245361462)], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 122, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 122, 'HIE', 'ac', np.float32(2.166891)], [<Atom OH>, 51, 'TYR', 'bo', np.float32(2.7705913)]]
+energy sum donor from func:5.575986632267025 and current enSumTotal:11.531627159303023
+[[[0.0]], [[[0.0]], [[np.float64(5.575986632267025)]]]]
+For this state:<Residue HIE het=  resseq=122 icode= > tot energy is: 11.531627159303023
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 122, 'HID', 'do', np.float32(0.0)], [<Atom NE2>, 122, 'HID', 'ac', np.float32(2.1918871)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 122, 'HID', 'ac', np.float32(0.0)], [<Atom ND1>, 122, 'HID', 'do', np.float32(2.1918871)], [<Atom OH>, 51, 'TYR', 'bo', np.float32(3.226151)]]
+energy sum acceptor from func:-0.5013865760563734 and current enSumTotal:-0.5013865760563734
+[[[0.0]], [[[np.float64(-0.5013865760563734)]], [[0.0]]]]
+For this state:<Residue HID het=  resseq=122 icode= > tot energy is: -0.5013865760563734
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom ND1> and All close atoms: [[<Atom ND1>, 122, 'HIE', 'ac', np.float32(0.0)], [<Atom NE2>, 122, 'HIE', 'do', np.float32(2.1918871)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 122, 'HIE', 'do', np.float32(0.0)], [<Atom ND1>, 122, 'HIE', 'ac', np.float32(2.1918871)], [<Atom OH>, 51, 'TYR', 'bo', np.float32(3.226151)]]
+energy sum donor from func:2.5698047353878533 and current enSumTotal:2.5698047353878533
+[[[0.0]], [[[0.0]], [[np.float64(2.5698047353878533)]]]]
+For this state:<Residue HIE het=  resseq=122 icode= > tot energy is: 2.5698047353878533
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 124, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 124, 'ASN', 'do', np.float32(2.2632794)], [<Atom N>, 127, 'LYS', 'do', np.float32(3.1358452)], [<Atom N>, 125, 'THR', 'do', np.float32(3.17132)]]
+
+***********************************************************************************************
+
+Place hydrogen for for <Residue LYS het=  resseq=127 icode= > of chain: <Chain id=A>
+No close atoms found for <Residue LYS het=  resseq=127 icode= >, 127 of chain: <Chain id=A>
+Current Close atom:<Residue LYS het=  resseq=127 icode= > is still unknown! Going on to the next close atom 
+
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 124, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 124, 'ASN', 'ac', np.float32(2.2632794)], [<Atom OH>, 88, 'TYR', 'bo', np.float32(3.1032405)], [<Atom O>, 139, 'ASP', 'ac', np.float32(3.186909)]]
+energy sum donor from func:-2.6564435681765013 and current enSumTotal:-2.6564435681765013
+[[[0.0], [0.0]], [[0.0], [0.0]], [[[0.0]], [[0.0]]], [[[0.0]], [[0.0]]], [[np.float64(-0.9897805097282486)], [np.float64(-1.6666630584482527)]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=124 icode= > tot energy is: -2.6564435681765013
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 124, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 124, 'ASN', 'do', np.float32(2.2632794)], [<Atom OH>, 88, 'TYR', 'bo', np.float32(3.1032405)], [<Atom O>, 139, 'ASP', 'ac', np.float32(3.186909)]]
+energy sum acceptor from func:5.725800756145527 and current enSumTotal:5.725800756145527
+[[[0.0], [0.0]], [[0.0], [0.0]], [[[0.0]], [[0.21985402739720888]]], [[[0.0]], [[0.0]]], [[np.float64(2.6422652503181476)], [np.float64(2.8636814784301707)]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 124, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 124, 'ASN', 'ac', np.float32(2.2632794)], [<Atom N>, 127, 'LYS', 'do', np.float32(3.1358452)], [<Atom N>, 125, 'THR', 'do', np.float32(3.17132)]]
+
+***********************************************************************************************
+
+Place hydrogen for for <Residue LYS het=  resseq=127 icode= > of chain: <Chain id=A>
+No close atoms found for <Residue LYS het=  resseq=127 icode= >, 127 of chain: <Chain id=A>
+Current Close atom:<Residue LYS het=  resseq=127 icode= > is still unknown! Going on to the next close atom
+
+energy sum donor from func:3.0852697617660505 and current enSumTotal:8.811070517911578
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.0852697617660505)]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=124 icode= > tot energy is: 8.811070517911578
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 136, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 136, 'GLN', 'do', np.float32(2.2162778)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 136, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 136, 'GLN', 'ac', np.float32(2.2162778)], [<Atom O>, 132, 'GLY', 'ac', np.float32(3.2897577)]]
+energy sum donor from func:-0.12448919083268617 and current enSumTotal:-0.12448919083268617
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.12448919083268617)], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=136 icode= > tot energy is: -0.12448919083268617
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 136, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 136, 'GLN', 'do', np.float32(2.2162778)], [<Atom O>, 132, 'GLY', 'ac', np.float32(3.2897577)]]
+energy sum acceptor from func:2.8632924717448978 and current enSumTotal:2.8632924717448978
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(2.6525850993929403)], [0.21070737235195733]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 136, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 136, 'GLN', 'ac', np.float32(2.2162778)]]
+energy sum donor from func:0.0 and current enSumTotal:2.8632924717448978
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=136 icode= > tot energy is: 2.8632924717448978
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 158, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 158, 'GLN', 'do', np.float32(2.2034328)], [<Atom NE2>, 222, 'GLN', 'do', np.float32(2.97166)]]
+energy sum acceptor from func:-2.2378526664916825 and current enSumTotal:-2.2378526664916825
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-2.5996614884709137)], [0.0]], [[np.float64(0.36180882197923125)], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 158, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 158, 'GLN', 'ac', np.float32(2.2034328)], [<Atom OD1>, 162, 'ASP', 'ac', np.float32(3.06363)]]
+energy sum donor from func:-1.3420459342704758 and current enSumTotal:-3.5798986007621583
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(-1.3420459342704758)]], [[0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=158 icode= > tot energy is: -3.5798986007621583
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 158, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 158, 'GLN', 'do', np.float32(2.2034328)], [<Atom OD1>, 162, 'ASP', 'ac', np.float32(3.06363)]]
+energy sum acceptor from func:3.0615795242081125 and current enSumTotal:3.0615795242081125
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(3.0615795242081125)]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 158, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 158, 'GLN', 'ac', np.float32(2.2034328)], [<Atom NE2>, 222, 'GLN', 'do', np.float32(2.97166)]]
+energy sum donor from func:4.3510092899411905 and current enSumTotal:7.412588814149303
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(4.14713790389089)], [0.0]], [[0.20387138605030025], [0.0]]]
+For this state:<Residue GLN het=  resseq=158 icode= > tot energy is: 7.412588814149303
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 178, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 178, 'ASN', 'do', np.float32(2.2220612)], [<Atom OG1>, 177, 'THR', 'bo', np.float32(3.2649536)], [<Atom N>, 178, 'ASN', 'do', np.float32(3.3091922)]]
+energy sum acceptor from func:-2.4524671349091394 and current enSumTotal:-2.4524671349091394
+[[[0.0], [0.0]], [[0.0], [0.0]], [[[np.float64(-2.4524671349091394)]], [[0.0]]], [[[0.0]], [[0.0]]], [[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 178, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 178, 'ASN', 'ac', np.float32(2.2220612)]]
+energy sum donor from func:0.0 and current enSumTotal:-2.4524671349091394
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=178 icode= > tot energy is: -2.4524671349091394
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 178, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 178, 'ASN', 'do', np.float32(2.2220612)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 178, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 178, 'ASN', 'ac', np.float32(2.2220612)], [<Atom OG1>, 177, 'THR', 'bo', np.float32(3.2649536)], [<Atom N>, 178, 'ASN', 'do', np.float32(3.3091922)]]
+energy sum donor from func:3.800161258346362 and current enSumTotal:3.800161258346362
+[[[0.0], [0.0]], [[0.0], [0.0]], [[[0.0]], [[np.float64(3.800161258346362)]]], [[[0.0]], [[0.0]]], [[0.0]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=178 icode= > tot energy is: 3.800161258346362
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 222, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 222, 'GLN', 'do', np.float32(2.2309442)], [<Atom N>, 154, 'LYS', 'do', np.float32(2.7850654)], [<Atom N>, 219, 'SER', 'do', np.float32(3.1567461)]]
+
+***********************************************************************************************
+
+Place hydrogen for for <Residue LYS het=  resseq=154 icode= > of chain: <Chain id=A>
+No close atoms found for <Residue LYS het=  resseq=154 icode= >, 154 of chain: <Chain id=A>
+Current Close atom:<Residue LYS het=  resseq=154 icode= > is still unknown! Going on to the next close atom 
+
+energy sum acceptor from func:-4.191392820089397 and current enSumTotal:-4.191392820089397
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-4.191392820089397)]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 222, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 222, 'GLN', 'ac', np.float32(2.2309442)], [<Atom O>, 154, 'LYS', 'ac', np.float32(2.9252343)]]
+
+***********************************************************************************************
+
+Place hydrogen for for <Residue LYS het=  resseq=154 icode= > of chain: <Chain id=A>
+No close atoms found for <Residue LYS het=  resseq=154 icode= >, 154 of chain: <Chain id=A>
+Current Close atom:<Residue LYS het=  resseq=154 icode= > is still unknown! Going on to the next close atom
+
+energy sum donor from func:0.0 and current enSumTotal:-4.191392820089397
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=222 icode= > tot energy is: -4.191392820089397
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 222, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 222, 'GLN', 'do', np.float32(2.2309442)], [<Atom O>, 154, 'LYS', 'ac', np.float32(2.9252343)]]
+
+***********************************************************************************************
+
+Place hydrogen for for <Residue LYS het=  resseq=154 icode= > of chain: <Chain id=A>
+No close atoms found for <Residue LYS het=  resseq=154 icode= >, 154 of chain: <Chain id=A>
+Current Close atom:<Residue LYS het=  resseq=154 icode= > is still unknown! Going on to the next close atom 
+
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 222, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 222, 'GLN', 'ac', np.float32(2.2309442)], [<Atom N>, 154, 'LYS', 'do', np.float32(2.7850654)], [<Atom N>, 219, 'SER', 'do', np.float32(3.1567461)]]
+
+***********************************************************************************************
+
+Place hydrogen for for <Residue LYS het=  resseq=154 icode= > of chain: <Chain id=A>
+No close atoms found for <Residue LYS het=  resseq=154 icode= >, 154 of chain: <Chain id=A>
+Current Close atom:<Residue LYS het=  resseq=154 icode= > is still unknown! Going on to the next close atom
+
+energy sum donor from func:6.018190211769529 and current enSumTotal:6.018190211769529
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(6.018190211769529)]], [[0.0]]]
+For this state:<Residue GLN het=  resseq=222 icode= > tot energy is: 6.018190211769529
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 230, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 230, 'ASN', 'do', np.float32(2.2704823)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 230, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 230, 'ASN', 'ac', np.float32(2.2704823)], [<Atom OE2>, 238, 'GLU', 'ac', np.float32(2.9506927)], [<Atom O>, 229, 'LEU', 'ac', np.float32(3.271374)], [<Atom N>, 230, 'ASN', 'do', np.float32(3.3412673)]]
+energy sum donor from func:-3.309639752411371 and current enSumTotal:-3.309639752411371
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-2.1992675933504673)], [0.0]], [[np.float64(-1.110372159060904)], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]]]
+For this state:<Residue ASN het=  resseq=230 icode= > tot energy is: -3.309639752411371
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 230, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 230, 'ASN', 'do', np.float32(2.2704823)], [<Atom OE2>, 238, 'GLU', 'ac', np.float32(2.9506927)], [<Atom O>, 229, 'LEU', 'ac', np.float32(3.271374)], [<Atom N>, 230, 'ASN', 'do', np.float32(3.3412673)]]
+energy sum acceptor from func:6.194003554660389 and current enSumTotal:6.194003554660389
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.5184316396821673)], [0.0]], [[np.float64(2.6755719149782218)], [0.0]], [[0.0], [0.0]], [[0.0]], [[0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 230, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 230, 'ASN', 'ac', np.float32(2.2704823)]]
+energy sum donor from func:0.0 and current enSumTotal:6.194003554660389
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=230 icode= > tot energy is: 6.194003554660389
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 232, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 232, 'ASN', 'do', np.float32(2.2805843)], [<Atom N>, 239, 'GLU', 'do', np.float32(2.8114514)], [<Atom N>, 232, 'ASN', 'do', np.float32(2.9034479)], [<Atom O>, 239, 'GLU', 'ac', np.float32(3.271106)]]
+energy sum acceptor from func:7.335676987080003 and current enSumTotal:7.335676987080003
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(0.14807759748333904)]], [[np.float64(0.30991443628253545)]], [[np.float64(-0.09648289509980668)]], [[0.0]], [[0.0], [np.float64(4.066120525450529)]], [[0.0], [np.float64(2.908047322963406)]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 232, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 232, 'ASN', 'ac', np.float32(2.2805843)], [<Atom O>, 233, 'GLY', 'ac', np.float32(3.177338)], [<Atom O>, 236, 'GLU', 'ac', np.float32(3.3075693)]]
+energy sum donor from func:-1.4420377525021024 and current enSumTotal:5.8936392345779005
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(-1.4420377525021024)]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=232 icode= > tot energy is: 5.8936392345779005
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 232, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 232, 'ASN', 'do', np.float32(2.2805843)], [<Atom O>, 233, 'GLY', 'ac', np.float32(3.177338)], [<Atom O>, 236, 'GLU', 'ac', np.float32(3.3075693)]]
+energy sum acceptor from func:3.349319141811681 and current enSumTotal:3.349319141811681
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(2.8674500291261733)]], [[0.0], [0.0]], [[0.053006853854607607], [0.33785520116631174]], [[0.01234194453873632], [0.0786651131258522]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 232, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 232, 'ASN', 'ac', np.float32(2.2805843)], [<Atom N>, 239, 'GLU', 'do', np.float32(2.8114514)], [<Atom N>, 232, 'ASN', 'do', np.float32(2.9034479)], [<Atom O>, 239, 'GLU', 'ac', np.float32(3.271106)]]
+energy sum donor from func:9.556253953092462 and current enSumTotal:12.905573094904142
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.770286734159453)]], [[np.float64(3.791414652652848)]], [[np.float64(2.950889037047256)]], [[0.0]], [[0.0], [np.float64(-0.956336470767094)]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=232 icode= > tot energy is: 12.905573094904142
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 244, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 244, 'ASN', 'do', np.float32(2.2032707)], [<Atom N>, 97, 'TRP', 'do', np.float32(2.7705288)], [<Atom N>, 244, 'ASN', 'do', np.float32(2.8218784)], [<Atom O>, 244, 'ASN', 'ac', np.float32(3.1958206)], [<Atom O>, 97, 'TRP', 'ac', np.float32(3.2960756)]]
+energy sum acceptor from func:45.00708285446464 and current enSumTotal:45.00708285446464
+[[[0.0], [0.0]], [[0.0], [np.float64(36.777923227559135)]], [[np.float64(0.8525983104032671)]], [[np.float64(-1.1397037386829094)]], [[np.float64(0.1991841426219496)]], [[0.0]], [[0.0], [0.3078435973629156]], [[0.0], [0.0]], [[0.0], [np.float64(5.231510267606772)]], [[0.0], [np.float64(2.7777270475935056)]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 244, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 244, 'ASN', 'ac', np.float32(2.2032707)], [<Atom O>, 64, 'HID', 'ac', np.float32(2.9653141)]]
+energy sum donor from func:32.693947239913335 and current enSumTotal:77.70103009437798
+[[[0.0], [0.0]], [[0.0], [np.float64(36.777923227559135)]], [[np.float64(-4.083975987645799)], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=244 icode= > tot energy is: 77.70103009437798
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 244, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 244, 'ASN', 'do', np.float32(2.2032707)], [<Atom O>, 64, 'HID', 'ac', np.float32(2.9653141)]]
+energy sum acceptor from func:43.73105272205624 and current enSumTotal:43.73105272205624
+[[[0.0], [0.0]], [[0.0], [np.float64(37.77166164034283)]], [[np.float64(5.959391081713411)], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 244, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 244, 'ASN', 'ac', np.float32(2.2032707)], [<Atom N>, 97, 'TRP', 'do', np.float32(2.7705288)], [<Atom N>, 244, 'ASN', 'do', np.float32(2.8218784)], [<Atom O>, 244, 'ASN', 'ac', np.float32(3.1958206)], [<Atom O>, 97, 'TRP', 'ac', np.float32(3.2960756)]]
+energy sum donor from func:43.86747573134699 and current enSumTotal:87.59852845340323
+[[[0.0], [0.0]], [[0.0], [np.float64(37.77166164034283)]], [[0.6109213245749742]], [[np.float64(3.708798652298607)]], [[np.float64(3.5825999012349765)]], [[0.0]], [[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(-1.8065057871043928)]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=244 icode= > tot energy is: 87.59852845340323
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 249, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 249, 'GLN', 'do', np.float32(2.1845934)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 249, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 249, 'GLN', 'ac', np.float32(2.1845934)], [<Atom O>, 247, 'PRO', 'ac', np.float32(2.9707618)]]
+energy sum donor from func:-1.0339219036285794 and current enSumTotal:-1.0339219036285794
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(-0.4786303120099644)], [np.float64(-0.555291591618615)]], [[0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=249 icode= > tot energy is: -1.0339219036285794
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 249, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 249, 'GLN', 'do', np.float32(2.1845934)], [<Atom O>, 247, 'PRO', 'ac', np.float32(2.9707618)]]
+energy sum acceptor from func:6.1708466427565645 and current enSumTotal:6.1708466427565645
+[[[0.0], [0.0]], [[0.0], [0.0]], [[np.float64(3.0972626992126377)], [np.float64(3.0735839435439267)]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 249, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 249, 'GLN', 'ac', np.float32(2.1845934)]]
+energy sum donor from func:0.0 and current enSumTotal:6.1708466427565645
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=249 icode= > tot energy is: 6.1708466427565645
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 253, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 253, 'ASN', 'do', np.float32(2.2891855)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 253, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 253, 'ASN', 'ac', np.float32(2.2891855)], [<Atom O>, 253, 'ASN', 'ac', np.float32(3.2156503)]]
+energy sum donor from func:-0.8312653955795337 and current enSumTotal:-0.8312653955795337
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(-0.8312653955795337)]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=253 icode= > tot energy is: -0.8312653955795337
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1>, 253, 'ASN', 'ac', np.float32(0.0)], [<Atom ND2>, 253, 'ASN', 'do', np.float32(2.2891855)], [<Atom O>, 253, 'ASN', 'ac', np.float32(3.2156503)]]
+energy sum acceptor from func:3.007775090500279 and current enSumTotal:3.007775090500279
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [np.float64(3.007775090500279)]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2>, 253, 'ASN', 'do', np.float32(0.0)], [<Atom OD1>, 253, 'ASN', 'ac', np.float32(2.2891855)]]
+energy sum donor from func:0.0 and current enSumTotal:3.007775090500279
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue ASN het=  resseq=253 icode= > tot energy is: 3.007775090500279
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 255, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 255, 'GLN', 'do', np.float32(2.3012218)], [<Atom NZ>, 257, 'LYS', 'do', np.float32(3.14504)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [0.0], [0.0]], [[0.0], [0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 255, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 255, 'GLN', 'ac', np.float32(2.3012218)]]
+energy sum donor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=255 icode= > tot energy is: 0.0
+************************************************************************
+************************************************************************
+Evaluate given residue state, hvyAt: <Atom OE1> and All close atoms: [[<Atom OE1>, 255, 'GLN', 'ac', np.float32(0.0)], [<Atom NE2>, 255, 'GLN', 'do', np.float32(2.3012218)]]
+energy sum acceptor from func:0.0 and current enSumTotal:0.0
+[[[0.0], [0.0]], [[0.0], [0.0]]]
+Evaluate given residue state, hvyAt: <Atom NE2> and All close atoms: [[<Atom NE2>, 255, 'GLN', 'do', np.float32(0.0)], [<Atom OE1>, 255, 'GLN', 'ac', np.float32(2.3012218)], [<Atom NZ>, 257, 'LYS', 'do', np.float32(3.14504)]]
+energy sum donor from func:1.087515765372543 and current enSumTotal:1.087515765372543
+[[[0.0], [0.0]], [[0.0], [0.0]], [[0.5437576778299288], [0.0], [0.5437580875426142]], [[0.0], [0.0], [0.0]]]
+For this state:<Residue GLN het=  resseq=255 icode= > tot energy is: 1.087515765372543
+************************************************************************
+************************************************************************
 potential clash atom = [<Atom N>]
 original atom: <Atom C>, its coord: [ -3.248 -10.138  21.927], its parent: <Residue HIE het=  resseq=36 icode= >  orig atm parent is rotamer: 0,
 pcAtom:<Atom N>, coord:[-2.273 -9.445 21.427] and pc atm parent: <Residue THR het=  resseq=37 icode= >, pc atm (parent is rotamer): 0
@@ -1825,25 +2443,25 @@ Writing file at: ./1bcd_outputs/1bcd_0.pdb
 ####################################################################################################
 Changes relative to the input PDB (flipped = side chain rotated 180 degrees):
  A:3 HIS -> HIE (no_polar_neighbors)
- A:4 HIS -> HID, flipped (assigned, E=-0.41, next best +0.41, confidence 0.50)
+ A:4 HIS -> HID, flipped (assigned, E=-0.41, next best +0.41, confidence 0.34)
  A:10 HIS -> HIE (no_polar_neighbors)
- A:15 HIS -> HIE (assigned, E=-6.26, next best +6.26, confidence 1.00)
- A:17 HIS -> HID, flipped (assigned, E=-0.20, next best +0.20, confidence 0.41)
+ A:15 HIS -> HIE (assigned, E=-6.26, next best +6.26, confidence 0.80)
+ A:17 HIS -> HID, flipped (assigned, E=-0.20, next best +0.20, confidence 0.31)
  A:36 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.25)
- A:64 HIS -> HID (assigned, E=0.00, next best +0.00, confidence 0.27)
+ A:64 HIS -> HID (assigned, E=0.00, next best +0.00, confidence 0.25)
  A:94 HIS -> HID (metal)
  A:96 HIS -> HID (metal)
- A:107 HIS -> HID (assigned, E=-2.05, next best +2.05, confidence 0.94)
+ A:107 HIS -> HID (assigned, E=-2.05, next best +2.05, confidence 0.43)
  A:119 HIS -> HIE (metal)
- A:122 HIS -> HID (assigned, E=-3.41, next best +2.91, confidence 0.99)
- A:178 ASN flipped (assigned, E=-2.45, next best +1.16, confidence 0.88)
- A:253 ASN flipped (assigned, E=-0.83, next best +3.84, confidence 1.00)
+ A:122 HIS -> HID (assigned, E=-3.41, next best +2.91, confidence 0.57)
+ A:178 ASN flipped (assigned, E=-2.45, next best +1.16, confidence 0.59)
+ A:253 ASN flipped (assigned, E=-0.83, next best +3.84, confidence 0.78)
 14 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1bcd_outputs/1bcd_summary.csv, 1bcd_outputs/1bcd_summary.json
 
 Generating pymol script based on output PDB files
 ####################################################################################################
-Done. Execution time is: 6.977624 seconds
+Done. Execution time is: 10.117304 seconds
 Number of files generated: 1 and files generated:
 ./1bcd_outputs/1bcd_0.pdb
 
