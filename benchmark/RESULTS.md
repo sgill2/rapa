@@ -38,6 +38,13 @@ Checks of flat vs angle (tie-break input):
   inputs, where deposited orientations are mostly right, it is the better tie-break. The many remaining ties
   (about 400 Asn/Gln, 180 His) are residues for which RAPA's 3.4 Å hydrogen-bond terms have no information.
 
+**Decision:** `angle` is now the default like-like mode (`flat`, `none` and `distance` remain available as
+`gc.like_like_mode` for comparison); the contact tie-break was removed and ties keep the input orientation as before.
+The current default is measured by the `angle / input` rows above. Example outputs changed: 1bcd His17 HIE → HID
+(flipped) and His122 is no longer degenerate (one output model instead of two); in the 1xl2 Asp25 dyad the proton
+moves from chain A to chain B (confidence 0.93 → 0.36, as the dyad is nearly symmetric) and His69 of chain B becomes
+HID instead of flipped HIE.
+
 ## Metal-His and like-like penalty changes (2026-12-09)
 
 Three changes, measured cumulatively against `full-v1` with the same set and harness (default and `--waters`;

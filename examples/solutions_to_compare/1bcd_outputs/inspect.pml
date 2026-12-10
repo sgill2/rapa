@@ -10,7 +10,6 @@
 # Each category is also a named selection in the object panel, and each residue has a scene.
 
 load ./1bcd_outputs/1bcd_0.pdb, model_0
-load ./1bcd_outputs/1bcd_1.pdb, model_1
 bg_color white
 set label_size, 14
 set label_color, black
@@ -61,7 +60,7 @@ color orange, model_0 and chain A and resi 107 and elem C
 show sticks, model_0 and chain A and resi 119 and not name N+C+O
 color grey70, model_0 and chain A and resi 119 and elem C
 show sticks, model_0 and chain A and resi 122 and not name N+C+O
-color red, model_0 and chain A and resi 122 and elem C
+color orange, model_0 and chain A and resi 122 and elem C
 show lines, model_0 and chain A and resi 124 and not name N+C+O
 color green, model_0 and chain A and resi 124 and elem C
 show lines, model_0 and chain A and resi 136 and not name N+C+O
@@ -86,94 +85,27 @@ show sticks, model_0 and chain A and resi 253 and not name N+C+O
 color magenta, model_0 and chain A and resi 253 and elem C
 show lines, model_0 and chain A and resi 255 and not name N+C+O
 color green, model_0 and chain A and resi 255 and elem C
-show sticks, model_1 and chain A and resi 3 and not name N+C+O
-color orange, model_1 and chain A and resi 3 and elem C
-show sticks, model_1 and chain A and resi 4 and not name N+C+O
-color yellow, model_1 and chain A and resi 4 and elem C
-show sticks, model_1 and chain A and resi 10 and not name N+C+O
-color orange, model_1 and chain A and resi 10 and elem C
-show lines, model_1 and chain A and resi 11 and not name N+C+O
-color green, model_1 and chain A and resi 11 and elem C
-show sticks, model_1 and chain A and resi 15 and not name N+C+O
-color orange, model_1 and chain A and resi 15 and elem C
-show sticks, model_1 and chain A and resi 17 and not name N+C+O
-color yellow, model_1 and chain A and resi 17 and elem C
-show lines, model_1 and chain A and resi 28 and not name N+C+O
-color green, model_1 and chain A and resi 28 and elem C
-show sticks, model_1 and chain A and resi 36 and not name N+C+O
-color yellow, model_1 and chain A and resi 36 and elem C
-show lines, model_1 and chain A and resi 53 and not name N+C+O
-color green, model_1 and chain A and resi 53 and elem C
-show lines, model_1 and chain A and resi 61 and not name N+C+O
-color green, model_1 and chain A and resi 61 and elem C
-show lines, model_1 and chain A and resi 62 and not name N+C+O
-color green, model_1 and chain A and resi 62 and elem C
-show sticks, model_1 and chain A and resi 64 and not name N+C+O
-color yellow, model_1 and chain A and resi 64 and elem C
-show lines, model_1 and chain A and resi 67 and not name N+C+O
-color green, model_1 and chain A and resi 67 and elem C
-show lines, model_1 and chain A and resi 74 and not name N+C+O
-color green, model_1 and chain A and resi 74 and elem C
-show lines, model_1 and chain A and resi 92 and not name N+C+O
-color green, model_1 and chain A and resi 92 and elem C
-show sticks, model_1 and chain A and resi 94 and not name N+C+O
-color grey70, model_1 and chain A and resi 94 and elem C
-show sticks, model_1 and chain A and resi 96 and not name N+C+O
-color grey70, model_1 and chain A and resi 96 and elem C
-show lines, model_1 and chain A and resi 103 and not name N+C+O
-color green, model_1 and chain A and resi 103 and elem C
-show sticks, model_1 and chain A and resi 107 and not name N+C+O
-color orange, model_1 and chain A and resi 107 and elem C
-show sticks, model_1 and chain A and resi 119 and not name N+C+O
-color grey70, model_1 and chain A and resi 119 and elem C
-show sticks, model_1 and chain A and resi 122 and not name N+C+O
-color red, model_1 and chain A and resi 122 and elem C
-show lines, model_1 and chain A and resi 124 and not name N+C+O
-color green, model_1 and chain A and resi 124 and elem C
-show lines, model_1 and chain A and resi 136 and not name N+C+O
-color green, model_1 and chain A and resi 136 and elem C
-show lines, model_1 and chain A and resi 137 and not name N+C+O
-color green, model_1 and chain A and resi 137 and elem C
-show lines, model_1 and chain A and resi 158 and not name N+C+O
-color green, model_1 and chain A and resi 158 and elem C
-show sticks, model_1 and chain A and resi 178 and not name N+C+O
-color magenta, model_1 and chain A and resi 178 and elem C
-show lines, model_1 and chain A and resi 222 and not name N+C+O
-color green, model_1 and chain A and resi 222 and elem C
-show lines, model_1 and chain A and resi 230 and not name N+C+O
-color green, model_1 and chain A and resi 230 and elem C
-show lines, model_1 and chain A and resi 232 and not name N+C+O
-color green, model_1 and chain A and resi 232 and elem C
-show lines, model_1 and chain A and resi 244 and not name N+C+O
-color green, model_1 and chain A and resi 244 and elem C
-show lines, model_1 and chain A and resi 249 and not name N+C+O
-color green, model_1 and chain A and resi 249 and elem C
-show sticks, model_1 and chain A and resi 253 and not name N+C+O
-color magenta, model_1 and chain A and resi 253 and elem C
-show lines, model_1 and chain A and resi 255 and not name N+C+O
-color green, model_1 and chain A and resi 255 and elem C
 label model_0 and chain A and resi 3 and name CA, "HIE"
 label model_0 and chain A and resi 4 and name CA, "HID flip +0.4"
 label model_0 and chain A and resi 10 and name CA, "HIE"
 label model_0 and chain A and resi 15 and name CA, "HIE +6.3"
-label model_0 and chain A and resi 17 and name CA, "HIE +0.0"
+label model_0 and chain A and resi 17 and name CA, "HID flip +0.2"
 label model_0 and chain A and resi 36 and name CA, "HIE +0.0"
 label model_0 and chain A and resi 64 and name CA, "HID +0.0"
 label model_0 and chain A and resi 94 and name CA, "HID"
 label model_0 and chain A and resi 96 and name CA, "HID"
 label model_0 and chain A and resi 107 and name CA, "HID +2.0"
 label model_0 and chain A and resi 119 and name CA, "HIE"
-label model_0 and chain A and resi 122 and name CA, "HID +0.5 | HID flip -0.5"
+label model_0 and chain A and resi 122 and name CA, "HID +2.9"
 label model_0 and chain A and resi 178 and name CA, "ASN flip +1.2"
 label model_0 and chain A and resi 253 and name CA, "ASN flip +3.8"
 hide sticks, elem H
 
-select rapa_degenerate, (model_0 and chain A and resi 122) or (model_1 and chain A and resi 122)
-select rapa_metal, (model_0 and chain A and resi 94) or (model_0 and chain A and resi 96) or (model_0 and chain A and resi 119) or (model_1 and chain A and resi 94) or (model_1 and chain A and resi 96) or (model_1 and chain A and resi 119)
-select rapa_low_confidence, (model_0 and chain A and resi 4) or (model_0 and chain A and resi 17) or (model_0 and chain A and resi 36) or (model_0 and chain A and resi 64) or (model_1 and chain A and resi 4) or (model_1 and chain A and resi 17) or (model_1 and chain A and resi 36) or (model_1 and chain A and resi 64)
-select rapa_flipped, (model_0 and chain A and resi 178) or (model_0 and chain A and resi 253) or (model_1 and chain A and resi 178) or (model_1 and chain A and resi 253)
-select rapa_changed, (model_0 and chain A and resi 3) or (model_0 and chain A and resi 10) or (model_0 and chain A and resi 15) or (model_0 and chain A and resi 107) or (model_1 and chain A and resi 3) or (model_1 and chain A and resi 10) or (model_1 and chain A and resi 15) or (model_1 and chain A and resi 107)
-select rapa_unchanged, (model_0 and chain A and resi 11) or (model_0 and chain A and resi 28) or (model_0 and chain A and resi 53) or (model_0 and chain A and resi 61) or (model_0 and chain A and resi 62) or (model_0 and chain A and resi 67) or (model_0 and chain A and resi 74) or (model_0 and chain A and resi 92) or (model_0 and chain A and resi 103) or (model_0 and chain A and resi 124) or (model_0 and chain A and resi 136) or (model_0 and chain A and resi 137) or (model_0 and chain A and resi 158) or (model_0 and chain A and resi 222) or (model_0 and chain A and resi 230) or (model_0 and chain A and resi 232) or (model_0 and chain A and resi 244) or (model_0 and chain A and resi 249) or (model_0 and chain A and resi 255) or (model_1 and chain A and resi 11) or (model_1 and chain A and resi 28) or (model_1 and chain A and resi 53) or (model_1 and chain A and resi 61) or (model_1 and chain A and resi 62) or (model_1 and chain A and resi 67) or (model_1 and chain A and resi 74) or (model_1 and chain A and resi 92) or (model_1 and chain A and resi 103) or (model_1 and chain A and resi 124) or (model_1 and chain A and resi 136) or (model_1 and chain A and resi 137) or (model_1 and chain A and resi 158) or (model_1 and chain A and resi 222) or (model_1 and chain A and resi 230) or (model_1 and chain A and resi 232) or (model_1 and chain A and resi 244) or (model_1 and chain A and resi 249) or (model_1 and chain A and resi 255)
+select rapa_metal, (model_0 and chain A and resi 94) or (model_0 and chain A and resi 96) or (model_0 and chain A and resi 119)
+select rapa_low_confidence, (model_0 and chain A and resi 4) or (model_0 and chain A and resi 17) or (model_0 and chain A and resi 36) or (model_0 and chain A and resi 64)
+select rapa_flipped, (model_0 and chain A and resi 178) or (model_0 and chain A and resi 253)
+select rapa_changed, (model_0 and chain A and resi 3) or (model_0 and chain A and resi 10) or (model_0 and chain A and resi 15) or (model_0 and chain A and resi 107) or (model_0 and chain A and resi 122)
+select rapa_unchanged, (model_0 and chain A and resi 11) or (model_0 and chain A and resi 28) or (model_0 and chain A and resi 53) or (model_0 and chain A and resi 61) or (model_0 and chain A and resi 62) or (model_0 and chain A and resi 67) or (model_0 and chain A and resi 74) or (model_0 and chain A and resi 92) or (model_0 and chain A and resi 103) or (model_0 and chain A and resi 124) or (model_0 and chain A and resi 136) or (model_0 and chain A and resi 137) or (model_0 and chain A and resi 158) or (model_0 and chain A and resi 222) or (model_0 and chain A and resi 230) or (model_0 and chain A and resi 232) or (model_0 and chain A and resi 244) or (model_0 and chain A and resi 249) or (model_0 and chain A and resi 255)
 deselect
 
 orient chain A and resi 3
@@ -199,7 +131,7 @@ hide lines
 orient chain A and resi 17
 zoom chain A and resi 17, 6
 show lines, byres ((chain A and resi 17) around 4) and not elem H
-scene A_17_HIE, store
+scene A_17_HID, store
 hide lines
 orient chain A and resi 36
 zoom chain A and resi 36, 6

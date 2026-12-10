@@ -355,7 +355,7 @@ def main():
     parser.add_argument('--max_outputs', type=int, default=1,
                         help='RAPA --max_outputs (default 1: only the lowest-energy model is scored)')
     parser.add_argument('--gc', action='append', default=[], metavar='KEY=VALUE',
-                        help='override a rapa.global_constants setting in every run, e.g. --gc tiebreak=contacts')
+                        help='override a rapa.global_constants setting in every run, e.g. --gc like_like_mode=flat')
     parser.add_argument('--no_scramble', action='store_true',
                         help='keep the deposited orientations in the input (ties then count as correct; for checks)')
     parser.add_argument('--label', default=datetime.datetime.now().strftime('%Y%m%d-%H%M'))

@@ -48,32 +48,24 @@ Metal sites:
  HIS-96 of chain A coordinates ZN-262: set to HID
  HIS-119 of chain A coordinates ZN-262: set to HIE
 ####################################################################################################
-Residues w/ degenerate states: (energy of different states within 1 kcal/mol)
- HIS-122 of chain A
-####################################################################################################
 Changes relative to the input PDB (flipped = side chain rotated 180 degrees):
-In all 2 outputs:
  A:3 HIS -> HIE (no_polar_neighbors)
  A:4 HIS -> HID, flipped (assigned, E=-0.41, next best +0.41, confidence 0.50)
  A:10 HIS -> HIE (no_polar_neighbors)
  A:15 HIS -> HIE (assigned, E=-6.26, next best +6.26, confidence 1.00)
- A:17 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.49)
- A:36 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.33)
- A:64 HIS -> HID (assigned, E=0.00, next best +0.00, confidence 0.33)
+ A:17 HIS -> HID, flipped (assigned, E=-0.20, next best +0.20, confidence 0.41)
+ A:36 HIS -> HIE (assigned, E=0.00, next best +0.00, confidence 0.25)
+ A:64 HIS -> HID (assigned, E=0.00, next best +0.00, confidence 0.27)
  A:94 HIS -> HID (metal)
  A:96 HIS -> HID (metal)
  A:107 HIS -> HID (assigned, E=-2.05, next best +2.05, confidence 0.94)
  A:119 HIS -> HIE (metal)
+ A:122 HIS -> HID (assigned, E=-3.41, next best +2.91, confidence 0.99)
  A:178 ASN flipped (assigned, E=-2.45, next best +1.16, confidence 0.88)
  A:253 ASN flipped (assigned, E=-0.83, next best +3.84, confidence 1.00)
-Only in 1bcd_0.pdb:
- A:122 HIS -> HID (degenerate_branch, E=-0.98, next best +0.48, confidence 0.62)
-Only in 1bcd_1.pdb:
- A:122 HIS -> HID, flipped (degenerate_branch, E=-0.50, next best -0.48, confidence 0.28)
-13 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
+14 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1bcd_outputs/1bcd_summary.csv, 1bcd_outputs/1bcd_summary.json
 ####################################################################################################
-Done. Execution time is: 15.333051 seconds
-Number of files generated: 2 and files generated:
+Done. Execution time is: 7.048147 seconds
+Number of files generated: 1 and files generated:
 ./1bcd_outputs/1bcd_0.pdb
-./1bcd_outputs/1bcd_1.pdb

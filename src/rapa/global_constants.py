@@ -43,15 +43,13 @@ water_resnames = ('HOH', 'WAT', 'H2O', 'DOD', 'TIP', 'SOL') # residue names trea
 clash_check = False # set by --clash
 
 # Like-like (donor-donor, acceptor-acceptor) pairs that are in range but would not interact at their geometry (the
-# attractive curve is flat zero there). 'flat': a fixed 2.5 kcal/mol (RAPA's original rule); 'none': 0;
-# 'distance': 2.5 at <= like_like_full_dist, fading linearly to 0 at hbond_d; 'angle': 2.5 * cos(theta) * cos(gamma).
-like_like_mode = 'flat'
+# attractive curve is flat zero there). 'angle' (default): 2.5 kcal/mol * cos(theta) * cos(gamma), i.e. a full
+# penalty when the hydrogens/lone pairs face each other and little when they point away. 'flat': a fixed 2.5 kcal/mol
+# whatever the directions (RAPA's original rule); 'none': 0; 'distance': 2.5 at <= like_like_full_dist, fading
+# linearly to 0 at hbond_d. Chosen with the neutron benchmark (benchmark/RESULTS.md): 'angle' keeps the accuracy of
+# 'flat' and gives better-calibrated confidence.
+like_like_mode = 'angle'
 like_like_full_dist = 2.7
-# Exact ties between states. 'input': the first state in RAPA's order, i.e. the input orientation (HIS: HIE);
-# 'contacts': order tied states by a weak contact score (sum of +1/r for like-like and -1/r for donor-acceptor polar
-# pairs within tiebreak_radius, hydrogen directions ignored), lowest first.
-tiebreak = 'input'
-tiebreak_radius = 4.5
 vdw_radii = {'H': 1.1, 'C': 1.7, 'S': 1.8} # Angstrom (Bondi; H as used by MolProbity)
 clash_elements = ('C', 'S') # N/O contacts are already scored by the hydrogen-bond terms
 clash_allowance = 0.4 # Angstrom of van der Waals overlap tolerated (MolProbity's "bad overlap" threshold)
