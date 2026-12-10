@@ -252,61 +252,27 @@ def placeHydrogens_backbone(structure, lastSerial):
                            coordinates that are added, including:
                            countSerial, number, residue, H-atom coordinates
     """
-
+    # Each residue's N-H is placed from the C of the residue before it, if the two are bonded (peptide bond). The
+    # first residue of a chain (or of a segment after a gap) and prolines get no backbone H. Residues RAPA leaves out
+    # (incomplete, see rapa_residue.missing_atoms) get none either, but still provide their C to the next residue.
+    serial = lastSerial
+    bbHcoordsInfo = []
     for model in structure.child_list:
         for chain in model.child_list:
-            
-            nitrogenList = []
-            carbonList = []
-            carbonAlphaList =[]
-
-            for atom in chain.get_atoms():
-                a = rra.rapa_atom(atom)
-
-                if(rra.rapa_residue(a.get_parent()).is_valid_amino_acid()==1):
-                    if(a.get_name() == 'N'):
-                        nitrogenList.append(a)
-
-                    if(a.get_name() == 'CA'):
-                        carbonAlphaList.append(a)
-
-                    if(a.get_name() == 'C'):
-                        carbonList.append(a)
-
-            if gc.log_file: print(f"Collected atoms for chain: {chain} and start fixing backbone H ")
-
-            bbHcoordsInfo =[]
-            firstResACE = 0
-            if((not carbonList) or (not carbonAlphaList) or (not nitrogenList) ): continue
-            #Mark if first res is ace
-            if(carbonList[0].parent.resname == 'ACE'): firstResACE = 1
-
-            iterOver = len(carbonList)
-            for i in np.arange(1,iterOver,1):
-
-               heavy0  = carbonList[i-1].coord#IF first res is NOT ACE
-
-               if(firstResACE == 1):
-                      res = nitrogenList[i-1].parent
-                      heavy1 = nitrogenList[i-1].coord
-                      heavy2 = carbonAlphaList[i-1].coord
-               else: 
-                    heavy1 = nitrogenList[i].coord
-                    heavy2 = carbonAlphaList[i].coord
-                    res = nitrogenList[i].parent
-
-               hCoordBB = compute_hydrogen_coords_sp2( np.array([heavy0, heavy1, heavy2]),  clashOccurs=1)
-             
-               if(res.resname)== 'PRO': continue
-
-               res.add(Atom.Atom(name='H', coord=hCoordBB, bfactor=0., occupancy=1., altloc=' ', fullname='H', serial_number=lastSerial+i,element='H'))
-               bbHcoordsInfo.append([lastSerial+i, i, res, hCoordBB])
-               
-               if gc.debug:
-                   print(f"For serial number: {lastSerial+i}, i: {i}, res:{res}, and backbone hydrogen coords: {hCoordBB}\n")
-
-
-    return lastSerial+i, bbHcoordsInfo
+            previous = None
+            for res in chain.child_list:
+                if (rra.rapa_residue(res).is_valid_amino_acid() == 1 and res.resname != 'PRO' and previous is not None
+                        and 'C' in previous and (previous['C'] - res['N']) < 2.0):
+                    hCoordBB = compute_hydrogen_coords_sp2(np.array([previous['C'].coord, res['N'].coord, res['CA'].coord]),
+                                                           clashOccurs=1)
+                    serial += 1
+                    res.add(Atom.Atom(name='H', coord=hCoordBB, bfactor=0., occupancy=1., altloc=' ', fullname='H',
+                                      serial_number=serial, element='H'))
+                    bbHcoordsInfo.append([serial, len(bbHcoordsInfo) + 1, res, hCoordBB])
+                    if gc.debug:
+                        print(f"For serial number: {serial}, res:{res}, and backbone hydrogen coords: {hCoordBB}\n")
+                previous = res
+    return serial, bbHcoordsInfo
 
 
 def place_hydrogens_ARG(res, lastSerial):

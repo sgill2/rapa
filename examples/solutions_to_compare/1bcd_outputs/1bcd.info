@@ -66,6 +66,6 @@ Changes relative to the input PDB (flipped = side chain rotated 180 degrees):
 14 residue(s) changed in every output; per-residue details for all outputs are in the _summary.csv/_summary.json files
 Summary files: 1bcd_outputs/1bcd_summary.csv, 1bcd_outputs/1bcd_summary.json
 ####################################################################################################
-Done. Execution time is: 7.048147 seconds
+Done. Execution time is: 6.977624 seconds
 Number of files generated: 1 and files generated:
 ./1bcd_outputs/1bcd_0.pdb

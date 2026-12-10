@@ -60,8 +60,19 @@ class rapa_residue(Bio.PDB.Residue.Residue):
 
 ##This function defines only the "valid" amino acid or which has the first id space empty.
     def is_valid_amino_acid(self):
-        """ Defining the valid Amino acids that not the Hetero-residues or water."""
-        return 1 if (self.idvalue[0] == ' ' and self.resname in gc.validResnames) else 0
+        """ Defining the valid Amino acids that not the Hetero-residues or water, and complete (see missing_atoms)."""
+        return 1 if (self.idvalue[0] == ' ' and self.resname in gc.validResnames and not self.missing_atoms()) else 0
+
+    def missing_atoms(self):
+        """Atoms RAPA needs for this residue (gc.backbone_required, gc.sidechain_required) that are not present."""
+        cached = getattr(self.residue, '_rapa_missing', None)
+        if cached is not None and cached[0] == self.resname and cached[1] == len(self.residue):
+            return cached[2]
+        family = gc.sidechain_family.get(self.resname, self.resname)
+        needed = gc.backbone_required + gc.sidechain_required.get(family, ())
+        missing = tuple(name for name in needed if name not in self.residue)
+        self.residue._rapa_missing = (self.resname, len(self.residue), missing)
+        return missing
 
 
 

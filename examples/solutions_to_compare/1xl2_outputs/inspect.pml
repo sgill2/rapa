@@ -63,11 +63,11 @@ show lines, model_0 and chain B and resi 92 and not name N+C+O
 color green, model_0 and chain B and resi 92 and elem C
 show lines, model_0 and chain B and resi 98 and not name N+C+O
 color green, model_0 and chain B and resi 98 and elem C
-label model_0 and chain A and resi 25 and name CA, "ASP +0.3"
+label model_0 and chain A and resi 25 and name CA, "ASH +0.3"
 label model_0 and chain A and resi 69 and name CA, "HIE +0.0"
 label model_0 and chain A and resi 98 and name CA, "ASN +0.0"
 label model_0 and chain B and resi 7 and name CA, "GLN +0.1"
-label model_0 and chain B and resi 25 and name CA, "ASH +0.3"
+label model_0 and chain B and resi 25 and name CA, "ASP +0.3"
 label model_0 and chain B and resi 69 and name CA, "HID +1.2"
 hide sticks, elem H
 
@@ -79,7 +79,7 @@ deselect
 orient chain A and resi 25
 zoom chain A and resi 25, 6
 show lines, byres ((chain A and resi 25) around 4) and not elem H
-scene A_25_ASP, store
+scene A_25_ASH, store
 hide lines
 orient chain A and resi 69
 zoom chain A and resi 69, 6
@@ -99,7 +99,7 @@ hide lines
 orient chain B and resi 25
 zoom chain B and resi 25, 6
 show lines, byres ((chain B and resi 25) around 4) and not elem H
-scene B_25_ASH, store
+scene B_25_ASP, store
 hide lines
 orient chain B and resi 69
 zoom chain B and resi 69, 6

@@ -127,6 +127,19 @@ validResnames =['ALA', 'ARG', 'ASH', 'ASN', 'ASP', 'CYM', 'CYS','CYX','GLH','GLN
                     'HID','HIE', 'HIP','HIZ','HIM', 'HIS', 'ILE','LEU', 'LYN','LYS', 'MET', 'PHE','PRO','SER','THR','TRP',
                     'TYR','VAL', 'SEP', 'PTR', 'TPO']
 
+# Atoms RAPA needs to place hydrogens/lone pairs and to score a residue: the backbone plus the polar side-chain atoms
+# and their anchors. A residue missing any of them is left as it is (not assigned, not used as a hydrogen-bond
+# partner) and reported. Nonpolar side-chain atoms that RAPA does not use are not required.
+backbone_required = ('N', 'CA', 'C', 'O')
+sidechain_required = {
+    'ARG': ('CD', 'NE', 'CZ', 'NH1', 'NH2'), 'ASN': ('CB', 'CG', 'OD1', 'ND2'), 'ASP': ('CB', 'CG', 'OD1', 'OD2'),
+    'CYS': ('CB', 'SG'), 'GLN': ('CB', 'CG', 'CD', 'OE1', 'NE2'), 'GLU': ('CB', 'CG', 'CD', 'OE1', 'OE2'),
+    'HIS': ('CB', 'CG', 'ND1', 'CD2', 'CE1', 'NE2'), 'LYS': ('CD', 'CE', 'NZ'), 'SER': ('CB', 'OG'),
+    'THR': ('CB', 'OG1', 'CG2'), 'TYR': ('CE1', 'CE2', 'CZ', 'OH'), 'TRP': ('CD1', 'NE1', 'CE2'),
+}
+sidechain_family = {'ASH': 'ASP', 'GLH': 'GLU', 'HID': 'HIS', 'HIE': 'HIS', 'HIP': 'HIS', 'HIM': 'HIS', 'HIZ': 'HIS',
+                    'CYX': 'CYS', 'CYM': 'CYS', 'LYN': 'LYS'}
+
 #type of HIS/ASN/GLN/ASH/GLH
 HIStypes= ['HIP','HIE', 'HID','HIPR', 'HIER', 'HIDR']
 HIStypesNoHIP= ['HIE', 'HID', 'HIER', 'HIDR']

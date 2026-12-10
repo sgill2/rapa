@@ -1,10 +1,9 @@
 PROGRAM CALL: rapa.run('1bcd_noH.pdb', {'out_prefix': '1bcd', 'output_dir': '1bcd_outputs'})
 Removed 0 hydrogen/deuterium atom record(s) from 1bcd_noH.pdb; 2352 non-hydrogen atom record(s) written to 1bcd_outputs/1bcd_noH_stripH.pdb
-The PDB ID being used: 1bcd_noH and start time is: 2026-12-09 14:44:13
+The PDB ID being used: 1bcd_noH and start time is: 2026-12-09 16:06:32
 
 The structure has number of models 1: [<Model id=0>] and number of chains: 1: [<Chain id=A>]
 
-Collected atoms for chain: <Chain id=A> and start fixing backbone H 
 Writing file at: 1bcd_outputs/1bcd_noH_HLPsp2.pdb 
 After adding the hydrogens....
 Checking for unknown ASPs...
@@ -205,7 +204,7 @@ Place hydrogen for for <Residue LYS het=  resseq=18 icode= > of chain: <Chain id
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
-Side chain hydrogen placed, for <Residue LYS het=  resseq=18 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=18 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -219,7 +218,7 @@ Place hydrogen for for <Residue LYS het=  resseq=9 icode= > of chain: <Chain id=
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
-Side chain hydrogen placed, for <Residue LYS het=  resseq=9 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=9 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -245,7 +244,7 @@ potential clash atom = [<Atom HD1>]
 orignal atom: pot Hyd, its parent: <Residue LYS het=  resseq=18 icode= >, pcAtom:<Atom HD1> and parent: <Residue HID het=  resseq=15 icode= > and distance is: 1.360157919572194
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:11
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:11
-Side chain hydrogen placed, for <Residue LYS het=  resseq=18 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=18 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -259,7 +258,7 @@ Place hydrogen for for <Residue LYS het=  resseq=9 icode= > of chain: <Chain id=
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
-Side chain hydrogen placed, for <Residue LYS het=  resseq=9 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=9 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -305,7 +304,7 @@ potential clash atom = [<Atom HD1>]
 orignal atom: pot Hyd, its parent: <Residue LYS het=  resseq=18 icode= >, pcAtom:<Atom HD1> and parent: <Residue HIP het=  resseq=15 icode= > and distance is: 1.360157919572194
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:11
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:11
-Side chain hydrogen placed, for <Residue LYS het=  resseq=18 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=18 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -322,7 +321,7 @@ Place hydrogen for for <Residue LYS het=  resseq=9 icode= > of chain: <Chain id=
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
-Side chain hydrogen placed, for <Residue LYS het=  resseq=9 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=9 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -560,7 +559,7 @@ Place hydrogen for for <Residue LYS het=  resseq=168 icode= > of chain: <Chain i
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
-Side chain hydrogen placed, for <Residue LYS het=  resseq=168 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=168 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -579,7 +578,7 @@ Place hydrogen for for <Residue LYS het=  resseq=168 icode= > of chain: <Chain i
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
-Side chain hydrogen placed, for <Residue LYS het=  resseq=168 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=168 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -992,15 +991,15 @@ Current Close atom:<Residue LYS het=  resseq=127 icode= > is still unknown! Goin
 
 Place hydrogen for for <Residue THR het=  resseq=125 icode= >, 125 of chain: <Chain id=A> 
 Need to look for coord so H does not clash. max hyd=1. Currently at iteration:i:35
-Side chain hydrogen placed, for <Residue THR het=  resseq=125 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3364 !
-
-***********************************************************************************************
-
 Side chain hydrogen placed, for <Residue THR het=  resseq=125 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3365 !
 
 ***********************************************************************************************
 
 Side chain hydrogen placed, for <Residue THR het=  resseq=125 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3366 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=125 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -1030,15 +1029,15 @@ Current Close atom:<Residue LYS het=  resseq=127 icode= > is still unknown! Goin
 
 Place hydrogen for for <Residue THR het=  resseq=125 icode= >, 125 of chain: <Chain id=A> 
 Need to look for coord so H does not clash. max hyd=1. Currently at iteration:i:35
-Side chain hydrogen placed, for <Residue THR het=  resseq=125 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3364 !
-
-***********************************************************************************************
-
 Side chain hydrogen placed, for <Residue THR het=  resseq=125 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3365 !
 
 ***********************************************************************************************
 
 Side chain hydrogen placed, for <Residue THR het=  resseq=125 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3366 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=125 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -1138,15 +1137,15 @@ Evaluate given residue state, hvyAt: <Atom ND2> and All close atoms: [[<Atom ND2
 
 Place hydrogen for for <Residue THR het=  resseq=177 icode= >, 177 of chain: <Chain id=A> 
 Need to look for coord so H does not clash. max hyd=1. Currently at iteration:i:35
-Side chain hydrogen placed, for <Residue THR het=  resseq=177 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3364 !
-
-***********************************************************************************************
-
 Side chain hydrogen placed, for <Residue THR het=  resseq=177 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3365 !
 
 ***********************************************************************************************
 
 Side chain hydrogen placed, for <Residue THR het=  resseq=177 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3366 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=177 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -1163,15 +1162,15 @@ Evaluate given residue state, hvyAt: <Atom OD1> and All close atoms: [[<Atom OD1
 
 Place hydrogen for for <Residue THR het=  resseq=177 icode= >, 177 of chain: <Chain id=A> 
 Need to look for coord so H does not clash. max hyd=1. Currently at iteration:i:35
-Side chain hydrogen placed, for <Residue THR het=  resseq=177 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3364 !
-
-***********************************************************************************************
-
 Side chain hydrogen placed, for <Residue THR het=  resseq=177 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3365 !
 
 ***********************************************************************************************
 
 Side chain hydrogen placed, for <Residue THR het=  resseq=177 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3366 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue THR het=  resseq=177 icode= > with chain: <Chain id=A>, added ['HG1', 'LP3', 'LP4'], with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -1209,15 +1208,15 @@ Current Close atom:<Residue LYS het=  resseq=154 icode= > is still unknown! Goin
 
 Place hydrogen for for <Residue SER het=  resseq=219 icode= >, 219 of chain: <Chain id=A> 
 Need to look for coord so H does not clash. max hyd=1. Currently at iteration:i:35
-Side chain hydrogen placed, for <Residue SER het=  resseq=219 icode= > with chain: <Chain id=A>, added ['HG', 'LP3', 'LP4'], with s.no now at: 3364 !
-
-***********************************************************************************************
-
 Side chain hydrogen placed, for <Residue SER het=  resseq=219 icode= > with chain: <Chain id=A>, added ['HG', 'LP3', 'LP4'], with s.no now at: 3365 !
 
 ***********************************************************************************************
 
 Side chain hydrogen placed, for <Residue SER het=  resseq=219 icode= > with chain: <Chain id=A>, added ['HG', 'LP3', 'LP4'], with s.no now at: 3366 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue SER het=  resseq=219 icode= > with chain: <Chain id=A>, added ['HG', 'LP3', 'LP4'], with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -1261,15 +1260,15 @@ Current Close atom:<Residue LYS het=  resseq=154 icode= > is still unknown! Goin
 
 Place hydrogen for for <Residue SER het=  resseq=219 icode= >, 219 of chain: <Chain id=A> 
 Need to look for coord so H does not clash. max hyd=1. Currently at iteration:i:35
-Side chain hydrogen placed, for <Residue SER het=  resseq=219 icode= > with chain: <Chain id=A>, added ['HG', 'LP3', 'LP4'], with s.no now at: 3364 !
-
-***********************************************************************************************
-
 Side chain hydrogen placed, for <Residue SER het=  resseq=219 icode= > with chain: <Chain id=A>, added ['HG', 'LP3', 'LP4'], with s.no now at: 3365 !
 
 ***********************************************************************************************
 
 Side chain hydrogen placed, for <Residue SER het=  resseq=219 icode= > with chain: <Chain id=A>, added ['HG', 'LP3', 'LP4'], with s.no now at: 3366 !
+
+***********************************************************************************************
+
+Side chain hydrogen placed, for <Residue SER het=  resseq=219 icode= > with chain: <Chain id=A>, added ['HG', 'LP3', 'LP4'], with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -1464,7 +1463,7 @@ Place hydrogen for for <Residue LYS het=  resseq=257 icode= > of chain: <Chain i
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
-Side chain hydrogen placed, for <Residue LYS het=  resseq=257 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=257 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -1489,7 +1488,7 @@ Place hydrogen for for <Residue LYS het=  resseq=257 icode= > of chain: <Chain i
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
 Need to look for coord so H does not clash. max hyd=3. Currently at iteration:i:12
-Side chain hydrogen placed, for <Residue LYS het=  resseq=257 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3366 !
+Side chain hydrogen placed, for <Residue LYS het=  resseq=257 icode= > with chain:<Chain id=A>, added 3 Hs, with s.no now at: 3367 !
 
 ***********************************************************************************************
 
@@ -1844,7 +1843,7 @@ Summary files: 1bcd_outputs/1bcd_summary.csv, 1bcd_outputs/1bcd_summary.json
 
 Generating pymol script based on output PDB files
 ####################################################################################################
-Done. Execution time is: 7.048147 seconds
+Done. Execution time is: 6.977624 seconds
 Number of files generated: 1 and files generated:
 ./1bcd_outputs/1bcd_0.pdb
 

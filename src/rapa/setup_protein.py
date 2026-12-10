@@ -51,7 +51,7 @@ def get_all_ASPs(structure):
     allASPs = []
 
     for res in structure.get_residues():
-        if(res.resname == 'ASP'):
+        if(res.resname == 'ASP' and rra.rapa_residue(res).is_valid_amino_acid()):  # complete residues only
             allASPs.append(res)
 
     return allASPs
@@ -68,7 +68,7 @@ def get_all_GLUs(structure):
     
     allGLUs = []
     for res in structure.get_residues():
-        if(res.resname == 'GLU'):
+        if(res.resname == 'GLU' and rra.rapa_residue(res).is_valid_amino_acid()):  # complete residues only
             allGLUs.append(res)
 
     return allGLUs
@@ -815,6 +815,27 @@ def remove_all_hydrogens_from_all_amino_acids(structure):
             res2detach.detach_child(atom.id)
             
     return structure
+
+def mark_incomplete_residues(structure):
+    """
+    Flag amino-acid residues missing atoms RAPA needs (rapa_residue.missing_atoms): they are left as they are and not
+    used as hydrogen-bond partners. Returns report lines.
+    """
+    lines = []
+    for res in structure.get_residues():
+        if res.id[0] != ' ' or res.resname not in gc.validResnames:
+            continue
+        missing = rra.rapa_residue(res).missing_atoms()
+        if missing:
+            res.rapa_source = 'incomplete'
+            res.isKnown = 1
+            lines.append(f" {res.resname}-{res.id[1]}{res.id[2].strip()} of chain {res.get_parent().id}: "
+                         f"missing {', '.join(missing)}\n")
+    if lines:
+        lines.insert(0, f"WARNING: {len(lines)} residue(s) with missing atoms are left as they are and not used as "
+                        f"hydrogen-bond partners:\n")
+    return lines
+
 
 def mark_termini(structure):
     """

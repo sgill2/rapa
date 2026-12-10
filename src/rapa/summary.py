@@ -17,6 +17,7 @@ source is one of:
     fixed               pinned with --fix
     outside_region      outside the --around region; kept as in the input
     pair_partner_fixed  ASP/GLU whose pair partner was fixed or outside the --around region
+    incomplete          missing atoms RAPA needs; left as in the input and not used as a hydrogen-bond partner
     default             not investigated (e.g. an ASP/GLU with no ASP/GLU partner, or -k/--keep)
 
 energy is the H-bond energy (kcal/mol) of the chosen state; gap_to_next_best is the energy of the best other

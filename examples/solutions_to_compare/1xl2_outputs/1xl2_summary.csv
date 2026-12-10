@@ -3,7 +3,7 @@ output_file,chain,resnum,icode,input_name,output_name,flipped,changed,source,ene
 1xl2_0.pdb,A,7,,GLN,GLN,False,False,no_polar_neighbors,,,,
 1xl2_0.pdb,A,18,,GLN,GLN,False,False,no_polar_neighbors,,,,
 1xl2_0.pdb,A,21,,GLU,GLU,False,False,default,,,,
-1xl2_0.pdb,A,25,,ASP,ASP,False,False,assigned,0.0,0.315,0.362,ASH_OD1A:0.315;ASH_OD1B:0.315;ASH_OD2A:0.0;ASH_OD2B:0.315
+1xl2_0.pdb,A,25,,ASP,ASH,False,True,assigned,-0.268,0.268,0.378,ASH_OD1A:-0.268;ASH_OD1B:0.315;ASH_OD2A:0.0;ASH_OD2B:0.0
 1xl2_0.pdb,A,29,,ASP,ASP,False,False,default,,,,
 1xl2_0.pdb,A,30,,ASP,ASP,False,False,default,,,,
 1xl2_0.pdb,A,34,,GLU,GLU,False,False,default,,,,
@@ -21,7 +21,7 @@ output_file,chain,resnum,icode,input_name,output_name,flipped,changed,source,ene
 1xl2_0.pdb,B,7,,GLN,GLN,False,False,assigned,0.0,0.134,0.556,GLN:0.0;GLNR:0.134
 1xl2_0.pdb,B,18,,GLN,GLN,False,False,no_polar_neighbors,,,,
 1xl2_0.pdb,B,21,,GLU,GLU,False,False,default,,,,
-1xl2_0.pdb,B,25,,ASP,ASH,False,True,assigned,0.0,0.315,0.362,ASH_OD1A:0.315;ASH_OD1B:0.315;ASH_OD2A:0.0;ASH_OD2B:0.315
+1xl2_0.pdb,B,25,,ASP,ASP,False,False,assigned,-0.268,0.268,0.378,ASH_OD1A:-0.268;ASH_OD1B:0.315;ASH_OD2A:0.0;ASH_OD2B:0.0
 1xl2_0.pdb,B,29,,ASP,ASP,False,False,default,,,,
 1xl2_0.pdb,B,30,,ASP,ASP,False,False,default,,,,
 1xl2_0.pdb,B,34,,GLU,GLU,False,False,default,,,,

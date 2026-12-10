@@ -1009,7 +1009,6 @@ def compute_energy_for_all_states(unknownRes, structStates):
     energyList = []
     #because the modelID and chainID for a given residue-and its different states remain the same (They will be in same structure/chain/model)
     modelID = unknownRes.parent.parent.id
-    chainID = unknownRes.parent.id
 
     if(unknownRes.resname == 'ASP' or unknownRes.resname == 'GLU'):
         ##Get the 2 unknownresidue
@@ -1024,7 +1023,8 @@ def compute_energy_for_all_states(unknownRes, structStates):
         #accesing the struct state:
         structState = structStates['struct'+str(unknownRes0[count].id[1])+con]
         #accesing the residue state:
-        resState = structState[modelID][chainID][unknownRes0[count].id]
+        # the pair partner of an ASP/GLU can be on another chain: look each state up on its own chain
+        resState = structState[modelID][unknownRes0[count].parent.id][unknownRes0[count].id]
         if gc.log_file:
             print("************************************************************************")
             print(f"State: {con}, with ID {unknownRes0[count].id[1]} and chain: {unknownRes0[count].parent} and isRotamer: {resState.isRotamer}")
@@ -1789,6 +1789,14 @@ def iterate_list_of_unknown_residues_and_set_states(structure):
 
             if gc.log_file:
                 print(f"There are known residues nearby for current residue: {unknownRes.resname},branching the structure to check the energy!!\n")
+
+            # an ASP/GLU is resolved together with its pair partner; if the partner has been settled in the meantime
+            # (e.g. through another pair in a cluster of three or more), keep this one deprotonated
+            if unknownRes.resname in ('ASP', 'GLU') and get_ASP_GLU_pair(unknownRes, structure, gc.deltaD) is None:
+                structure[modelID][chainID][unknownRes.id].isKnown = 1
+                unknownRes.isKnown = 1
+                changeVal += 1
+                continue
 
             # if there are known nearby, branch the structure and keep the one with lowest energy
             #create branch of a given unknown residue.

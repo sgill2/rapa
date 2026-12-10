@@ -132,11 +132,27 @@ def extract_truth(structure):
     return truth, skipped
 
 
+def _kept_residues(model):
+    """Residues as RAPA's input preparation keeps them: of alternate residues at one position (e.g. Cys/CSO, which
+    Biopython stores either as a DisorderedResidue or, with different record types, as two residues), the one with the
+    highest mean heavy-atom occupancy (ties: the first)."""
+    def mean_occupancy(residue):
+        atoms = [a for a in residue.get_unpacked_list() if not _is_hd(a)] or residue.get_unpacked_list()
+        return round(float(np.mean([a.get_occupancy() or 0.0 for a in atoms])), 3)
+    for chain in model:
+        positions = {}
+        for residue in chain:
+            options = residue.disordered_get_list() if residue.is_disordered() == 2 else [residue]
+            positions.setdefault((residue.id[1], residue.id[2]), []).extend(options)
+        for options in positions.values():
+            yield max(options, key=lambda r: (mean_occupancy(r), -options.index(r)))
+
+
 def auto_ligands(structure):
     from rapa import global_constants as gc
     from rapa import state_assignment as sa
     names = set()
-    for residue in _first_model(structure).get_residues():
+    for residue in _kept_residues(_first_model(structure)):
         name = residue.get_resname().strip()
         if residue.id[0] != ' ' and name not in gc.water_resnames and sa.metal_params(name) is None:
             names.add(name)
