@@ -50,6 +50,12 @@ water_max_hbonds = 2
 # decided): a rotatable water satisfies either amide orientation, so its idealized contacts decide the flip by noise.
 waters_for = 'his'
 
+# --neutralize: target protein net charge (None = off), minimum distance from the --ligand residues (A) and minimum
+# relative solvent exposure of the residues whose states may be changed (see neutralize.py)
+neutralize_target = None
+neutralize_distance = 10.0
+neutralize_exposure = 0.3
+
 # Refinement: after all residues are assigned (one at a time, in order), re-score every Asn/Gln/His that was assigned
 # by energy with all its neighbours now settled, and switch it to a better state (amide flip; His tautomer and ring
 # flip) if that is lower by more than refine_margin kcal/mol. Repeated up to refine_passes times. 0 = off.

@@ -97,6 +97,20 @@ def parse_arguments(argv):
                         help='Include crystallographic waters (HOH/WAT/...) as hydrogen-bond partners. Each water '
                              'can donate and accept and is scored at its best-case orientation. Default: off')
 
+    parser.add_argument('--neutralize', dest='neutralize', type=int, nargs='?', const=0, default=None,
+                        metavar='CHARGE',
+                        help='After assignment, change the protonation state of solvent-exposed charged residues away '
+                             'from the --ligand residues until the protein net charge is CHARGE (default 0): HIP->HID/HIE, '
+                             'LYS->LYN, HID/HIE->HIP, GLU->GLH, ASP->ASH. Fails if the target cannot be reached.')
+
+    parser.add_argument('--neutralize_distance', dest='neutralize_distance', type=float, default=10.0, metavar='',
+                        help='--neutralize only changes residues farther than this (Angstrom) from the --ligand residues. '
+                             'Default: 10')
+
+    parser.add_argument('--neutralize_exposure', dest='neutralize_exposure', type=float, default=0.3, metavar='',
+                        help='--neutralize only changes residues with at least this relative solvent exposure (0-1). '
+                             'Default: 0.3')
+
     parser.add_argument('--clash', dest='clash', action='store_true',
                         help='Penalize candidate states whose polar hydrogens overlap carbon/sulfur atoms by more '
                              'than 0.4 Angstrom (catches flips that look good for H-bonds but clash). Default: off')
@@ -163,6 +177,10 @@ def check_options(args):
             raise RapaInputError('--around must be a positive distance')
     if args.max_outputs < 0:
         raise RapaInputError('--max_outputs must be 0 (no limit) or a positive number')
+    if getattr(args, 'neutralize_distance', 10.0) < 0:
+        raise RapaInputError('--neutralize_distance must be zero or positive')
+    if not 0.0 <= getattr(args, 'neutralize_exposure', 0.3) <= 1.0:
+        raise RapaInputError('--neutralize_exposure must be between 0 and 1')
     args.fixes = rsel.parse_fix_args(args.fix)
 
     if not args.out_prefix:
@@ -188,6 +206,9 @@ def configure_run(args):
     gc.out_info_file = os.path.join(args.output_folder, f"{args.out_prefix}.info")
     gc.max_outputs = args.max_outputs
     gc.clash_check = bool(getattr(args, 'clash', False))
+    gc.neutralize_target = getattr(args, 'neutralize', None)
+    gc.neutralize_distance = getattr(args, 'neutralize_distance', 10.0)
+    gc.neutralize_exposure = getattr(args, 'neutralize_exposure', 0.3)
     cats.reset_clash_cache()
     cats.reset_water_cache()
     gc.outputs_truncated = False
@@ -405,6 +426,9 @@ def _run(args, program_call):
                 'ligands': sorted(args.ligand_names), 'around_angstrom': args.around,
                 'fixed': {rsel.format_key(k): v for k, v in args.fixes.items()},
                 'waters': bool(getattr(args, 'waters', False)), 'clash': gc.clash_check,
+                'neutralize': None if gc.neutralize_target is None else
+                {'target': gc.neutralize_target, 'distance_angstrom': gc.neutralize_distance,
+                 'min_relative_exposure': gc.neutralize_exposure},
                 'keep_asp_glu': args.keep_asp_glu, 'max_outputs': args.max_outputs or None,
                 'outputs_truncated': gc.outputs_truncated}
     summary_csv, summary_json = summary.write_files(args.output_folder, args.out_prefix, settings)
@@ -493,7 +517,8 @@ def _run_with_logging(args, program_call, verbose=True):
 
 def run(pdb, out_prefix=None, output_dir=None, ligands=(), fix=(), around=None, max_outputs=0,
         single_output=False, keep_asp_glu=False, pymol=False, log=False, debug=False, keep_hlp=False,
-        hlp_known=False, verbose=False, waters=False, clash=False):
+        hlp_known=False, verbose=False, waters=False, clash=False, neutralize=None, neutralize_distance=10.0,
+        neutralize_exposure=0.3):
     """
     Run RAPA from Python.
 
@@ -509,6 +534,8 @@ def run(pdb, out_prefix=None, output_dir=None, ligands=(), fix=(), around=None, 
         fix           --fix, a list of "CHAIN:RESNUM:STATE" strings
         around        --around (Angstrom); max_outputs: --max_outputs
         waters        --waters; clash: --clash
+        neutralize    --neutralize target net charge (None: off; 0: neutral), with neutralize_distance and
+                      neutralize_exposure as on the command line
         single_output -s; keep_asp_glu: -k; pymol: --pymol; log: -l; debug: -d
         keep_hlp      -k_hlp; hlp_known: -hlp
         verbose       print progress to stdout (default off)
@@ -522,12 +549,15 @@ def run(pdb, out_prefix=None, output_dir=None, ligands=(), fix=(), around=None, 
                               single_pdb_out=single_output, log_file=log, debug=debug, keep_hlp=keep_hlp,
                               keep_asp_glu=keep_asp_glu, HLPsp2_known=hlp_known, ligand=list(ligands),
                               fix=list(fix), around=around, max_outputs=max_outputs, pymol=pymol,
-                              waters=waters, clash=clash)
+                              waters=waters, clash=clash, neutralize=neutralize,
+                              neutralize_distance=neutralize_distance, neutralize_exposure=neutralize_exposure)
     check_options(args)
     options = {k: v for k, v in dict(out_prefix=out_prefix, output_dir=output_dir, ligands=list(ligands),
                                        fix=list(fix), around=around, max_outputs=max_outputs,
                                        single_output=single_output, keep_asp_glu=keep_asp_glu,
                                        waters=waters, clash=clash).items() if v}
+    if neutralize is not None:
+        options['neutralize'] = neutralize
     return _run_with_logging(args, f"rapa.run({str(pdb)!r}, {options})", verbose=verbose)
 
 

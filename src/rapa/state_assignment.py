@@ -41,6 +41,7 @@ from . import close_atoms as cats
 from . import global_constants as gc
 from . import summary
 from . import ligand as lig
+from . import neutralize
 from .errors import RapaInternalError
 def setup_HIS(HISres, structure, HIStype = None):
 
@@ -2092,6 +2093,12 @@ def resolve_residue_ambiguities_in_one_structure(structure, set_original_centroi
 
     if gc.refine_passes > 0:
         refine_assignments(structure)
+
+    if gc.neutralize_target is not None:
+        neutralization = neutralize.neutralize(structure, fPDBname)  # raises RapaNeutralizationError if impossible
+        with open(gc.out_info_file, "a") as fInfo:
+            fInfo.write(''.join(neutralization))
+        print(''.join(neutralization))
 
     stp.detect_clash_within_structure(structure)
     stp.detect_clash_within_residue_for_all_residues(structure)

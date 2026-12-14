@@ -117,6 +117,19 @@ $rapa -pID 1xl2_noH.pdb -o 1xl2_out
   $rapa -pID 1xl2_noH.pdb --ligand 189 --waters
   ```
 
+##### `--neutralize` (Optional)
+- **Type:** Integer (optional value), target protein net charge; `--neutralize` alone means 0
+- **Description:** After RAPA has assigned every residue, changes the protonation state of solvent-exposed charged residues away from the binding site until the protein's net charge equals the target. Useful for solvent simulations whose analysis is affected by neutralizing counter-ions.
+  - Allowed changes: to remove positive charge, HIP → HID/HIE (the tautomer RAPA scored lower) and then Lys → LYN; to remove negative charge, HID/HIE → HIP and then Glu → GLH, then Asp → ASH (in order of side-chain pKa). Within a residue type, the most exposed residues are changed first, then those farthest from the ligands.
+  - A residue is only changed if its relative solvent exposure is at least `--neutralize_exposure` (default 0.3; Shrake-Rupley SASA over heavy atoms without waters, relative to the theoretical maximum of Tien et al. 2013), it is farther than `--neutralize_distance` Å (default 10) from every `--ligand` residue (no distance limit without `--ligand`), it is not in a salt bridge (a His is also not made HIP next to another positive group), and RAPA assigned it (not `--fix`, metal-bound or incomplete).
+  - The net charge counts the protein: residues (Asp, Glu, CYM −1; phosphorylated SEP/TPO/PTR −2; Lys, Arg, HIP +1) and free termini (+1 N-terminus, −1 C-terminus). Ligands and ions are listed in the `.info` file but not counted, since RAPA does not know their charges.
+  - **If the target cannot be reached** with the residues that meet the criteria, RAPA stops with an error that says how many residues were needed and why the others were excluded (exit code 1; `rapa.RapaNeutralizationError` from Python). Each output model is neutralized separately; the changes are listed per model in the `.info` file and marked `neutralized` in the summary.
+- **Example:**
+  ```bash
+  $rapa -pID 1xl2_noH.pdb --ligand 189 --neutralize            # net charge +5 -> 0: five exposed Lys -> LYN
+  $rapa -pID 1xl2_noH.pdb --ligand 189 --neutralize 2 --neutralize_distance 12
+  ```
+
 ##### `--clash` (Optional)
 - **Description:** Adds a steric term to every candidate state: each polar hydrogen the state places (amide NH2, His NH, ASH/GLH OH) is checked against carbon and sulfur atoms of other residues, and van der Waals overlap beyond 0.4 Å (MolProbity's "bad overlap") costs 10 kcal/mol/Å² × (overlap − 0.4)². This catches flips that look good for hydrogen bonds but put an N-H into a carbon. Contacts with N/O atoms are already scored by the hydrogen-bond terms.
 - **Notes:** Off by default. In well-refined structures overlaps beyond 0.4 Å are rare, so results usually do not change.
@@ -199,7 +212,7 @@ One row per HIS/ASN/GLN/ASP/GLU-type residue (plus any other residue RAPA change
 | `input_name`, `output_name` | residue name in the input and in this output |
 | `flipped` | side chain rotated 180° relative to the input |
 | `changed` | name changed or side chain flipped |
-| `source` | how the state was decided: `assigned` (lowest energy), `degenerate_branch` (one of several states within the cutoff), `no_polar_neighbors`, `no_known_neighbors`, `metal`, `fixed` (`--fix`), `outside_region` (`--around`), `pair_partner_fixed`, `default` (not investigated) |
+| `source` | how the state was decided: `neutralized` (changed by `--neutralize`), `assigned` (lowest energy), `degenerate_branch` (one of several states within the cutoff), `no_polar_neighbors`, `no_known_neighbors`, `metal`, `fixed` (`--fix`), `outside_region` (`--around`), `pair_partner_fixed`, `default` (not investigated) |
 | `energy` | H-bond energy (kcal/mol) of the chosen state |
 | `gap_to_next_best` | energy of the best alternative minus the chosen one; larger = more confident, 0 = tie settled by RAPA's default rules, negative = not the lowest-energy state (degenerate branch or HIP). HIP/HIPR are not counted as alternatives because RAPA chooses HIP with its own rule (both nitrogens favorable) |
 | `confidence` | Boltzmann weight of the chosen state among the candidate states, exp(−E/kT)/Σexp(−E<sub>i</sub>/kT) with kT = 3.0 kcal/mol, fitted on the neutron benchmark so that it reads as the probability that the chosen state is right (on held-out structures, residues at confidence p are right about p of the time; calibration error 0.05): 1.0 = alternatives far higher in energy, 0.5 = even tie between two states. HIP/HIPR only take part when HIP is chosen. Empty where no energies were compared |
